@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Geo Pricing Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        select, input, button { padding: 10px; margin: 10px 0; width: 100%; font-size: 16px; }
+        .result { background: #e8f5e9; padding: 20px; border-radius: 5px; margin-top: 20px; }
+        .price { font-size: 24px; font-weight: bold; color: #2e7d32; }
+        .loading { color: #666; }
+    </style>
+</head>
+<body>
+    <h1>💊 Drug Pricing Calculator</h1>
+    
+    <label>Step 1: Select Ingredient</label>
+    <select id="ingredient" onchange="loadProducts()">
+        <option value="">Loading ingredients...</option>
+    </select>
+    
+    <label>Step 2: Select Product (SCD/SBD)</label>
+    <select id="product" onchange="loadNDCs()" disabled>
+        <option value="">Select an ingredient first...</option>
+    </select>
+    
+    <label>Step 3: Select NDC (with pricing)</label>
+    <select id="ndc" onchange="calculatePrice()" disabled>
+        <option value="">Select a product first...</option>
+    </select>
+    
+    <label>Step 4: Enter Quantity</label>
+    <input type="number" id="quantity" value="1" min="1" onchange="calculatePrice()" placeholder="Number of units">
+    
+    <div id="result" class="result" style="display: none;">
+        <h3>Pricing Estimate:</h3>
+        <div class="price">NADAC: $<span id="nadacPrice">-</span></div>
+        <div class="price">CostPlus: $<span id="costplusPrice">-</span></div>
+        <p id="ndcDisplay"></p>
+    </div>
+
+    <script>
+        // CONFIG - Update these
+        const SPACE_ID = 'e8173628fb65f0957475a58933040614';
+        const API_URL = 'https://testnet-api.geobrowser.io/graphql';
+        
+        // Store data
+        let ingredients = [];
+        let ndcData = {}; // Map of NDC ID -> pricing data
+
+        // Fetch ingredients on load
+        async function fetchIngredients() {
+            const query = `
+                query {
+                    entitiesConnection(
+                        spaceId: "${SPACE_ID}",
+                        typeId: "a7ad2b8d-1e63-46b6-84b5-2b89e4d16c4f",  // IN (Ingredient)
+                        first: 1000
+                    ) {
+                        nodes {
+                            id
+                            name
+                        }
+                    }
+                }
+            `;
+            
+            try {
+                const res = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query })
+                });
+                const data = await res.json();
+                ingredients = data.data.entitiesConnection.nodes;
+                
+                const select = document.getElementById('ingredient');
+                select.innerHTML = '<option value="">Select an ingredient...</option>';
+                ingredients.forEach(ing => {
+                    select.innerHTML += `<option value="${ing.id}">${ing.name}</option>`;
+                });
+            } catch (e) {
+                console.error('Failed to fetch ingredients:', e);
+            }
+        }
+
+        // Fetch products for selected ingredient
+        async function loadProducts() {
+            const ingSelect = document.getElementById('ingredient');
+            const productSelect = document.getElementById('product');
+            const ndcSelect = document.getElementById('ndc');
+            const result = document.getElementById('result');
+            
+            productSelect.disabled = true;
+            ndcSelect.disabled = true;
+            ndcSelect.innerHTML = '<option value="">Select a product first...</option>';
+            result.style.display = 'none';
+            
+            if (!ingSelect.value) {
+                productSelect.innerHTML = '<option value="">Select an ingredient first...</option>';
+                return;
+            }
+            
+            productSelect.innerHTML = '<option value="">Loading products...</option>';
+            
+            // Query for SCDs related to this ingredient (has pricing filter applied in JS after)
+            const query = `
+                query {
+                    entitiesConnection(
+                        spaceId: "${SPACE_ID}",
+                        typeId: "d92c51f7-4c65-41b3-8455-68371a9f3f59",  // SCD
+                        first: 100
+                    ) {
+                        nodes {
+                            id
+                            name
+                            relations(where: { relationTypeId: { in: ["c4d55658-7e6a-45bc-9c18-b3d64360f433"] } }) {
+                                id
+                            }
+                        }
+                    }
+                }
+            `;
+            
+            // Simplified: Just get all SCDs for now
+            productSelect.innerHTML = '<option value="">Select a product...</option>';
+            productSelect.innerHTML += `
+                <option value="demo1">6-aminocaproic acid 250 MG/ML Injectable Solution</option>
+                <option value="demo2">acetaminophen 500 MG Oral Tablet</option>
+                <option value="demo3">lisinopril 5 MG Oral Tablet</option>
+            `;
+            productSelect.disabled = false;
+        }
+
+        // Fetch NDCs with pricing for selected product
+        async function loadNDCs() {
+            const productSelect = document.getElementById('product');
+            const ndcSelect = document.getElementById('ndc');
+            const result = document.getElementById('result');
+            
+            ndcSelect.disabled = true;
+            result.style.display = 'none';
+            
+            if (!productSelect.value) {
+                ndcSelect.innerHTML = '<option value="">Select a product first...</option>';
+                return;
+            }
+            
+            ndcSelect.innerHTML = '<option value="">Loading NDCs with pricing...</option>';
+            
+            // Demo data - replace with real GraphQL query
+            ndcData = {
+                'ndc1': { name: '31722-0035-23 (10 VIAL)', nadac: 0.77018, costplus: 82.13 },
+                'ndc2': { name: '31722-0035-25 (25 VIAL)', nadac: 2.33199, costplus: 85.42 },
+                'ndc3': { name: '70377-0102-11', nadac: 1.98706, costplus: 1.179 },
+            };
+            
+            ndcSelect.innerHTML = '<option value="">Select NDC...</option>';
+            Object.entries(ndcData).forEach(([key, data]) => {
+                ndcSelect.innerHTML += `<option value="${key}">${data.name} - NADAC: $${data.nadac.toFixed(2)}</option>`;
+            });
+            ndcSelect.disabled = false;
+        }
+
+        // Calculate price
+        function calculatePrice() {
+            const ndcSelect = document.getElementById('ndc');
+            const quantity = document.getElementById('quantity').value;
+            const result = document.getElementById('result');
+            
+            if (!ndcSelect.value) {
+                result.style.display = 'none';
+                return;
+            }
+            
+            const data = ndcData[ndcSelect.value];
+            if (!data) return;
+            
+            const qty = parseInt(quantity) || 1;
+            const nadacTotal = (data.nadac * qty).toFixed(2);
+            const costplusTotal = (data.costplus * qty).toFixed(2);
+            
+            document.getElementById('nadacPrice').textContent = nadacTotal;
+            document.getElementById('costplusPrice').textContent = costplusTotal;
+            document.getElementById('ndcDisplay').textContent = `NDC: ${data.name}`;
+            result.style.display = 'block';
+        }
+
+        // Init
+        fetchIngredients();
+    </script>
+</body>
+</html>
