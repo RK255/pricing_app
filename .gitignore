@@ -10,5 +10,8 @@ venv/
 # Health Canada DPD raw data
 data/Canada/health_canada_dpd_fresh/
 
+# Canadian Pricing Sources
+data/Canada/bc_pharmcare/
+
 # Archive scripts
 data/Canada/archive/
