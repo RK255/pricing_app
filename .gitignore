@@ -6,3 +6,9 @@ __pycache__/
 venv/
 *.swp
 .DS_Store
+
+# Health Canada DPD raw data
+data/Canada/health_canada_dpd_fresh/
+
+# Archive scripts
+data/Canada/archive/
