@@ -1,0 +1,247 @@
+import { motion, AnimatePresence } from "motion/react";
+import { useState } from "react";
+import { ArrowLeft, CheckSquare, AlertTriangle, Factory, Pill, Dna, Bug, FlaskConical, Target, TestTube, X, ChevronRight } from "lucide-react";
+import { useNavigate } from "react-router";
+import { Header } from "./Header";
+
+interface Bounty {
+  id: number;
+  title: string;
+  icon: typeof CheckSquare;
+  description: string;
+  whyItMatters: string;
+  whatToDo: string;
+  deliverables: string;
+  highPriority?: boolean;
+}
+
+const bounties: Bounty[] = [
+  {
+    id: 1,
+    title: "Indications Ontology",
+    icon: CheckSquare,
+    description: 'Build the schema for linking drugs to what they treat. Create the "Indicated For" relationship structure at both ingredient and product levels, then populate it for 10 high-volume drugs to prove the pattern.',
+    whyItMatters: 'Without indication data, the 16,000 products in the space are just shells. Users cannot answer "What treats hypertension?" or traverse from disease to therapy options. This bridges the Pharma and Disease States pillars.',
+    whatToDo: "Design the ontology (entity types, relationships, properties), identify authoritative data sources, map indications for the top 10 prescribed drugs, and document the pattern for scaling.",
+    deliverables: "Formal schema document, 10 fully-populated drug examples with source attribution, and a contributor guide for extending to the full dataset.",
+    highPriority: true,
+  },
+  {
+    id: 2,
+    title: "ATC Classification Mapping",
+    icon: Target,
+    description: "Map the WHO Anatomical Therapeutic Chemical classification to the Pharma space. Assign all 5 ATC levels (anatomical group, therapeutic subgroup, pharmacological subgroup, chemical subgroup, chemical substance) to the top 10 ingredients/products.",
+    whyItMatters: "ATC is the global standard for drug categorization. It enables cross-walking to international datasets, understanding therapeutic class relationships, and querying by mechanism rather than just ingredient name. Currently the space lacks this hierarchical classification.",
+    whatToDo: "Identify ATC codes for top 10 ingredients from WHOCC or FDA mappings, create all 5 level entities in the graph, establish 'Classified As' relationships, and validate that the hierarchy supports queries like 'Show all ACE inhibitors' (pharmacological level) or 'All cardiovascular drugs' (anatomical level).",
+    deliverables: "Complete ATC hierarchy for 10 high-volume drugs with all 5 levels populated, relationship schema linking ingredients to classification nodes, and pattern for scaling to full ingredient set.",
+    highPriority: true,
+  },
+  {
+    id: 3,
+    title: "Adverse Event Ontology",
+    icon: AlertTriangle,
+    description: "Build the schema for capturing drug side effects. Define how adverse events attach to drugs, express severity and frequency, and link to affected organ systems. Populate a representative sample from FDA FAERS data.",
+    whyItMatters: 'Every drug has risks. Currently there is no systematic way to query safety profiles or compare adverse events across drug classes. This enables questions like "Which statins have the lowest muscle pain rates?"',
+    whatToDo: "Design AE entities and relationships (drug → AE → severity → organ system), identify FAERS extraction methodology, create a sample set of ~20 adverse events across 5 drugs, and validate query patterns.",
+    deliverables: "AE ontology schema, sample dataset demonstrating all relationship types, data source documentation, and validation that the structure supports meaningful safety queries.",
+    highPriority: true,
+  },
+  {
+    id: 4,
+    title: "Supply Chain Ontology",
+    icon: Factory,
+    description: "Build the schema for mapping manufacturer → brand → product → ingredient relationships. Construct complete subgraphs for the top 3 US manufacturers by revenue to establish the pattern.",
+    whyItMatters: "Drugs do not appear from nowhere. Supply chain visibility enables shortage tracking, recall management, and market analysis. Currently the 16,000 products exist as disconnected entities with no manufacturer context.",
+    whatToDo: "Define the supply chain hierarchy, identify top 3 manufacturers, build complete relationship chains for each, validate against FDA establishment data, and document the extension pattern.",
+    deliverables: "Supply chain ontology schema, three complete manufacturer subgraphs with full relationship chains, source documentation, and pattern guide for additional manufacturers.",
+  },
+  {
+    id: 5,
+    title: "Oncology Treatment Regimens",
+    icon: Pill,
+    description: "Group oncology drugs into multi-agent treatment protocols. Map 10 widely-used regimens (e.g., R-CHOP, FOLFOX, AC-T) with their component products, dosing sequences, and line-of-therapy indications using NCCN guidelines and published protocols.",
+    whyItMatters: "Oncology treats with combinations, not single drugs. The space currently has individual agents but no visibility into how they combine into curative regimens. This connects products into clinically meaningful treatment patterns.",
+    whatToDo: "Identify 10 standard regimens from authoritative guidelines, map each component product already in the space, create 'Part of Regimen' relationships, and document dosing schedules and indication context.",
+    deliverables: "10 complete regimen subgraphs showing component products and their relationships, guideline source documentation, and schema for additional regimen mapping.",
+  },
+  {
+    id: 6,
+    title: "Biosimilar Reference Product Mapping",
+    icon: Dna,
+    description: "Group all FDA-approved biosimilars by their reference product. For each biosimilar, capture inactive ingredients, interchangeability status, and approved indications. Build the substitution and equivalence relationships in the graph.",
+    whyItMatters: "Biosimilars are interchangeable but not identical. Pharmacists need to know substitution eligibility. Clinicians need to see which reference products have biosimilar competition. Currently the space treats biosimilars as unrelated products.",
+    whatToDo: "Identify all FDA-listed biosimilars, map to reference products using Purple Book data, extract inactive ingredients from labels, flag interchangeability status, and create 'Biosimilar To' relationships.",
+    deliverables: "Complete biosimilar-reference product mappings for all US-approved biosimilars, interchangeability flags, inactive ingredient lists, and relationship schema for future biosimilar approvals.",
+  },
+  {
+    id: 7,
+    title: "Antibiogram Resistance Patterns",
+    icon: Bug,
+    description: "Develop an ontology for antimicrobial resistance data. Map bacterial pathogens to their resistance profiles against antibiotic classes using CDC antibiogram data, creating queryable patterns of which drugs work against which bugs in which contexts.",
+    whyItMatters: "Prescribing antibiotics blindly drives resistance. Local antibiograms guide empiric therapy, but this data is trapped in hospital reports or not aggregated. The space needs bug-drug-resistance relationships to support intelligent prescribing.",
+    whatToDo: "Design the resistance ontology (bug → drug → susceptibility/resistance → geography/time), identify CDC NHSN antibiogram data sources, map top 10 resistant pathogens (MRSA, CRE, VRE) against relevant antibiotic classes, and validate geographic stratification.",
+    deliverables: "Resistance ontology schema, susceptibility/resistance mappings for priority pathogens, CDC data integration pattern, and queryable geographic resistance profiles.",
+  },
+  {
+    id: 8,
+    title: "Drug Development Pipeline",
+    icon: FlaskConical,
+    description: "Create entities for drugs in clinical development. Map Phase 1-3 candidates from ClinicalTrials.gov and company pipelines, linking investigational agents to their targets, indications being pursued, and trial status.",
+    whyItMatters: "The space captures approved drugs but misses what's coming. Pipeline visibility enables forecasting, competitive intelligence, and early awareness of mechanism classes. Today's Phase 3 is tomorrow's approved product.",
+    whatToDo: "Design pipeline entity schema (phase, sponsor, target, indication), extract Phase 2-3 candidates from ClinicalTrials.gov and FDA pipelines, create relationships to targets and disease states, and establish update cadence for status changes.",
+    deliverables: "Pipeline ontology schema, 50+ investigational drug entries with trial status, ClinicalTrials.gov integration pattern, and documentation for maintaining currency as trials progress or fail.",
+  },
+  {
+    id: 9,
+    title: "Clinical Trial Outcomes Data",
+    icon: TestTube,
+    description: "Design storage for structured clinical trial results. Capture endpoints, p-values, confidence intervals, hazard ratios, and sample sizes from published trials, linking outcomes to specific drugs and indications.",
+    whyItMatters: 'Trial registration data (ClinicalTrials.gov) is just metadata. The actual evidence—did the drug work, how well, in how many patients—lives in publications. Without structured outcome data, the space cannot answer "What is the NNT for atorvastatin in primary prevention?" or compare efficacy across drugs.',
+    whatToDo: "Design outcomes ontology (trial → drug → endpoint → result → metric), identify extraction methodology from PubMed and FDA reviews, populate 10 landmark trials with full result sets including primary/secondary endpoints and safety data, and validate query patterns for comparative effectiveness questions.",
+    deliverables: "Trial outcomes ontology schema, 10 complete trial result sets with quantitative outcomes, extraction methodology documentation, and demonstrated queryability for evidence-based comparisons.",
+  },
+];
+
+export function BountyCards() {
+  const navigate = useNavigate();
+  const [expandedId, setExpandedId] = useState<number | null>(null);
+
+  return (
+    <div className="min-h-screen bg-[#05050f] text-gray-100 relative overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-violet-500/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-cyan-500/5 rounded-full blur-3xl" />
+      </div>
+
+      <Header />
+
+      <div className="relative max-w-6xl mx-auto px-4 py-8">
+        <motion.button
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          onClick={() => navigate("/")}
+          className="mb-6 flex items-center gap-2 text-violet-400 hover:text-violet-300 transition-colors text-sm"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back to Explorer
+        </motion.button>
+
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-10"
+        >
+          <h1 className="text-4xl font-bold text-white mb-2">Community Bounties</h1>
+          <p className="text-gray-400">Contribute to the Pharma Space ecosystem and earn rewards</p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {bounties.map((bounty, i) => (
+            <motion.div
+              key={bounty.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.05 }}
+              onClick={() => setExpandedId(expandedId === bounty.id ? null : bounty.id)}
+              className={`bg-[#0a0a14] border rounded-2xl p-6 cursor-pointer transition-all hover:border-violet-500/30 hover:shadow-lg hover:shadow-violet-500/5 ${
+                bounty.highPriority ? "border-l-4 border-l-pink-500 border-gray-800" : "border-gray-800"
+              }`}
+            >
+              <div className="flex items-start justify-between mb-4">
+                <div className="flex items-center gap-3">
+                  <div className="bg-gradient-to-br from-violet-500 to-pink-500 rounded-xl p-3 shadow-lg shadow-violet-500/10">
+                    <bounty.icon className="w-5 h-5 text-white" />
+                  </div>
+                  <h3 className="font-bold text-white leading-tight text-sm">{bounty.title}</h3>
+                </div>
+                {bounty.highPriority && (
+                  <span className="px-2 py-1 bg-pink-500/20 text-pink-300 text-[10px] font-bold rounded-full uppercase">
+                    Priority
+                  </span>
+                )}
+              </div>
+
+              <p className="text-sm text-gray-400 mb-4 line-clamp-3">{bounty.description}</p>
+
+              <div className="flex items-center text-xs text-violet-400 font-medium">
+                <span>Click to {expandedId === bounty.id ? "collapse" : "expand"}</span>
+                <ChevronRight className={`w-4 h-4 ml-1 transition-transform ${expandedId === bounty.id ? "rotate-90" : ""}`} />
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        <AnimatePresence>
+          {expandedId && (
+            <>
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 bg-black/70 backdrop-blur-sm z-40"
+                onClick={() => setExpandedId(null)}
+              />
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                className="fixed inset-4 md:inset-20 lg:inset-32 bg-[#0a0a14] border border-gray-700 rounded-2xl z-50 overflow-hidden flex flex-col shadow-2xl shadow-violet-500/10"
+              >
+                {(() => {
+                  const bounty = bounties.find(b => b.id === expandedId)!;
+                  return (
+                    <>
+                      <div className="p-6 border-b border-gray-800 flex items-start justify-between bg-gradient-to-r from-violet-500/5 to-transparent">
+                        <div className="flex items-center gap-4">
+                          <div className="bg-gradient-to-br from-violet-500 to-pink-500 rounded-xl p-3 shadow-lg">
+                            <bounty.icon className="w-6 h-6 text-white" />
+                          </div>
+                          <div>
+                            <h2 className="text-2xl font-bold text-white">{bounty.title}</h2>
+                            {bounty.highPriority && (
+                              <span className="inline-block mt-1 px-2 py-0.5 bg-pink-500/20 text-pink-300 text-xs font-bold rounded-full uppercase">
+                                High Priority Bounty
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                        <button
+                          onClick={() => setExpandedId(null)}
+                          className="p-2 hover:bg-gray-800 rounded-lg transition-colors"
+                        >
+                          <X className="w-5 h-5 text-gray-400" />
+                        </button>
+                      </div>
+                      
+                      <div className="flex-1 overflow-y-auto p-6 space-y-6">
+                        <Section title="Description" content={bounty.description} />
+                        <Section title="Why It Matters" content={bounty.whyItMatters} />
+                        <Section title="What To Do" content={bounty.whatToDo} />
+                        <Section title="Deliverables" content={bounty.deliverables} />
+                        
+                        <div className="pt-4 border-t border-gray-800">
+                          <button className="w-full py-3 bg-violet-500 hover:bg-violet-600 text-white rounded-xl font-medium transition-colors">
+                            Claim This Bounty
+                          </button>
+                        </div>
+                      </div>
+                    </>
+                  );
+                })()}
+              </motion.div>
+            </>
+          )}
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+function Section({ title, content }: { title: string; content: string }) {
+  return (
+    <div className="border-l-2 border-violet-500/30 pl-4">
+      <h4 className="text-xs font-bold text-violet-400 uppercase tracking-wider mb-2">{title}</h4>
+      <p className="text-sm text-gray-300 leading-relaxed">{content}</p>
+    </div>
+  );
+}
