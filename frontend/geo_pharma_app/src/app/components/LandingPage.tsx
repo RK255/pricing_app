@@ -89,7 +89,7 @@ export function LandingPage() {
   // Load products from the NDC/DIN index
   async function loadProductsFromIndex(): Promise<Product[]> {
     try {
-      const response = await fetch('/product-ndc-index.json');
+      const response = await fetch('https://geopharma-data-west.s3.us-west-2.amazonaws.com/product-index.json');
       if (!response.ok) return [];
       const index = await response.json();
       

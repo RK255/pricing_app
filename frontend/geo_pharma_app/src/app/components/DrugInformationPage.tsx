@@ -5,7 +5,7 @@ import { Header } from './Header';
 // ── Constants ─────────────────────────────────────────────────────────────────
 const SPACE_ID       = 'e8173628fb65f0957475a58933040614';
 const GEO_API        = 'https://testnet-api.geobrowser.io/graphql';
-const PKG_API        = '/drug';
+const PKG_API = 'https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug';
 const DISPENSING_FEE = 5.00;
 
 const RELATION_IDS = {
@@ -452,7 +452,7 @@ async function loadPackage(setId: string): Promise<any | null> {
 
 async function loadNDCIndex(): Promise<NDCIndex | null> {
   try {
-    const r = await fetch('/product-ndc-index.json');
+    const r = await fetch('https://geopharma-data-west.s3.us-west-2.amazonaws.com/product-index.json');
     if (!r.ok) return null;
     return r.json();
   } catch {
