@@ -13,6 +13,7 @@ interface Bounty {
   whatToDo: string;
   deliverables: string;
   highPriority?: boolean;
+  bountyPage?: string;
 }
 
 const bounties: Bounty[] = [
@@ -25,6 +26,7 @@ const bounties: Bounty[] = [
     whatToDo: "Design the ontology (entity types, relationships, properties), identify authoritative data sources, map indications for the top 10 prescribed drugs, and document the pattern for scaling.",
     deliverables: "Formal schema document, 10 fully-populated drug examples with source attribution, and a contributor guide for extending to the full dataset.",
     highPriority: true,
+    bountyPage: "/fda-indications-bounty",
   },
   {
     id: 2,
@@ -35,6 +37,7 @@ const bounties: Bounty[] = [
     whatToDo: "Identify ATC codes for top 10 ingredients from WHOCC or FDA mappings, create all 5 level entities in the graph, establish 'Classified As' relationships, and validate that the hierarchy supports queries like 'Show all ACE inhibitors' (pharmacological level) or 'All cardiovascular drugs' (anatomical level).",
     deliverables: "Complete ATC hierarchy for 10 high-volume drugs with all 5 levels populated, relationship schema linking ingredients to classification nodes, and pattern for scaling to full ingredient set.",
     highPriority: true,
+    bountyPage: "/atc-bounty",
   },
   {
     id: 3,
@@ -219,7 +222,16 @@ export function BountyCards() {
                         <Section title="What To Do" content={bounty.whatToDo} />
                         <Section title="Deliverables" content={bounty.deliverables} />
                         
-                        <div className="pt-4 border-t border-gray-800">
+                        <div className="pt-4 border-t border-gray-800 space-y-3">
+                          {bounty.bountyPage && (
+                            <button
+                              onClick={() => navigate(bounty.bountyPage!)}
+                              className="w-full py-3 bg-gradient-to-r from-cyan-500 to-violet-500 hover:from-cyan-400 hover:to-violet-400 text-white rounded-xl font-medium transition-colors flex items-center justify-center gap-2"
+                            >
+                              View Bounty Page
+                              <ChevronRight className="w-4 h-4" />
+                            </button>
+                          )}
                           <button className="w-full py-3 bg-violet-500 hover:bg-violet-600 text-white rounded-xl font-medium transition-colors">
                             Claim This Bounty
                           </button>
