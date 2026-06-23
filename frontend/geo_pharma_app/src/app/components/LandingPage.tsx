@@ -321,9 +321,7 @@ export function LandingPage() {
           className="relative w-full"
         >
           <div className={`flex items-center gap-3 px-5 py-4 rounded-2xl border transition-all
-            bg-white/[0.03] ${focused
-              ? "border-white/20 shadow-lg shadow-cyan-500/5"
-              : "border-white/8"}`}
+            bg-white/[0.03] border-pink-500/30 shadow-[0_0_15px_rgba(236,72,153,0.25)]`}
           >
             <svg className="w-5 h-5 text-white/25 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
