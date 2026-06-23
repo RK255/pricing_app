@@ -9,6 +9,7 @@ const geoLogo = new URL("../../imports/geo_logo.svg", import.meta.url).href;
 const NAV_LINKS = [
   { label: "Market Index",      path: "/explorer"  },
   { label: "Drug Information", path: "/drug-info"  },
+  { label: "ATC Explorer",     path: "/atc-explorer" },
   { label: "Bounties",         path: "/bounties"   },
   { label: "Ontology",         path: "/ontology"   },
 ];
@@ -218,7 +219,7 @@ export function LandingPage() {
       <button
         onClick={() => setMenuOpen(v => !v)}
         aria-label="Toggle menu"
-        className="fixed top-5 left-5 z-50 w-10 h-10 flex flex-col items-center justify-center gap-[5px] rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition-colors"
+        className="fixed top-5 left-5 z-50 w-10 h-10 flex flex-col items-center justify-center gap-[5px] rounded-lg bg-white/5 hover:bg-white/10 border border-pink-500/30 shadow-[0_0_15px_rgba(236,72,153,0.25)] transition-colors"
       >
         <motion.span
           animate={menuOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
@@ -263,7 +264,7 @@ export function LandingPage() {
               style={{ background: "#06060e", borderRight: "1px solid rgba(255,255,255,0.06)" }}
             >
               <img src={geoLogo} alt="Geo" className="w-9 h-9 opacity-80 mb-10" />
-              {NAV_LINKS.map(({ label, path }) => (
+              {NAV_LINKS.filter(({ path }) => path !== "/atc-explorer").map(({ label, path }) => (
                 <button
                   key={path}
                   onClick={() => { navigate(path); setMenuOpen(false); }}

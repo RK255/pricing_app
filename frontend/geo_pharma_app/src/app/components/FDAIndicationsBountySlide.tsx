@@ -2,9 +2,19 @@ import { motion } from "motion/react";
 
 const geoLogo = new URL("../../imports/geo_logo.svg", import.meta.url).href;
 
+import { useNavigate } from "react-router";
+
 export function FDAIndicationsBountySlide() {
+  const navigate = useNavigate();
   return (
     <div className="min-h-screen bg-[#05050f] text-white flex flex-col items-center px-8 pt-20 pb-10 relative overflow-hidden">
+      <button
+        onClick={() => navigate("/bounties", { state: { expandedBountyId: 1 } })}
+        className="fixed top-5 left-5 z-50 flex items-center gap-2 text-violet-400 hover:text-violet-300 transition-colors text-sm bg-white/5 hover:bg-white/10 border border-white/10 rounded-lg px-3 py-2"
+      >
+        <span className="text-lg">←</span>
+        Back to Bounties
+      </button>
 
       {/* Ambient glow */}
       <div className="absolute inset-0 pointer-events-none">

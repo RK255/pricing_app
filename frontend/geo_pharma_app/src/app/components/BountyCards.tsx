@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from "motion/react";
 import { useState } from "react";
 import { ArrowLeft, CheckSquare, AlertTriangle, Factory, Pill, Dna, Bug, FlaskConical, Target, TestTube, X, ChevronRight } from "lucide-react";
-import { useNavigate } from "react-router";
+import { useNavigate, useLocation } from "react-router";
 import { Header } from "./Header";
 
 interface Bounty {
@@ -14,6 +14,7 @@ interface Bounty {
   deliverables: string;
   highPriority?: boolean;
   bountyPage?: string;
+  bountyUrl?: string;
 }
 
 const bounties: Bounty[] = [
@@ -27,17 +28,19 @@ const bounties: Bounty[] = [
     deliverables: "Formal schema document, 10 fully-populated drug examples with source attribution, and a contributor guide for extending to the full dataset.",
     highPriority: true,
     bountyPage: "/fda-indications-bounty",
+    bountyUrl: "https://curator.geobrowser.io/bounty/19f11bc6f1a62ac434936af814d1f8b5/e4f219c39b2d4fb8a7ec74f2fa283639?spaces=19f11bc6f1a62ac434936af814d1f8b5",
   },
   {
     id: 2,
     title: "ATC Classification Mapping",
     icon: Target,
-    description: "Map the WHO Anatomical Therapeutic Chemical classification to the Pharma space. Assign all 5 ATC levels (anatomical group, therapeutic subgroup, pharmacological subgroup, chemical subgroup, chemical substance) to the top 10 ingredients/products.",
-    whyItMatters: "ATC is the global standard for drug categorization. It enables cross-walking to international datasets, understanding therapeutic class relationships, and querying by mechanism rather than just ingredient name. Currently the space lacks this hierarchical classification.",
-    whatToDo: "Identify ATC codes for top 10 ingredients from WHOCC or FDA mappings, create all 5 level entities in the graph, establish 'Classified As' relationships, and validate that the hierarchy supports queries like 'Show all ACE inhibitors' (pharmacological level) or 'All cardiovascular drugs' (anatomical level).",
-    deliverables: "Complete ATC hierarchy for 10 high-volume drugs with all 5 levels populated, relationship schema linking ingredients to classification nodes, and pattern for scaling to full ingredient set.",
+    description: "Map WHO ATC classification codes to existing Pharma ingredients to enable hierarchical drug class queries and cross-walks to international datasets. Assign all 5 ATC levels to the top 10 ingredients.",
+    whyItMatters: "ATC is the global standard for drug categorization. It enables cross-walking to international datasets and querying by mechanism rather than just ingredient name. Currently the space lacks this hierarchical classification.",
+    whatToDo: "Identify ATC codes for top 10 ingredients from WHOCC, create all 5 level entities, establish 'Classified As' relationships, and validate hierarchy queries like 'Show all ACE inhibitors'.",
+    deliverables: "Complete ATC hierarchy for 10 high-volume drugs with all 5 levels populated, relationship schema, and pattern for scaling.",
     highPriority: true,
     bountyPage: "/atc-bounty",
+    bountyUrl: "https://curator.geobrowser.io/bounty/19f11bc6f1a62ac434936af814d1f8b5/3a5443a2d62f4b09918ff06f0013dc0f?spaces=19f11bc6f1a62ac434936af814d1f8b5",
   },
   {
     id: 3,
@@ -107,7 +110,10 @@ const bounties: Bounty[] = [
 
 export function BountyCards() {
   const navigate = useNavigate();
-  const [expandedId, setExpandedId] = useState<number | null>(null);
+  const location = useLocation();
+  const [expandedId, setExpandedId] = useState<number | null>(
+    location.state?.expandedBountyId ?? null
+  );
 
   return (
     <div className="min-h-screen bg-[#05050f] text-gray-100 relative overflow-hidden">
@@ -145,8 +151,12 @@ export function BountyCards() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
-              onClick={() => setExpandedId(expandedId === bounty.id ? null : bounty.id)}
-              className={`bg-[#0a0a14] border rounded-2xl p-6 cursor-pointer transition-all hover:border-violet-500/30 hover:shadow-lg hover:shadow-violet-500/5 ${
+              onClick={() => bounty.id <= 2 ? setExpandedId(expandedId === bounty.id ? null : bounty.id) : null}
+              className={`bg-[#0a0a14] border rounded-2xl p-6 transition-all ${
+                bounty.id <= 2
+                  ? "cursor-pointer hover:border-violet-500/30 hover:shadow-lg hover:shadow-violet-500/5"
+                  : "cursor-not-allowed opacity-40 grayscale"
+              } ${
                 bounty.highPriority ? "border-l-4 border-l-pink-500 border-gray-800" : "border-gray-800"
               }`}
             >
@@ -157,18 +167,29 @@ export function BountyCards() {
                   </div>
                   <h3 className="font-bold text-white leading-tight text-sm">{bounty.title}</h3>
                 </div>
-                {bounty.highPriority && (
+                {bounty.highPriority && bounty.id <= 2 && (
                   <span className="px-2 py-1 bg-pink-500/20 text-pink-300 text-[10px] font-bold rounded-full uppercase">
                     Priority
+                  </span>
+                )}
+                {bounty.id > 2 && (
+                  <span className="px-2 py-1 bg-gray-500/20 text-gray-400 text-[10px] font-bold rounded-full uppercase whitespace-nowrap">
+                    Coming Soon
                   </span>
                 )}
               </div>
 
               <p className="text-sm text-gray-400 mb-4 line-clamp-3">{bounty.description}</p>
 
-              <div className="flex items-center text-xs text-violet-400 font-medium">
-                <span>Click to {expandedId === bounty.id ? "collapse" : "expand"}</span>
-                <ChevronRight className={`w-4 h-4 ml-1 transition-transform ${expandedId === bounty.id ? "rotate-90" : ""}`} />
+              <div className="flex items-center text-xs font-medium">
+                {bounty.id <= 2 ? (
+                  <>
+                    <span className="text-violet-400">Click to {expandedId === bounty.id ? "collapse" : "expand"}</span>
+                    <ChevronRight className={`w-4 h-4 ml-1 transition-transform ${expandedId === bounty.id ? "rotate-90" : ""}`} />
+                  </>
+                ) : (
+                  <span className="text-gray-500">Coming Soon</span>
+                )}
               </div>
             </motion.div>
           ))}
@@ -225,16 +246,27 @@ export function BountyCards() {
                         <div className="pt-4 border-t border-gray-800 space-y-3">
                           {bounty.bountyPage && (
                             <button
-                              onClick={() => navigate(bounty.bountyPage!)}
+                              onClick={() => navigate(bounty.bountyPage!, { state: { expandedBountyId: bounty.id } })}
                               className="w-full py-3 bg-gradient-to-r from-cyan-500 to-violet-500 hover:from-cyan-400 hover:to-violet-400 text-white rounded-xl font-medium transition-colors flex items-center justify-center gap-2"
                             >
                               View Bounty Page
                               <ChevronRight className="w-4 h-4" />
                             </button>
                           )}
-                          <button className="w-full py-3 bg-violet-500 hover:bg-violet-600 text-white rounded-xl font-medium transition-colors">
-                            Claim This Bounty
-                          </button>
+                          {bounty.bountyUrl ? (
+                            <a
+                              href={bounty.bountyUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="w-full py-3 bg-violet-500 hover:bg-violet-600 text-white rounded-xl font-medium transition-colors text-center block"
+                            >
+                              Claim This Bounty
+                            </a>
+                          ) : (
+                            <button className="w-full py-3 bg-violet-500 hover:bg-violet-600 text-white rounded-xl font-medium transition-colors">
+                              Claim This Bounty
+                            </button>
+                          )}
                         </div>
                       </div>
                     </>
