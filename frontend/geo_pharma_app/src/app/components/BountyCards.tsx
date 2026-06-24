@@ -167,7 +167,12 @@ export function BountyCards() {
                   </div>
                   <h3 className="font-bold text-white leading-tight text-sm">{bounty.title}</h3>
                 </div>
-                {bounty.highPriority && bounty.id <= 2 && (
+                {bounty.id === 2 && (
+                  <span className="px-2 py-1 bg-cyan-500/20 text-cyan-300 text-[10px] font-bold rounded-full uppercase">
+                    Allocated
+                  </span>
+                )}
+                {bounty.highPriority && bounty.id === 1 && (
                   <span className="px-2 py-1 bg-pink-500/20 text-pink-300 text-[10px] font-bold rounded-full uppercase">
                     Priority
                   </span>
@@ -178,6 +183,7 @@ export function BountyCards() {
                   </span>
                 )}
               </div>
+
 
               <p className="text-sm text-gray-400 mb-4 line-clamp-3">{bounty.description}</p>
 
