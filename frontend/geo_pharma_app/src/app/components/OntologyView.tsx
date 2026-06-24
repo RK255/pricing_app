@@ -177,9 +177,9 @@ const ontologySections: OntologySection[] = [
           {
             name: "Ingredient (IN)",
             propertyCount: 18,
-            properties: ["Semantic clinical drugs", "SMILES", "Pmid", "Multiple ingredients", "Canadian Branded Drugs", "RxCUI", "Semantic branded drugs", "Inchikey", "Tags", "Topics", "Canadian Generic Drugs", "Precise ingredients", "Dose forms", "Brand names", "Brand packs", "NDCs", "Generic packs", "ATC Classification"],
-            newProperties: ["ATC Classification"],
-            note: "ATTACHMENT POINT — New 'ATC Classification' property added"
+            properties: ["Semantic clinical drugs", "SMILES", "Pmid", "Multiple ingredients", "Canadian Branded Drugs", "RxCUI", "Semantic branded drugs", "Inchikey", "Tags", "Topics", "Canadian Generic Drugs", "Precise ingredients", "Dose forms", "Brand names", "Brand packs", "NDCs", "Generic packs", "ATC Classifications"],
+            newProperties: ["ATC Classifications"],
+            note: "ATTACHMENT POINT — New 'ATC Classifications' property added"
           }
         ]
       },
