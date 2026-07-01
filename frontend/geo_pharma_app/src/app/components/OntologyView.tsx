@@ -221,6 +221,365 @@ const ontologySections: OntologySection[] = [
         ]
       }
     ]
+  },
+  {
+    id: "adverse-events",
+    title: "Adverse Event Ontology",
+    subtitle: "Adding adverse event profiles to drugs at both ingredient and product levels. New 'Adverse Events' property attaches to SBD and SCD entities, linking to AdverseEvent and OrganSystem entities with severity, frequency, MedDRA classification, and FAERS traceability.",
+    attachmentPoint: "Layer 1 — Semantic Branded Drug (SBD) & Semantic Clinical Drug (SCD)",
+    layers: [
+      {
+        level: 0,
+        title: "Active Ingredients (Attachment Point)",
+        entityCount: 1,
+        isAttachmentPoint: true,
+        entities: [
+          {
+            name: "Ingredient (IN)",
+            propertyCount: 18,
+            properties: ["Semantic clinical drugs", "SMILES", "Pmid", "Multiple ingredients", "Canadian Branded Drugs", "RxCUI", "Semantic branded drugs", "Inchikey", "Tags", "Topics", "Canadian Generic Drugs", "Precise ingredients", "Dose forms", "Brand names", "Brand packs", "NDCs", "Generic packs", "Adverse Events"],
+            newProperties: ["Adverse Events"],
+            note: "ATTACHMENT POINT — New 'Adverse Events' property added. AEs link to IN, SBD, and SCD via HAS_ADVERSE_EVENT."
+          }
+        ]
+      },
+      {
+        level: 1,
+        title: "Drug Products (Attachment Point)",
+        entityCount: 2,
+        isAttachmentPoint: true,
+        entities: [
+          {
+            name: "Semantic Branded Drug (SBD)",
+            propertyCount: 10,
+            properties: ["Multiple ingredients", "Precise ingredients", "Tags", "RxCUI", "Brand packs", "Topics", "Ingredients", "Brand names", "NDCs", "Adverse Events"],
+            newProperties: ["Adverse Events"],
+            note: "ATTACHMENT POINT — New 'Adverse Events' property added. Product-level AE attachment where FAERS identifies specific brands."
+          },
+          {
+            name: "Semantic Clinical Drug (SCD)",
+            propertyCount: 5,
+            properties: ["RxCUI", "Generic packs", "Multiple ingredients", "Precise ingredients", "Adverse Events"],
+            newProperties: ["Adverse Events"],
+            note: "ATTACHMENT POINT — New 'Adverse Events' property added. Product-level AE attachment for generic products."
+          }
+        ]
+      },
+      {
+        title: "Adverse Events & Organ Systems",
+        entityCount: 2,
+        isNew: true,
+        entities: [
+          {
+            name: "AdverseEvent (AE)",
+            propertyCount: 8,
+            properties: ["Name", "Severity", "Frequency", "FAERS Case ID", "MedDRA Code", "MedDRA Preferred Term", "Report Date", "FAERS Source Quarter"],
+            note: "NEW ENTITY — Unique per drug+event pair (identified by {rxcui}:{meddra_code}). Linked via HAS_ADVERSE_EVENT from IN/SBD/SCD."
+          },
+          {
+            name: "OrganSystem (OS)",
+            propertyCount: 1,
+            properties: ["Name"],
+            note: "NEW ENTITY — Named using MedDRA System Organ Class (SOC) terminology. Linked from AE via AFFECTS_ORGAN_SYSTEM."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "supply-chain",
+    title: "Supply Chain Ontology",
+    subtitle: "Mapping manufacturer → brand → product → ingredient relationships across the US pharmaceutical supply chain. New 'Manufacturer' property on NDC entities, with Manufacturer and Establishment entities linking to existing BN, SBD, and NDC entities via MANUFACTURED_BY, OWNS_BRAND, OPERATES_FACILITY, and PRODUCES_AT relations.",
+    attachmentPoint: "Layer 2 — NDC",
+    layers: [
+      {
+        level: 2,
+        title: "Product Codes (Attachment Point)",
+        entityCount: 1,
+        isAttachmentPoint: true,
+        entities: [
+          {
+            name: "NDC",
+            propertyCount: 20,
+            properties: ["Dosage Form Score", "Cost Plus Unit Price", "US Drug Application Approval Number", "US Drug Labeler", "US Drug Marketing Start Date", "NDC10", "Dosage Form Size", "Dosage Form Shape", "SPL Set ID", "NADAC Unit Price", "Dosage Form Imprint Code", "Dosage Form Color", "NDC11", "US Drug Approval Type", "FDA Drug Label Type", "Dosage Form Color Description", "Topics", "Tags", "Drug Marketing Status", "Manufacturer"],
+            newProperties: ["Manufacturer"],
+            note: "ATTACHMENT POINT — New 'Manufacturer' property added. Elevates flat US_DRUG_LABELER text into graph relationship. NDC links to Establishment via PRODUCES_AT."
+          }
+        ]
+      },
+      {
+        title: "Manufacturers & Establishments",
+        entityCount: 2,
+        isNew: true,
+        entities: [
+          {
+            name: "Manufacturer (MFR)",
+            propertyCount: 2,
+            properties: ["Name", "Manufacturer DUNS"],
+            note: "NEW ENTITY — Corporate entity that owns drug brands and oversees production. Links to BN via OWNS_BRAND, to SBD via MANUFACTURED_BY, and to EST via OPERATES_FACILITY."
+          },
+          {
+            name: "Establishment (EST)",
+            propertyCount: 7,
+            properties: ["Name", "FDA Establishment ID", "FEI Number", "Address", "City", "State", "Country"],
+            note: "NEW ENTITY — FDA-registered manufacturing facility. Links from MFR via OPERATES_FACILITY and from NDC via PRODUCES_AT."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "oncology-regimens",
+    title: "Oncology Treatment Regimens",
+    subtitle: "Grouping oncology drugs into multi-agent treatment protocols. New 'Part of Regimen' property attaches to IN entities, linking to TreatmentRegimen, RegimenComponent, and IndicationContext entities with dosing schedules, sequencing, and NCCN guideline categories.",
+    attachmentPoint: "Layer 0 — Ingredient (IN)",
+    layers: [
+      {
+        level: 0,
+        title: "Active Ingredients (Attachment Point)",
+        entityCount: 1,
+        isAttachmentPoint: true,
+        entities: [
+          {
+            name: "Ingredient (IN)",
+            propertyCount: 18,
+            properties: ["Semantic clinical drugs", "SMILES", "Pmid", "Multiple ingredients", "Canadian Branded Drugs", "RxCUI", "Semantic branded drugs", "Inchikey", "Tags", "Topics", "Canadian Generic Drugs", "Precise ingredients", "Dose forms", "Brand names", "Brand packs", "NDCs", "Generic packs", "Part of Regimen"],
+            newProperties: ["Part of Regimen"],
+            note: "ATTACHMENT POINT — New 'Part of Regimen' property added. IN links to TreatmentRegimen via PART_OF_REGIMEN."
+          }
+        ]
+      },
+      {
+        title: "Treatment Regimens & Components",
+        entityCount: 3,
+        isNew: true,
+        entities: [
+          {
+            name: "TreatmentRegimen",
+            propertyCount: 2,
+            properties: ["Name", "Regimen Code"],
+            note: "NEW ENTITY — The protocol itself (e.g., R-CHOP, FOLFOX4, AC-T). Links to RegimenComponent via HAS_COMPONENT and to IndicationContext via REGIMEN_FOR_INDICATION."
+          },
+          {
+            name: "RegimenComponent",
+            propertyCount: 5,
+            properties: ["Name", "Cycle Number", "Day of Cycle", "Dose", "Route"],
+            note: "NEW ENTITY — A specific drug's role within a regimen, carrying dosing metadata. Links to IN via COMPONENT_FOR_INGREDIENT and to other components via SEQUENCED_AFTER."
+          },
+          {
+            name: "IndicationContext",
+            propertyCount: 3,
+            properties: ["Name", "Line of Therapy", "NCCN Category"],
+            note: "NEW ENTITY — The cancer type + line of therapy the regimen addresses (e.g., DLBCL 1st line). Linked from TreatmentRegimen via REGIMEN_FOR_INDICATION."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "biosimilars",
+    title: "Biosimilar Reference Product Mapping",
+    subtitle: "Mapping FDA-approved biosimilars to their reference products with interchangeability status. New 'Biosimilar To' property attaches to SBD entities, linking to existing Precise Ingredient (PIN) entities extended with Purple Book metadata including approval dates, interchangeability status, and BLA pathway classification.",
+    attachmentPoint: "Layer 1 — Semantic Branded Drug (SBD)",
+    layers: [
+      {
+        level: 1,
+        title: "Drug Products (Attachment Point)",
+        entityCount: 1,
+        isAttachmentPoint: true,
+        entities: [
+          {
+            name: "Semantic Branded Drug (SBD)",
+            propertyCount: 10,
+            properties: ["Multiple ingredients", "Precise ingredients", "Tags", "RxCUI", "Brand packs", "Topics", "Ingredients", "Brand names", "NDCs", "Biosimilar To"],
+            newProperties: ["Biosimilar To"],
+            note: "ATTACHMENT POINT — New 'Biosimilar To' property added. SBD (biosimilar) links to SBD (reference) or IN via BIOSIMILAR_TO relation."
+          }
+        ]
+      },
+      {
+        title: "Biosimilar Ingredients (Extended PIN)",
+        entityCount: 1,
+        isNew: true,
+        entities: [
+          {
+            name: "Precise Ingredient (PIN) — Extended",
+            propertyCount: 9,
+            properties: ["Name", "RxCUI", "Biosimilar Approval Date", "Interchangeability Status", "Interchangeability Date", "Reference Product Name", "Purple Book ID", "BLA Application Type", "Inactive Ingredients"],
+            newProperties: ["Biosimilar Approval Date", "Interchangeability Status", "Interchangeability Date", "Reference Product Name", "Purple Book ID", "BLA Application Type", "Inactive Ingredients"],
+            note: "EXISTING ENTITY TYPE EXTENDED — No new entity types created. PIN already represents biosimilars in v11/v12 importer. Extended with BIOSIMILAR_TO, INTERCHANGEABLE_WITH, and SAME_REFERENCE_PRODUCT relations and 7 new Purple Book properties."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "antibiogram-resistance",
+    title: "Antibiogram Resistance Patterns",
+    subtitle: "Mapping bacterial pathogens to their resistance profiles against antibiotic classes using CDC antibiogram data. New 'Resistance Profiles' property attaches to IN entities, linking to Pathogen, ResistanceProfile, AntibiogramReport, AntibioticClass, BreakpointStandard, and Geography entities with susceptibility percentages and CLSI breakpoints.",
+    attachmentPoint: "Layer 0 — Ingredient (IN)",
+    layers: [
+      {
+        level: 0,
+        title: "Active Ingredients (Attachment Point)",
+        entityCount: 1,
+        isAttachmentPoint: true,
+        entities: [
+          {
+            name: "Ingredient (IN)",
+            propertyCount: 18,
+            properties: ["Semantic clinical drugs", "SMILES", "Pmid", "Multiple ingredients", "Canadian Branded Drugs", "RxCUI", "Semantic branded drugs", "Inchikey", "Tags", "Topics", "Canadian Generic Drugs", "Precise ingredients", "Dose forms", "Brand names", "Brand packs", "NDCs", "Generic packs", "Resistance Profiles"],
+            newProperties: ["Resistance Profiles"],
+            note: "ATTACHMENT POINT — New 'Resistance Profiles' property added. Antibiotic IN entities link to AntibioticClass via BELONGS_TO_CLASS and are tested via ResistanceProfile's TESTED_AGAINST relation."
+          }
+        ]
+      },
+      {
+        title: "Pathogens, Resistance Profiles & Standards",
+        entityCount: 6,
+        isNew: true,
+        entities: [
+          {
+            name: "Pathogen",
+            propertyCount: 5,
+            properties: ["Name", "NCBI Taxonomy ID", "Pathogen Phenotype", "Mechanism of Resistance", "CDC AR Threat Level"],
+            note: "NEW ENTITY — Bacterial species/phenotype (e.g., MRSA, CRE, VRE). Links to ResistanceProfile via HAS_RESISTANCE_PROFILE."
+          },
+          {
+            name: "ResistanceProfile",
+            propertyCount: 8,
+            properties: ["Name", "Susceptibility Percent", "Resistance Percent", "Intermediate Percent", "Sample Size", "Report Year", "Isolate Source", "Data Source"],
+            note: "NEW ENTITY — Single susceptibility data point: one pathogen + one antibiotic + one geography + one time period. Links to IN via TESTED_AGAINST, to Geography via REPORTED_IN_GEOGRAPHY, and to AntibiogramReport via PART_OF_REPORT."
+          },
+          {
+            name: "AntibiogramReport",
+            propertyCount: 4,
+            properties: ["Name", "Report Year", "Data Source", "Source URL"],
+            note: "NEW ENTITY — Container for a set of resistance profiles from a single source/report period (e.g., CDC NHSN AR Report 2022)."
+          },
+          {
+            name: "AntibioticClass",
+            propertyCount: 1,
+            properties: ["Name"],
+            note: "NEW ENTITY — Class-level grouping for antibiotics (e.g., Glycopeptides, Carbapenems). Maps to ATC J01 hierarchy. Links to BreakpointStandard via HAS_BREAKPOINT."
+          },
+          {
+            name: "BreakpointStandard",
+            propertyCount: 7,
+            properties: ["Name", "Organization", "Breakpoint Version", "S Breakpoint MIC", "I Breakpoint MIC", "R Breakpoint MIC", "Breakpoint Type"],
+            note: "NEW ENTITY — CLSI or EUCAST interpretive criteria (e.g., CLSI M100 32nd Edition). Defines S/I/R thresholds for antibiotic-pathogen pairs."
+          },
+          {
+            name: "Geography",
+            propertyCount: 4,
+            properties: ["Name", "Facility Type", "Geographic Level", "State Code"],
+            note: "NEW ENTITY — Geographic context entity (national, state, facility-level). Enables spatial stratification of resistance data."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "drug-pipeline",
+    title: "Drug Development Pipeline",
+    subtitle: "Creating entities for drugs in clinical development. New 'Pipeline Status' property attaches to IN entities via GRADUATES_TO, linking to InvestigationalDrug, ClinicalTrial, DrugTarget, and Sponsor entities with trial metadata, molecular targets, and mechanism of action from ClinicalTrials.gov.",
+    attachmentPoint: "Layer 0 — Ingredient (IN)",
+    layers: [
+      {
+        level: 0,
+        title: "Active Ingredients (Attachment Point)",
+        entityCount: 1,
+        isAttachmentPoint: true,
+        entities: [
+          {
+            name: "Ingredient (IN)",
+            propertyCount: 18,
+            properties: ["Semantic clinical drugs", "SMILES", "Pmid", "Multiple ingredients", "Canadian Branded Drugs", "RxCUI", "Semantic branded drugs", "Inchikey", "Tags", "Topics", "Canadian Generic Drugs", "Precise ingredients", "Dose forms", "Brand names", "Brand packs", "NDCs", "Generic packs", "Pipeline Status"],
+            newProperties: ["Pipeline Status"],
+            note: "ATTACHMENT POINT — New 'Pipeline Status' property added. Approved investigational agents link to existing IN entities via GRADUATES_TO relation."
+          }
+        ]
+      },
+      {
+        title: "Pipeline Entities",
+        entityCount: 4,
+        isNew: true,
+        entities: [
+          {
+            name: "InvestigationalDrug (IDG)",
+            propertyCount: 8,
+            properties: ["Name", "Mechanism of Action", "Pipeline Status", "Therapeutic Area", "Highest Phase Reached", "Molecular Formula", "RxCUI", "SMILES"],
+            note: "NEW ENTITY — Drug candidate in clinical development (Phase 1-3 or recently approved). Links to DrugTarget via TARGETS, to IN via GRADUATES_TO (for approved agents)."
+          },
+          {
+            name: "ClinicalTrial (CT)",
+            propertyCount: 9,
+            properties: ["Name", "NCT ID", "Trial Phase", "Trial Status", "Start Date", "End Date", "Enrollment Count", "Trial Title", "Study Type"],
+            note: "NEW ENTITY — Registered clinical trial from ClinicalTrials.gov. Links to InvestigationalDrug via INVESTIGATES, to Sponsor via SPONSORED_BY, and to Disease via TRIAL_FOR_INDICATION."
+          },
+          {
+            name: "DrugTarget (DGT)",
+            propertyCount: 3,
+            properties: ["Name", "Target Symbol", "Target Family"],
+            note: "NEW ENTITY — Molecular target (e.g., KRAS G12C, Factor XI, TYK2). Target Symbol uses HGNC gene symbol convention."
+          },
+          {
+            name: "Sponsor (SP)",
+            propertyCount: 3,
+            properties: ["Name", "Sponsor Type", "Sponsor Class"],
+            note: "NEW ENTITY — Organization sponsoring a clinical trial (Industry, Academic, Government). Links to InvestigationalDrug via HAS_PIPELINE_AGENT."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "trial-outcomes",
+    title: "Clinical Trial Outcomes Data",
+    subtitle: "Structured storage for clinical trial results. New 'Trial Outcomes' property attaches to SBD entities, linking to TrialOutcome, Endpoint, and StatisticalResult entities with p-values, hazard ratios, confidence intervals, and sample sizes from published landmark trials.",
+    attachmentPoint: "Layer 1 — Semantic Branded Drug (SBD)",
+    layers: [
+      {
+        level: 1,
+        title: "Drug Products (Attachment Point)",
+        entityCount: 1,
+        isAttachmentPoint: true,
+        entities: [
+          {
+            name: "Semantic Branded Drug (SBD)",
+            propertyCount: 10,
+            properties: ["Multiple ingredients", "Precise ingredients", "Tags", "RxCUI", "Brand packs", "Topics", "Ingredients", "Brand names", "NDCs", "Trial Outcomes"],
+            newProperties: ["Trial Outcomes"],
+            note: "ATTACHMENT POINT — New 'Trial Outcomes' property added. SBD and IN entities link to TrialOutcome via HAS_OUTCOME relation."
+          }
+        ]
+      },
+      {
+        title: "Trial Outcomes & Statistical Results",
+        entityCount: 3,
+        isNew: true,
+        entities: [
+          {
+            name: "TrialOutcome",
+            propertyCount: 4,
+            properties: ["Name", "NCT ID", "Trial Phase", "Trial Status"],
+            note: "NEW ENTITY — Results entity for a completed clinical trial (e.g., EMPA-REG OUTCOME). Links to Endpoint via MEASURED_ENDPOINT and to comparator via COMPARED_AGAINST."
+          },
+          {
+            name: "Endpoint",
+            propertyCount: 2,
+            properties: ["Name", "Endpoint Type"],
+            note: "NEW ENTITY — A measured outcome definition (e.g., Overall Survival, 3-Point MACE). Endpoint Type: primary, secondary, exploratory, or safety."
+          },
+          {
+            name: "StatisticalResult",
+            propertyCount: 16,
+            properties: ["Name", "P-Value", "Hazard Ratio", "Confidence Interval Lower", "Confidence Interval Upper", "Confidence Interval Level", "Sample Size Treatment", "Sample Size Control", "Median Survival Treatment", "Median Survival Control", "NNT", "Publication DOI", "Treatment Arm Description", "Comparator Arm Description", "Result Direction", "Statistical Significance"],
+            note: "NEW ENTITY — Single quantitative result (one metric for one endpoint in one arm comparison). Links to Endpoint via STATISTICAL_RESULT_OF. Reuses existing PMID property for PubMed linkage."
+          }
+        ]
+      }
+    ]
   }
 ];
 
@@ -244,7 +603,7 @@ export function OntologyView() {
 
   const toggleEntity = (entityKey: string) => {
     const newExpanded = new Set(expandedEntities);
-    if (newExpanded.has(entityKey)) newExpanded.delete(key);
+    if (newExpanded.has(entityKey)) newExpanded.delete(entityKey);
     else newExpanded.add(entityKey);
     setExpandedEntities(newExpanded);
   };

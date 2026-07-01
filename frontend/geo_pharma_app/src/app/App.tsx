@@ -9,6 +9,15 @@ import { ATCBountySlide }  from "./components/ATCBountySlide";
 import { FDAIndicationsBountySlide } from "./components/FDAIndicationsBountySlide";
 import DrugInformationPage from './components/DrugInformationPage';
 
+// New bounty 1-pagers (IDs 3-9)
+import { Bounty3AdverseEvents }      from "./components/Bounty3AdverseEvents";
+import { Bounty4SupplyChain }        from "./components/Bounty4SupplyChain";
+import { Bounty5OncologyRegimens }  from "./components/Bounty5OncologyRegimens";
+import { Bounty6Biosimilars }       from "./components/Bounty6Biosimilars";
+import { Bounty7Antibiogram }       from "./components/Bounty7Antibiogram";
+import { Bounty8DrugPipeline }       from "./components/Bounty8DrugPipeline";
+import { Bounty9ClinicalTrials }    from "./components/Bounty9ClinicalTrials";
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -23,6 +32,15 @@ export default function App() {
           <Route path="/ontology"    element={<OntologyView />} />
           <Route path="/atc-bounty" element={<ATCBountySlide />} />
           <Route path="/fda-indications-bounty" element={<FDAIndicationsBountySlide />} />
+
+          {/* New bounty routes (IDs 3-9) */}
+          <Route path="/adverse-events-bounty"    element={<Bounty3AdverseEvents />} />
+          <Route path="/supply-chain-bounty"      element={<Bounty4SupplyChain />} />
+          <Route path="/oncology-regimens-bounty" element={<Bounty5OncologyRegimens />} />
+          <Route path="/biosimilar-bounty"        element={<Bounty6Biosimilars />} />
+          <Route path="/antibiogram-bounty"       element={<Bounty7Antibiogram />} />
+          <Route path="/drug-pipeline-bounty"      element={<Bounty8DrugPipeline />} />
+          <Route path="/clinical-trials-bounty"   element={<Bounty9ClinicalTrials />} />
         </Routes>
       </div>
     </BrowserRouter>

@@ -274,6 +274,15 @@ export function LandingPage() {
                   {label}
                 </button>
               ))}
+              <a
+                href="https://curator.geobrowser.io/community/f4b2c309f04048e7afdd0172fa10a1d4/details?spaceId=19f11bc6f1a62ac434936af814d1f8b5&occurrenceStart=1783526400000"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-left text-white/45 hover:text-violet-400 transition-colors py-4 text-sm font-medium"
+                style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }}
+              >
+                Pharma Space Call
+              </a>
             </motion.nav>
           </>
         )}

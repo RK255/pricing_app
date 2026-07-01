@@ -51,6 +51,8 @@ const bounties: Bounty[] = [
     whatToDo: "Design AE entities and relationships (drug → AE → severity → organ system), identify FAERS extraction methodology, create a sample set of ~20 adverse events across 5 drugs, and validate query patterns.",
     deliverables: "AE ontology schema, sample dataset demonstrating all relationship types, data source documentation, and validation that the structure supports meaningful safety queries.",
     highPriority: true,
+    bountyPage: "/adverse-events-bounty",
+    bountyUrl: "",
   },
   {
     id: 4,
@@ -60,6 +62,8 @@ const bounties: Bounty[] = [
     whyItMatters: "Drugs do not appear from nowhere. Supply chain visibility enables shortage tracking, recall management, and market analysis. Currently the 16,000 products exist as disconnected entities with no manufacturer context.",
     whatToDo: "Define the supply chain hierarchy, identify top 3 manufacturers, build complete relationship chains for each, validate against FDA establishment data, and document the extension pattern.",
     deliverables: "Supply chain ontology schema, three complete manufacturer subgraphs with full relationship chains, source documentation, and pattern guide for additional manufacturers.",
+    bountyPage: "/supply-chain-bounty",
+    bountyUrl: "",
   },
   {
     id: 5,
@@ -69,6 +73,8 @@ const bounties: Bounty[] = [
     whyItMatters: "Oncology treats with combinations, not single drugs. The space currently has individual agents but no visibility into how they combine into curative regimens. This connects products into clinically meaningful treatment patterns.",
     whatToDo: "Identify 10 standard regimens from authoritative guidelines, map each component product already in the space, create 'Part of Regimen' relationships, and document dosing schedules and indication context.",
     deliverables: "10 complete regimen subgraphs showing component products and their relationships, guideline source documentation, and schema for additional regimen mapping.",
+    bountyPage: "/oncology-regimens-bounty",
+    bountyUrl: "",
   },
   {
     id: 6,
@@ -78,6 +84,8 @@ const bounties: Bounty[] = [
     whyItMatters: "Biosimilars are interchangeable but not identical. Pharmacists need to know substitution eligibility. Clinicians need to see which reference products have biosimilar competition. Currently the space treats biosimilars as unrelated products.",
     whatToDo: "Identify all FDA-listed biosimilars, map to reference products using Purple Book data, extract inactive ingredients from labels, flag interchangeability status, and create 'Biosimilar To' relationships.",
     deliverables: "Complete biosimilar-reference product mappings for all US-approved biosimilars, interchangeability flags, inactive ingredient lists, and relationship schema for future biosimilar approvals.",
+    bountyPage: "/biosimilar-bounty",
+    bountyUrl: "",
   },
   {
     id: 7,
@@ -87,6 +95,8 @@ const bounties: Bounty[] = [
     whyItMatters: "Prescribing antibiotics blindly drives resistance. Local antibiograms guide empiric therapy, but this data is trapped in hospital reports or not aggregated. The space needs bug-drug-resistance relationships to support intelligent prescribing.",
     whatToDo: "Design the resistance ontology (bug → drug → susceptibility/resistance → geography/time), identify CDC NHSN antibiogram data sources, map top 10 resistant pathogens (MRSA, CRE, VRE) against relevant antibiotic classes, and validate geographic stratification.",
     deliverables: "Resistance ontology schema, susceptibility/resistance mappings for priority pathogens, CDC data integration pattern, and queryable geographic resistance profiles.",
+    bountyPage: "/antibiogram-bounty",
+    bountyUrl: "",
   },
   {
     id: 8,
@@ -96,6 +106,8 @@ const bounties: Bounty[] = [
     whyItMatters: "The space captures approved drugs but misses what's coming. Pipeline visibility enables forecasting, competitive intelligence, and early awareness of mechanism classes. Today's Phase 3 is tomorrow's approved product.",
     whatToDo: "Design pipeline entity schema (phase, sponsor, target, indication), extract Phase 2-3 candidates from ClinicalTrials.gov and FDA pipelines, create relationships to targets and disease states, and establish update cadence for status changes.",
     deliverables: "Pipeline ontology schema, 50+ investigational drug entries with trial status, ClinicalTrials.gov integration pattern, and documentation for maintaining currency as trials progress or fail.",
+    bountyPage: "/drug-pipeline-bounty",
+    bountyUrl: "",
   },
   {
     id: 9,
@@ -105,6 +117,8 @@ const bounties: Bounty[] = [
     whyItMatters: 'Trial registration data (ClinicalTrials.gov) is just metadata. The actual evidence—did the drug work, how well, in how many patients—lives in publications. Without structured outcome data, the space cannot answer "What is the NNT for atorvastatin in primary prevention?" or compare efficacy across drugs.',
     whatToDo: "Design outcomes ontology (trial → drug → endpoint → result → metric), identify extraction methodology from PubMed and FDA reviews, populate 10 landmark trials with full result sets including primary/secondary endpoints and safety data, and validate query patterns for comparative effectiveness questions.",
     deliverables: "Trial outcomes ontology schema, 10 complete trial result sets with quantitative outcomes, extraction methodology documentation, and demonstrated queryability for evidence-based comparisons.",
+    bountyPage: "/clinical-trials-bounty",
+    bountyUrl: "",
   },
 ];
 
@@ -151,9 +165,9 @@ export function BountyCards() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
-              onClick={() => bounty.id <= 2 ? setExpandedId(expandedId === bounty.id ? null : bounty.id) : null}
+              onClick={() => bounty.bountyPage ? setExpandedId(expandedId === bounty.id ? null : bounty.id) : null}
               className={`bg-[#0a0a14] border rounded-2xl p-6 transition-all ${
-                bounty.id <= 2
+                bounty.bountyPage
                   ? "cursor-pointer hover:border-violet-500/30 hover:shadow-lg hover:shadow-violet-500/5"
                   : "cursor-not-allowed opacity-40 grayscale"
               } ${
@@ -172,12 +186,12 @@ export function BountyCards() {
                     Allocated
                   </span>
                 )}
-                {bounty.highPriority && bounty.id === 1 && (
+                {bounty.highPriority && bounty.bountyPage && bounty.id !== 2 && (
                   <span className="px-2 py-1 bg-pink-500/20 text-pink-300 text-[10px] font-bold rounded-full uppercase">
                     Priority
                   </span>
                 )}
-                {bounty.id > 2 && (
+                {!bounty.bountyPage && (
                   <span className="px-2 py-1 bg-gray-500/20 text-gray-400 text-[10px] font-bold rounded-full uppercase whitespace-nowrap">
                     Coming Soon
                   </span>
@@ -188,7 +202,7 @@ export function BountyCards() {
               <p className="text-sm text-gray-400 mb-4 line-clamp-3">{bounty.description}</p>
 
               <div className="flex items-center text-xs font-medium">
-                {bounty.id <= 2 ? (
+                {bounty.bountyPage ? (
                   <>
                     <span className="text-violet-400">Click to {expandedId === bounty.id ? "collapse" : "expand"}</span>
                     <ChevronRight className={`w-4 h-4 ml-1 transition-transform ${expandedId === bounty.id ? "rotate-90" : ""}`} />
@@ -269,8 +283,11 @@ export function BountyCards() {
                               Claim This Bounty
                             </a>
                           ) : (
-                            <button className="w-full py-3 bg-violet-500 hover:bg-violet-600 text-white rounded-xl font-medium transition-colors">
-                              Claim This Bounty
+                            <button
+                              disabled
+                              className="w-full py-3 bg-gray-700 text-gray-400 rounded-xl font-medium cursor-not-allowed opacity-50"
+                            >
+                              Claim This Bounty (Not Yet Live)
                             </button>
                           )}
                         </div>
