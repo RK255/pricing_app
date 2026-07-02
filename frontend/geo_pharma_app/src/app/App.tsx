@@ -8,6 +8,7 @@ import { OntologyView }    from "./components/OntologyView";
 import { ATCBountySlide }  from "./components/ATCBountySlide";
 import { FDAIndicationsBountySlide } from "./components/FDAIndicationsBountySlide";
 import DrugInformationPage from './components/DrugInformationPage';
+import Top300Coverage      from './components/Top300Coverage';
 
 // New bounty 1-pagers (IDs 3-9)
 import { Bounty3AdverseEvents }      from "./components/Bounty3AdverseEvents";
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="/"            element={<LandingPage />} />
           <Route path="/explorer"    element={<MarketCrossSection />} />
           <Route path="/drug-info" element={<DrugInformationPage />} />
+          <Route path="/top-300-coverage" element={<Top300Coverage />} />
           <Route path="/pharma-detail" element={<PharmaDetail />} />
           <Route path="/bounties"    element={<BountyCards />} />
           <Route path="/beta-lactam" element={<BetaLactamStory />} />

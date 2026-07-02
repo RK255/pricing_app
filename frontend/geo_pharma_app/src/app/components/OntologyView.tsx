@@ -657,7 +657,7 @@ export function OntologyView() {
                       key={layerKey}
                       className={`bg-[#0a0a14] border rounded-2xl overflow-hidden ${
                         layer.isAttachmentPoint
-                          ? "border-cyan-500/40 shadow-[0_0_20px_rgba(34,211,238,0.1)]"
+                          ? "border-pink-500/30 shadow-[0_0_15px_rgba(236,72,153,0.25)]"
                           : layer.isNew
                           ? "border-amber-500/30"
                           : "border-gray-800"

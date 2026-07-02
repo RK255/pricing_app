@@ -1,0 +1,6248 @@
+{
+  "generated_at": "2026-07-02T02:55:54Z",
+  "summary": {
+    "total_ingredients_scanned": 5095,
+    "ingredients_with_products": 4137,
+    "dead_end_pins": 737,
+    "redundant_pins": 471,
+    "dead_end_ins": 171,
+    "dead_end_mins": 50,
+    "already_blacklisted": 948,
+    "new_candidates": 10
+  },
+  "redundant_pins": [
+    {
+      "name": "Abacavir sulfate",
+      "entity_id": "19f521825f3f25e61ed50b8ba0e52acd",
+      "parent_in": "abacavir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "acebutolol hydrochloride",
+      "entity_id": "5ce2cd467f846cc9467a2d3ed305f74e",
+      "parent_in": "acebutolol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 16
+    },
+    {
+      "name": "Aceclidine hydrochloride",
+      "entity_id": "49334485436d38e8639c1e2509fadcaf",
+      "parent_in": "aceclidine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "acetazolamide sodium",
+      "entity_id": "e666b6680d0278731737718213b8124b",
+      "parent_in": "acetazolamide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Acoramidis hydrochloride",
+      "entity_id": "1c2bdaefb98d902f2928d6853c4b2d58",
+      "parent_in": "acoramidis",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "acyclovir sodium",
+      "entity_id": "fc8601e2b8c775b08eccb3093ef4351d",
+      "parent_in": "acyclovir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 48
+    },
+    {
+      "name": "adenosine monophosphate",
+      "entity_id": "046ea368dea3b66a58e72affcf4b60c4",
+      "parent_in": "adenosine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 18
+    },
+    {
+      "name": "albuterol sulfate",
+      "entity_id": "9fe87512e0f92240d299730131a30d9a",
+      "parent_in": "albuterol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 54
+    },
+    {
+      "name": "Alectinib hydrochloride",
+      "entity_id": "a86e72e6db9786bbec1a8ae3777b5323",
+      "parent_in": "alectinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Alendronate sodium",
+      "entity_id": "259b62bba783565cd0666f9e7a0f3f26",
+      "parent_in": "alendronate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Aliskiren hemifumarate",
+      "entity_id": "c1734b440b73c268fdb80004d93a9b48",
+      "parent_in": "aliskiren",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "allopurinol sodium",
+      "entity_id": "29af4d9551934ef12fb3c57951d3f04b",
+      "parent_in": "allopurinol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 16
+    },
+    {
+      "name": "Almotriptan malate",
+      "entity_id": "d7b72ad8af101f9d93411625401a161f",
+      "parent_in": "almotriptan",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Alogliptin benzoate",
+      "entity_id": "a4f1fe95dc3b24d0a46640dc250871be",
+      "parent_in": "alogliptin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 18
+    },
+    {
+      "name": "Alosetron hydrochloride",
+      "entity_id": "80a302015d9f99d084938681e7653d45",
+      "parent_in": "alosetron",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Aluminum sulfate octadecahydrate",
+      "entity_id": "5ab46d2921693fb562e924c6136900fd",
+      "parent_in": "aluminum sulfate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Alvimopan anhydrous",
+      "entity_id": "ef7a17375b825693f57c6b381a8afdd5",
+      "parent_in": "alvimopan",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Amifampridine phosphate",
+      "entity_id": "240f7f08cb055bbf205d0738c8984df1",
+      "parent_in": "amifampridine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Amifostine anhydrous",
+      "entity_id": "02ba91d0d65dfb9a1528ec6eae4bc635",
+      "parent_in": "amifostine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "amikacin sulfate",
+      "entity_id": "dbab4af4029c42f6fde5c327d5b63b49",
+      "parent_in": "amikacin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 13
+    },
+    {
+      "name": "aminophylline dihydrate",
+      "entity_id": "4c305d2c79935950a24a9dafdcd3ac22",
+      "parent_in": "aminophylline",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Amlodipine benzoate",
+      "entity_id": "319cba34c4bbfa9d94a2943477c9bc97",
+      "parent_in": "amlodipine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 34
+    },
+    {
+      "name": "Amlodipine besylate",
+      "entity_id": "343e7080880a4ba0bd1af2d4a3f5c1ff",
+      "parent_in": "amlodipine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 34
+    },
+    {
+      "name": "amoxicillin anhydrous",
+      "entity_id": "1763fef9b1e3efb0764bbcd7ac39ae09",
+      "parent_in": "amoxicillin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 26
+    },
+    {
+      "name": "amoxicillin sodium",
+      "entity_id": "fa5db4c5118f6f75c642ccadec8b17d9",
+      "parent_in": "amoxicillin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 26
+    },
+    {
+      "name": "amphetamine aspartate",
+      "entity_id": "3b1af91e9adcb4378c5bd8ce275c183f",
+      "parent_in": "amphetamine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 38
+    },
+    {
+      "name": "ampicillin sodium",
+      "entity_id": "9e2224e6c89529f093917ab07fb58c89",
+      "parent_in": "ampicillin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 40
+    },
+    {
+      "name": "ampicillin trihydrate",
+      "entity_id": "d5546d2660784cb02594efacc8b03393",
+      "parent_in": "ampicillin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 40
+    },
+    {
+      "name": "Anagrelide hydrochloride",
+      "entity_id": "47f6b6a087123dfd88e0b9b7f2c97885",
+      "parent_in": "anagrelide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Apraclonidine hydrochloride",
+      "entity_id": "d1c4862f0ae3c7ec69b580318c02ec0a",
+      "parent_in": "apraclonidine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Arformoterol tartrate",
+      "entity_id": "263301e35a4abd2c66c0e9198f149acf",
+      "parent_in": "arformoterol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Argatroban anhydrous",
+      "entity_id": "dda58a3611e38ebf12d355ee69a002f1",
+      "parent_in": "argatroban",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Articaine hydrochloride",
+      "entity_id": "ee3116cb752b7b07475940f3a3aa6eed",
+      "parent_in": "articaine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Asciminib hydrochloride",
+      "entity_id": "4207221c9d664987555591c80453859d",
+      "parent_in": "asciminib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Asenapine maleate",
+      "entity_id": "06740126fcd7112067ca60222a006a3b",
+      "parent_in": "asenapine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 22
+    },
+    {
+      "name": "Atazanavir sulfate",
+      "entity_id": "816878c45b6fff8c42655de691b3b86c",
+      "parent_in": "atazanavir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 24
+    },
+    {
+      "name": "Atomoxetine hydrochloride",
+      "entity_id": "88568922415ce0253932be3e180119f7",
+      "parent_in": "atomoxetine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 42
+    },
+    {
+      "name": "Atorvastatin calcium",
+      "entity_id": "4495187890e5ee94644cf8774edc2c1c",
+      "parent_in": "atorvastatin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 32
+    },
+    {
+      "name": "Atrasentan hydrochloride",
+      "entity_id": "b14bf68a26cc0b208695018b187e3564",
+      "parent_in": "atrasentan",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Avacincaptad pegol sodium",
+      "entity_id": "c3aae895ab036c90265b5027f8dad653",
+      "parent_in": "avacincaptad pegol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Avatrombopag maleate",
+      "entity_id": "fbb97912f020aa64a5bc963c186741af",
+      "parent_in": "avatrombopag",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Avibactam sodium",
+      "entity_id": "a50c0b78a24a72d747eb3a34e6b8ff58",
+      "parent_in": "avibactam",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Avutometinib potassium",
+      "entity_id": "b5513a1f2fba7560b69707d54d52eaa3",
+      "parent_in": "avutometinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "azathioprine sodium",
+      "entity_id": "581aba6b9c1c2559c03e09d1ca93e704",
+      "parent_in": "azathioprine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 20
+    },
+    {
+      "name": "Azithromycin anhydrous",
+      "entity_id": "b328ed8fe50efe4c5c7bffab8a9ca33f",
+      "parent_in": "azithromycin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 40
+    },
+    {
+      "name": "Azithromycin dihydrate",
+      "entity_id": "377152698e2a6851ccacb171bebbd0b2",
+      "parent_in": "azithromycin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 40
+    },
+    {
+      "name": "Azithromycin monohydrate",
+      "entity_id": "5d2dea61ed4e7cb95849dea6b9dd9a92",
+      "parent_in": "azithromycin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 40
+    },
+    {
+      "name": "Bazedoxifene acetate",
+      "entity_id": "aa25f75ac90a998a20450e589f7bd35d",
+      "parent_in": "bazedoxifene",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Bedaquiline fumarate",
+      "entity_id": "9a56020df68d482fc7c09ceaa2487e8b",
+      "parent_in": "bedaquiline",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Benoxinate hydrochloride",
+      "entity_id": "fcf543471befba910d2424e2712901e1",
+      "parent_in": "benoxinate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Benzhydrocodone hydrochloride",
+      "entity_id": "d25c4e650c978cfcfd96e0448a99d4fe",
+      "parent_in": "benzhydrocodone",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "benzocaine hydrochloride",
+      "entity_id": "e254f7a9ef9fac1db6328d5959a8ea1b",
+      "parent_in": "benzocaine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 52
+    },
+    {
+      "name": "Berdazimer sodium",
+      "entity_id": "7629858e63ed14d77c7366d58d4fb64f",
+      "parent_in": "berdazimer",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Berotralstat hydrochloride",
+      "entity_id": "feb3563a50c5c22f8356cd4f4644b9a5",
+      "parent_in": "berotralstat",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "betaine hydrochloride",
+      "entity_id": "d8ef3464a098ed28c8821ca408cc381f",
+      "parent_in": "betaine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "betamethasone acetate",
+      "entity_id": "37b0e2a1171f0e42dc4575fd6d8df582",
+      "parent_in": "betamethasone",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 67
+    },
+    {
+      "name": "betamethasone dipropionate",
+      "entity_id": "fe5d8a07782dec33c311bbd2b099a9fe",
+      "parent_in": "betamethasone",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 67
+    },
+    {
+      "name": "Bictegravir sodium",
+      "entity_id": "066b896ce39d9adddeb33377763bcf20",
+      "parent_in": "bictegravir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Bismuth subcitrate potassium",
+      "entity_id": "73fd5b779f27b65264db295421879724",
+      "parent_in": "bismuth subcitrate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "bleomycin sulfate",
+      "entity_id": "dfc3e286fb218e51c9d30e4e028f05b4",
+      "parent_in": "bleomycin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Bosentan anhydrous",
+      "entity_id": "03e89e52dec1252c4370c29759c6b787",
+      "parent_in": "bosentan",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 20
+    },
+    {
+      "name": "Bosutinib monohydrate",
+      "entity_id": "c4ab916c0eadc2406aad38e02ce66482",
+      "parent_in": "bosutinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 20
+    },
+    {
+      "name": "Bremelanotide acetate",
+      "entity_id": "6d0e4cc77258e8d4f8d67051652c0e1c",
+      "parent_in": "bremelanotide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Bromfenac sodium",
+      "entity_id": "acb2b2ff386d9ad094744f0da5916675",
+      "parent_in": "bromfenac",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "bromocriptine mesylate",
+      "entity_id": "4129783fbd1faec3cfbb1b4f04ce7d63",
+      "parent_in": "bromocriptine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Brompheniramine tannate",
+      "entity_id": "564694e56704cb6f172bbe3e37fd2b77",
+      "parent_in": "brompheniramine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 1
+    },
+    {
+      "name": "bupivacaine hydrochloride anhydrous",
+      "entity_id": "f105640f29447a1eeef81298d8ed49a8",
+      "parent_in": "bupivacaine hydrochloride",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 58
+    },
+    {
+      "name": "buprenorphine hydrochloride",
+      "entity_id": "174516411c3713365e0c2a86aa3850bf",
+      "parent_in": "buprenorphine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 72
+    },
+    {
+      "name": "Cabotegravir sodium",
+      "entity_id": "1fdd4097540c6c2a9396dffc36211edc",
+      "parent_in": "cabotegravir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Cabozantinib s-malate",
+      "entity_id": "7f1eca2a6cdff323e741f3363bece193",
+      "parent_in": "cabozantinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "calcifediol anhydrous",
+      "entity_id": "7ff3ddf8b8e1f4f2c0ff7e8a1d9d37a6",
+      "parent_in": "calcifediol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Calcipotriene hydrate",
+      "entity_id": "5dad42d83f306c35a4dfa4312c11ccaa",
+      "parent_in": "calcipotriene",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Calcium acetate monohydrate",
+      "entity_id": "41f895da38e3e531825a7312e7133c0c",
+      "parent_in": "calcium acetate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "calcium chloride anhydrous",
+      "entity_id": "37cb986eaf25376fe0d6cb13714d3877",
+      "parent_in": "calcium chloride",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "calcium chloride monohydrate",
+      "entity_id": "dcffdc85fa7dee4570085df548551d5f",
+      "parent_in": "calcium chloride",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Calcium gluconate monohydrate",
+      "entity_id": "13ffd43f268e2ca30289899823b975b1",
+      "parent_in": "calcium gluconate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Canagliflozin anhydrous",
+      "entity_id": "e2becb7d7283b537b929cc4b55a4ca7c",
+      "parent_in": "canagliflozin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Capmatinib hydrochloride",
+      "entity_id": "9ae89b584054f4255a28503173f9cb1e",
+      "parent_in": "capmatinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "carbidopa anhydrous",
+      "entity_id": "30f9b273c3034e333a39cf64c7842372",
+      "parent_in": "carbidopa",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Carboxymethylcellulose calcium",
+      "entity_id": "5319727c3591579e3037765e7577cf0d",
+      "parent_in": "carboxymethylcellulose",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Cefaclor anhydrous",
+      "entity_id": "e7fcae32bf2d663b47ecb4470d411a41",
+      "parent_in": "cefaclor",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Cefadroxil anhydrous",
+      "entity_id": "35c9e3b08bf4c004d918df9bf656ce76",
+      "parent_in": "cefadroxil",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "cefazolin sodium",
+      "entity_id": "b7d53ceeeca37dcf9018effaaa83b500",
+      "parent_in": "cefazolin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 38
+    },
+    {
+      "name": "Cefdinir monohydrate",
+      "entity_id": "59e834cef4544969444e3e329a37877b",
+      "parent_in": "cefdinir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Cefepime hydrochloride",
+      "entity_id": "5ba32e6d98c7d22a9a616710fcd3e1c5",
+      "parent_in": "cefepime",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 22
+    },
+    {
+      "name": "Cefixime anhydrous",
+      "entity_id": "e6e2b28fc42216f275db0ae889f7cc03",
+      "parent_in": "cefixime",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "cefotetan disodium",
+      "entity_id": "69af69507ec2e665784e5408a90ae35e",
+      "parent_in": "cefotetan",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "cefoxitin sodium",
+      "entity_id": "17427a9d719c9243e8b08317be87be4f",
+      "parent_in": "cefoxitin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Cefprozil anhydrous",
+      "entity_id": "25c1651d4063cf9e83e7cdd1c3ad56ee",
+      "parent_in": "cefprozil",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Ceftazidime anhydrous",
+      "entity_id": "c37e1f9b3dd67df1162e0a29b53e6539",
+      "parent_in": "ceftazidime",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 24
+    },
+    {
+      "name": "Ceftolozane sulfate",
+      "entity_id": "09ed8353d70d56402104dabc340b46a5",
+      "parent_in": "ceftolozane",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Ceftriaxone sodium",
+      "entity_id": "f15f2e9ee2f686606ff5e0ae929507e6",
+      "parent_in": "ceftriaxone",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 36
+    },
+    {
+      "name": "cefuroxime sodium",
+      "entity_id": "48d81bd8137dc3ac0650f0820ce08f36",
+      "parent_in": "cefuroxime",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 22
+    },
+    {
+      "name": "cephalexin anhydrous",
+      "entity_id": "619f667c9c58cee6226e71a4156740b5",
+      "parent_in": "cephalexin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 30
+    },
+    {
+      "name": "Cetrorelix acetate",
+      "entity_id": "aadac4b973b77d6a793b3321e0c035fe",
+      "parent_in": "cetrorelix",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Cetylpyridinium chloride anhydrous",
+      "entity_id": "ccd2c6be5102413f34f446787cd372c2",
+      "parent_in": "cetylpyridinium chloride",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 5
+    },
+    {
+      "name": "Chlophedianol hydrochloride",
+      "entity_id": "0e05c509b2aba0f237e7efb9830348f2",
+      "parent_in": "chlophedianol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Chloramphenicol palmitate",
+      "entity_id": "4c0ffeaacc5104cefc7fcb4f77071b4e",
+      "parent_in": "chloramphenicol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "chlorhexidine diacetate",
+      "entity_id": "5b351ea17f92620588ca80bf53e38aef",
+      "parent_in": "chlorhexidine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "chlorhexidine hydrochloride",
+      "entity_id": "255c96d2979fcf50c84774b647abdf0f",
+      "parent_in": "chlorhexidine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Chlorothiazide sodium",
+      "entity_id": "a30a5d4b94046ab924d72722d8be2bd5",
+      "parent_in": "chlorothiazide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Chlorpheniramine tannate",
+      "entity_id": "06061eb8d807772d957968d14d123d91",
+      "parent_in": "chlorpheniramine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "choline bitartrate",
+      "entity_id": "ce96e0ce01b951e929985a2fbd13086e",
+      "parent_in": "choline",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Choline chloride",
+      "entity_id": "68bb2c6d8142ad89015c5e7c95aab560",
+      "parent_in": "choline",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Choline salicylate",
+      "entity_id": "50954acb6d25a3dbf1f36eb0225819f6",
+      "parent_in": "choline",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Cidofovir anhydrous",
+      "entity_id": "0257aad9a112d9d96c7c343dd7eda70d",
+      "parent_in": "cidofovir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "cilastatin sodium",
+      "entity_id": "f72b383b84637938cbe3e0a7b13a6e77",
+      "parent_in": "cilastatin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "cimetidine hydrochloride",
+      "entity_id": "c5477b4da043b45893745af7721e3bfb",
+      "parent_in": "cimetidine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 16
+    },
+    {
+      "name": "Cinacalcet hydrochloride",
+      "entity_id": "be80a12a8d47262d339b4c5d5ca7e150",
+      "parent_in": "cinacalcet",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 18
+    },
+    {
+      "name": "Ciprofloxacin hydrochloride",
+      "entity_id": "03026aae8f3130bf574223069b285f8c",
+      "parent_in": "ciprofloxacin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 46
+    },
+    {
+      "name": "Cisatracurium besylate",
+      "entity_id": "a4f7d56f85d2cb2376880e5d712a780b",
+      "parent_in": "cisatracurium",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Citalopram hydrobromide",
+      "entity_id": "9da1fed95ea2d5f378b69ed1c6e5a1ec",
+      "parent_in": "citalopram",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 32
+    },
+    {
+      "name": "Citric acid monohydrate",
+      "entity_id": "9b62968abb3c4818f25523a76b9e4752",
+      "parent_in": "citric acid",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Clavulanate potassium",
+      "entity_id": "7d686072524d6bbaba4ccd39cc540336",
+      "parent_in": "clavulanate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Clidinium bromide",
+      "entity_id": "9dfb2c6501a3e12fb6c2d398f7c38087",
+      "parent_in": "clidinium",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "clindamycin hydrochloride",
+      "entity_id": "3b2cc56fedac815f44e45885a398133d",
+      "parent_in": "clindamycin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 85
+    },
+    {
+      "name": "Clindamycin phosphate",
+      "entity_id": "f2715a49859dd98dc053740373a60793",
+      "parent_in": "clindamycin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 85
+    },
+    {
+      "name": "Clocortolone pivalate",
+      "entity_id": "8c3a3088012c75e6f25b34da112f9f24",
+      "parent_in": "clocortolone",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Clopidogrel bisulfate",
+      "entity_id": "ab691918d203ccb3b68d37fe7a0be270",
+      "parent_in": "clopidogrel",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Cobimetinib fumarate",
+      "entity_id": "c9d903c021f5b5053573561c046f89c2",
+      "parent_in": "cobimetinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Codeine anhydrous",
+      "entity_id": "287bf0a8238029936b4f934d0e972a82",
+      "parent_in": "codeine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 11
+    },
+    {
+      "name": "Colistin sulfate",
+      "entity_id": "a6e798a26c58cf1fa89550abcc965fa1",
+      "parent_in": "colistin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Copper sulfate anhydrous",
+      "entity_id": "4937675c0aaf429d1ab483fbb571c033",
+      "parent_in": "copper sulfate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "cyclophosphamide anhydrous",
+      "entity_id": "d6b074a5df9de3d1487207869b7bed31",
+      "parent_in": "cyclophosphamide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 42
+    },
+    {
+      "name": "cysteamine bitartrate",
+      "entity_id": "4fdab653b4293a849c4adaebfddd4f04",
+      "parent_in": "cysteamine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 20
+    },
+    {
+      "name": "Dabigatran etexilate mesylate",
+      "entity_id": "f33eaac05b5a2246cac1f2184262c142",
+      "parent_in": "dabigatran etexilate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 34
+    },
+    {
+      "name": "Dabrafenib mesylate",
+      "entity_id": "b4ab1238ca9188b37d33106148386ea9",
+      "parent_in": "dabrafenib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Dacomitinib anhydrous",
+      "entity_id": "11589a4f35b965c36e125fd8e9a931b1",
+      "parent_in": "dacomitinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Dalbavancin hydrochloride",
+      "entity_id": "ab7642300da95505695c108be6ef5051",
+      "parent_in": "dalbavancin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Dapiprazole hydrochloride",
+      "entity_id": "80abbc43ab3ea693bb873eb75d6900a8",
+      "parent_in": "dapiprazole",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Darifenacin hydrobromide",
+      "entity_id": "abbd91e120d0185a19283e06bb68e9d8",
+      "parent_in": "darifenacin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Darunavir ethanolate",
+      "entity_id": "bd1e35eced64d205ae131bce62c2e314",
+      "parent_in": "darunavir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 22
+    },
+    {
+      "name": "Darunavir hydrate",
+      "entity_id": "86abd497ca136b264b8cb476d6c9d877",
+      "parent_in": "darunavir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 22
+    },
+    {
+      "name": "Dasatinib anhydrous",
+      "entity_id": "2d09223e369cd3ca57c5a8b1f995ad50",
+      "parent_in": "dasatinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 60
+    },
+    {
+      "name": "Daunorubicin hydrochloride",
+      "entity_id": "c1c23d61a60c444c01eb44631d724073",
+      "parent_in": "daunorubicin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Defactinib hydrochloride",
+      "entity_id": "6f5e162543a35be9a6dc46dfbb26a93d",
+      "parent_in": "defactinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Deoxycytidine hydrochloride",
+      "entity_id": "76d353f1da3919b36f520241792464bf",
+      "parent_in": "deoxycytidine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Deuruxolitinib phosphate",
+      "entity_id": "5bf10c69d0dc599524164353b6dda5bd",
+      "parent_in": "deuruxolitinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Dexlansoprazole sesquihydrate",
+      "entity_id": "b8412fdb7a62885a0bcf4e9cae48ce50",
+      "parent_in": "dexlansoprazole",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 16
+    },
+    {
+      "name": "Dexmedetomidine hydrochloride",
+      "entity_id": "8258e75db9aaaab2098b45ba2297dea8",
+      "parent_in": "dexmedetomidine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 42
+    },
+    {
+      "name": "Dexrazoxane hydrochloride",
+      "entity_id": "19dc04e45b8e7230e2e441e358ad7819",
+      "parent_in": "dexrazoxane",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "dextroamphetamine saccharate",
+      "entity_id": "aacac6d7d21d9a1a378c06d5e9471cea",
+      "parent_in": "dextroamphetamine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 30
+    },
+    {
+      "name": "dextromethorphan hydrochloride",
+      "entity_id": "686ce4377fc54cd1d90798737d8ac16b",
+      "parent_in": "dextromethorphan",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 15
+    },
+    {
+      "name": "dicloxacillin sodium",
+      "entity_id": "4a2c293c04df4d169ee7d95e0b73e5b2",
+      "parent_in": "dicloxacillin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Difelikefalin acetate",
+      "entity_id": "4e286bb2cbebf4ccde4622bd969a8af1",
+      "parent_in": "difelikefalin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Difenoxin hydrochloride",
+      "entity_id": "399660eb4e25a9d1b027de7cd7c36c7d",
+      "parent_in": "difenoxin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Dihydrocodeine bitartrate",
+      "entity_id": "1e84c817e9f2079b8520a85f86624ad3",
+      "parent_in": "dihydrocodeine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Diphenhydramine citrate",
+      "entity_id": "9706ea220a4c8334bb23919e5f329af6",
+      "parent_in": "diphenhydramine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 35
+    },
+    {
+      "name": "Diphenoxylate hydrochloride",
+      "entity_id": "98a876696d1b453279df20504dd1846e",
+      "parent_in": "diphenoxylate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Disopyramide phosphate",
+      "entity_id": "10a538217db4eb96324082fb40a5cd35",
+      "parent_in": "disopyramide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "dobutamine hydrochloride",
+      "entity_id": "fa9c4896852fbc0e898f9d1596c21dc9",
+      "parent_in": "dobutamine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Docetaxel anhydrous",
+      "entity_id": "2a75ee26513cac133f0e753ca0840534",
+      "parent_in": "docetaxel",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 28
+    },
+    {
+      "name": "Dolutegravir sodium",
+      "entity_id": "0774ce32de877eea0c73eac0502683a1",
+      "parent_in": "dolutegravir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Donidalorsen sodium",
+      "entity_id": "d7441c78e5c9be58238b79a508fed6db",
+      "parent_in": "donidalorsen",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Dorzolamide hydrochloride",
+      "entity_id": "c51f1abcfae8208528863063aceabb8e",
+      "parent_in": "dorzolamide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Doxazosin mesylate",
+      "entity_id": "39e957d77a0885da9299d5891720c3c4",
+      "parent_in": "doxazosin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 26
+    },
+    {
+      "name": "Duloxetine hydrochloride",
+      "entity_id": "11010938082aaa4a7de4bd35fa85e5f2",
+      "parent_in": "duloxetine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 26
+    },
+    {
+      "name": "Edetate calcium disodium anhydrous",
+      "entity_id": "e11bf226310d34caa3c558c9323468f9",
+      "parent_in": "edetate calcium disodium",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 1
+    },
+    {
+      "name": "Edetate calcium disodium monohydrate",
+      "entity_id": "d03b805e8798266ac1e69c8d01fb7b52",
+      "parent_in": "edetate calcium disodium",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 1
+    },
+    {
+      "name": "Edoxaban tosylate",
+      "entity_id": "fdd9f7a4fcb19bb6d53718f6cc4e3d7c",
+      "parent_in": "edoxaban",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Edrophonium chloride",
+      "entity_id": "be9c2d6d3625dd9fced4570c67fdf0ea",
+      "parent_in": "edrophonium",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Elagolix sodium",
+      "entity_id": "683ba4f3f5b9587b49632c3d29476932",
+      "parent_in": "elagolix",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Elamipretide hydrochloride",
+      "entity_id": "da84abd47ad456e4b136d5f55e8569c4",
+      "parent_in": "elamipretide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Eletriptan hydrobromide",
+      "entity_id": "ab2086fd7a89be7892cd7bb9c3622af3",
+      "parent_in": "eletriptan",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 16
+    },
+    {
+      "name": "Eltrombopag choline",
+      "entity_id": "d26bcf8f6a29564d375b19b0b1d1714e",
+      "parent_in": "eltrombopag",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 40
+    },
+    {
+      "name": "Enalaprilat anhydrous",
+      "entity_id": "f7ec2bf8921ecc496098b57f6e632c1f",
+      "parent_in": "enalaprilat",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Enalaprilat dihydrate",
+      "entity_id": "7a992171b37e9dd5691d001be1b75b94",
+      "parent_in": "enalaprilat",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Enasidenib mesylate",
+      "entity_id": "f51a89bb0061faa95eba8baea73e71ec",
+      "parent_in": "enasidenib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Ensartinib hydrochloride",
+      "entity_id": "46a0f29bc38c44a0391f455cd7bf8743",
+      "parent_in": "ensartinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Entecavir anhydrous",
+      "entity_id": "ea1bb3b3be10b104746e57c2fe1a1e33",
+      "parent_in": "entecavir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 16
+    },
+    {
+      "name": "epinephrine bitartrate",
+      "entity_id": "68e6753ac2b8883d92cdc08d10e163f5",
+      "parent_in": "epinephrine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 70
+    },
+    {
+      "name": "Epinephrine hydrochloride",
+      "entity_id": "251e0ea2488584c6763f5bab9c1ee480",
+      "parent_in": "epinephrine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 70
+    },
+    {
+      "name": "Epoprostenol sodium",
+      "entity_id": "201c52845ca2612d88e3aa9a1dcae3dd",
+      "parent_in": "epoprostenol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Eravacycline dihydrochloride",
+      "entity_id": "6ea8fbd1f2ae08c24f34cc01e39d3a64",
+      "parent_in": "eravacycline",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Erlotinib hydrochloride",
+      "entity_id": "21eadd334f2a19615e7d956084a92666",
+      "parent_in": "erlotinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Ertapenem sodium",
+      "entity_id": "760ec05125e1b516140ab7147e45fab6",
+      "parent_in": "ertapenem",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Ertugliflozin pidolate",
+      "entity_id": "93cb0e5166b02e37aad8b35b8d3f9e85",
+      "parent_in": "ertugliflozin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Erythromycin stearate",
+      "entity_id": "4fb867391e8c313053f195e6020ec5c8",
+      "parent_in": "erythromycin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 47
+    },
+    {
+      "name": "Escitalopram oxalate",
+      "entity_id": "3db058e62476cafb27e59a1a5ca1cefe",
+      "parent_in": "escitalopram",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 44
+    },
+    {
+      "name": "Esketamine hydrochloride",
+      "entity_id": "bf83759d61681fa80d1616e2dd4820d3",
+      "parent_in": "esketamine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Esomeprazole magnesium",
+      "entity_id": "f4d3b04b5fd65498802bd8483978b8da",
+      "parent_in": "esomeprazole",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 60
+    },
+    {
+      "name": "Esomeprazole sodium",
+      "entity_id": "4d591d53aa1f5eb595fcd2ac8664be81",
+      "parent_in": "esomeprazole",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 60
+    },
+    {
+      "name": "estetrol monohydrate",
+      "entity_id": "33aaca91298c45b519287ce288eb514f",
+      "parent_in": "estetrol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Estradiol 3-benzoate",
+      "entity_id": "8f542b7325de4df4041fd30323aef6af",
+      "parent_in": "estradiol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 117
+    },
+    {
+      "name": "Estradiol acetate",
+      "entity_id": "86a29dd0e63e0a14f9333ebbd07977cc",
+      "parent_in": "estradiol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 117
+    },
+    {
+      "name": "Estradiol hemihydrate",
+      "entity_id": "84866ce52cf5c0687bbc774f0fca390d",
+      "parent_in": "estradiol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 117
+    },
+    {
+      "name": "Etelcalcetide hydrochloride",
+      "entity_id": "b1f02307db674d12b702e3fcfd23f599",
+      "parent_in": "etelcalcetide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Etoposide phosphate",
+      "entity_id": "2b4ef3916fb47d7cbc3de1b408d559c4",
+      "parent_in": "etoposide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Fedratinib hydrochloride",
+      "entity_id": "359e8ea8c97ca0da2ba87cd77fdd7dbe",
+      "parent_in": "fedratinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "fenoprofen calcium",
+      "entity_id": "922f0e39afd98e10420872e87e7a373b",
+      "parent_in": "fenoprofen",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Fentanyl citrate",
+      "entity_id": "06340f45190be2a1242981a271d778cf",
+      "parent_in": "fentanyl",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 94
+    },
+    {
+      "name": "Fingolimod hydrochloride",
+      "entity_id": "ecb624c1852b5850fe76798349227c97",
+      "parent_in": "fingolimod",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 16
+    },
+    {
+      "name": "Flunisolide anhydrous",
+      "entity_id": "4595b79241dff50c6d8457cb1a937f66",
+      "parent_in": "flunisolide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Fluoxetine hydrochloride",
+      "entity_id": "81308686b4c4ea45edb50e7143f7956e",
+      "parent_in": "fluoxetine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 36
+    },
+    {
+      "name": "Fluvastatin sodium",
+      "entity_id": "d92dbdab280aeef2987753697dc82d5f",
+      "parent_in": "fluvastatin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Fosamprenavir calcium",
+      "entity_id": "e3202335df56a809700e12d996b3305b",
+      "parent_in": "fosamprenavir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Fosdenopterin hydrobromide",
+      "entity_id": "598b8dc603fd8bb8be66330dbf8672ef",
+      "parent_in": "fosdenopterin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Fosfomycin sodium",
+      "entity_id": "8c3b5e3ab5c7721f47f2b2c50be5d233",
+      "parent_in": "fosfomycin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Frovatriptan succinate",
+      "entity_id": "0bada41c824377fe8697a7d55f9ac25c",
+      "parent_in": "frovatriptan",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Ganciclovir sodium",
+      "entity_id": "bf4f87e8712e0bf437630199eacd572f",
+      "parent_in": "ganciclovir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Gatifloxacin anhydrous",
+      "entity_id": "7f83ce4c83f7c03cc9623a8485f45f77",
+      "parent_in": "gatifloxacin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Gemcitabine hydrochloride",
+      "entity_id": "8d68199b83aed244ab15f2a9852a1b94",
+      "parent_in": "gemcitabine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 36
+    },
+    {
+      "name": "Gemifloxacin mesylate",
+      "entity_id": "2534f22982dceb3846647062e900977c",
+      "parent_in": "gemifloxacin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Gentamicin sulfate",
+      "entity_id": "6767b9a4732b96477e5f9fb7c4e1dbe1",
+      "parent_in": "gentamicin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 40
+    },
+    {
+      "name": "Gepirone hydrochloride",
+      "entity_id": "9224a7fc0701faea821c35865ed95847",
+      "parent_in": "gepirone",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Gepotidacin mesylate",
+      "entity_id": "c9c8118f09850db7ec5eb0787671fd84",
+      "parent_in": "gepotidacin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Gilteritinib fumarate",
+      "entity_id": "a5576bdc652ee89ccccc8067b3e43263",
+      "parent_in": "gilteritinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Givosiran sodium",
+      "entity_id": "bdf731d02ec59a0344cf5a2a911069a9",
+      "parent_in": "givosiran",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Glucagon hydrochloride",
+      "entity_id": "dea2bc526d6c932c7a4d3cc67e29d909",
+      "parent_in": "glucagon",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 13
+    },
+    {
+      "name": "Glucosamine hydrochloride",
+      "entity_id": "3ebb42761549a9a0330283aa6c88bc05",
+      "parent_in": "glucosamine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Glucosamine sulfate",
+      "entity_id": "70390d4bf3299055569ea71b27c1b780",
+      "parent_in": "glucosamine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Glycine hydrochloride",
+      "entity_id": "a58e19379b7fcc0b5003158f603fddcc",
+      "parent_in": "glycine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Glycopyrronium tosylate",
+      "entity_id": "aa4e6dc7f8398f88a4c3153097437556",
+      "parent_in": "glycopyrronium",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 22
+    },
+    {
+      "name": "Goserelin acetate",
+      "entity_id": "7bc5af1e48cb4bad337bf123f2a89fed",
+      "parent_in": "goserelin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Granisetron hydrochloride",
+      "entity_id": "da1a27781748cd410683b04144dc6d9a",
+      "parent_in": "granisetron",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 16
+    },
+    {
+      "name": "Grazoprevir anhydrous",
+      "entity_id": "af0e70d23bd745d607c1af20bc3d1e60",
+      "parent_in": "grazoprevir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Guanfacine hydrochloride",
+      "entity_id": "8d5e5916723b0a897075b4bf0fc8cca9",
+      "parent_in": "guanfacine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 36
+    },
+    {
+      "name": "Haloperidol lactate",
+      "entity_id": "d9df04a5d49c5fedbf5d5202ac97abd5",
+      "parent_in": "haloperidol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 46
+    },
+    {
+      "name": "Histidine monohydrochloride",
+      "entity_id": "aec7ddb1d90eb47a827dfcd056e2ed3e",
+      "parent_in": "histidine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Homatropine methylbromide",
+      "entity_id": "49ec182c186eac5fce44b527f5762c29",
+      "parent_in": "homatropine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 1
+    },
+    {
+      "name": "Hydrocortisone probutate",
+      "entity_id": "9e94e19d87e3ba2d6a01bf40d8f37a3b",
+      "parent_in": "hydrocortisone",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 81
+    },
+    {
+      "name": "Hydroxocobalamin acetate",
+      "entity_id": "6734111fa8812b5c07269a19f445280e",
+      "parent_in": "hydroxocobalamin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Hyoscyamine sulfate anhydrous",
+      "entity_id": "119962b77ac90c56a30f4fb22329a6f0",
+      "parent_in": "hyoscyamine sulfate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 13
+    },
+    {
+      "name": "Ibandronate sodium",
+      "entity_id": "12aa1140c8eac75dc19abc86249d6485",
+      "parent_in": "ibandronate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 3
+    },
+    {
+      "name": "Icatibant acetate",
+      "entity_id": "73e7e276055c9a05582e8504f0ed7f43",
+      "parent_in": "icatibant",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Imatinib mesylate",
+      "entity_id": "862486b2aa1222bb7a18ae3ad489dc75",
+      "parent_in": "imatinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 18
+    },
+    {
+      "name": "Imetelstat sodium",
+      "entity_id": "abb7a471c661541d4b78a67616151796",
+      "parent_in": "imetelstat",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Imipenem anhydrous",
+      "entity_id": "ceda994a0503550add4336bdfb4b3903",
+      "parent_in": "imipenem",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Inclisiran sodium",
+      "entity_id": "aa9892df770ebef2dee271fc5b42a999",
+      "parent_in": "inclisiran",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Inositol niacinate",
+      "entity_id": "31f68a1c5c5d3faa8a240009089044eb",
+      "parent_in": "inositol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Inotersen sodium",
+      "entity_id": "f0735e2815f9835dfb22290c8178cd94",
+      "parent_in": "inotersen",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Iptacopan hydrochloride",
+      "entity_id": "04ac13d06e1225adfe8ab4e2d1ed5f7b",
+      "parent_in": "iptacopan",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Isometheptene mucate",
+      "entity_id": "3f0bfceaed7ffd4cdaf5773248bc194b",
+      "parent_in": "isometheptene",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Ivabradine hydrochloride",
+      "entity_id": "76fb4fa7270a0b3f4019d9291a88a640",
+      "parent_in": "ivabradine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Ixazomib citrate",
+      "entity_id": "cd767068fbf72e26b2e7d33cadd3ff44",
+      "parent_in": "ixazomib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Ketamine hydrochloride",
+      "entity_id": "f01e8415d6b5ca31289c691cd2da49f7",
+      "parent_in": "ketamine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 30
+    },
+    {
+      "name": "Ketotifen fumarate",
+      "entity_id": "00f640400e7f4ef8e0db999896b2ad8a",
+      "parent_in": "ketotifen",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 16
+    },
+    {
+      "name": "Lanreotide acetate",
+      "entity_id": "ae03354c4223f9c40f3c4384fe28f585",
+      "parent_in": "lanreotide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 18
+    },
+    {
+      "name": "Lapatinib ditosylate",
+      "entity_id": "cfbeb5ca96dfde938257c52793205ec5",
+      "parent_in": "lapatinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Lefamulin acetate",
+      "entity_id": "e3ae3f057494929f2f48f3d5baa2338c",
+      "parent_in": "lefamulin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Lenacapavir sodium",
+      "entity_id": "75d79f9c9c6d3ddcc363b009fd36af72",
+      "parent_in": "lenacapavir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Leniolisib phosphate",
+      "entity_id": "e585027c66329abc7cf8c78baf592109",
+      "parent_in": "leniolisib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Leucovorin calcium",
+      "entity_id": "8c1feed10e1b2a410aaeb2ee8f107521",
+      "parent_in": "leucovorin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 36
+    },
+    {
+      "name": "Leuprolide mesylate",
+      "entity_id": "9511e477ad2ce5d2b62fb5b2b93e6c28",
+      "parent_in": "leuprolide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 30
+    },
+    {
+      "name": "Levalbuterol hydrochloride",
+      "entity_id": "99f453eda61d141a630bc0370be4b515",
+      "parent_in": "levalbuterol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 20
+    },
+    {
+      "name": "Levalbuterol tartrate",
+      "entity_id": "7c63b1a86a039911c95b73c0147ef8ac",
+      "parent_in": "levalbuterol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 20
+    },
+    {
+      "name": "Levamlodipine maleate",
+      "entity_id": "9300c7961d8b7de75001de0c7e73fd48",
+      "parent_in": "levamlodipine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Levocarnitine hydrochloride",
+      "entity_id": "4af2bdf8f52a719a4f945f779858da3e",
+      "parent_in": "levocarnitine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 24
+    },
+    {
+      "name": "Levofloxacin anhydrous",
+      "entity_id": "21cbcbdbd56c58c85f5989c18926746b",
+      "parent_in": "levofloxacin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 36
+    },
+    {
+      "name": "Levoleucovorin calcium",
+      "entity_id": "62e9d825e8a75462b48f5667a720f5fb",
+      "parent_in": "levoleucovorin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Levoleucovorin disodium",
+      "entity_id": "7c0c489656ee2c2776d425eb768b23cf",
+      "parent_in": "levoleucovorin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Levomefolate calcium",
+      "entity_id": "d85fc358ae6d7823d90151fbdf481c10",
+      "parent_in": "levomefolate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Levomilnacipran hydrochloride",
+      "entity_id": "66ae9282c55700dc552cce6b7f324728",
+      "parent_in": "levomilnacipran",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 24
+    },
+    {
+      "name": "Levothyroxine sodium anhydrous",
+      "entity_id": "66a1bdef91b7017b9f0631351c4c9777",
+      "parent_in": "levothyroxine sodium",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 173
+    },
+    {
+      "name": "lidocaine hydrochloride anhydrous",
+      "entity_id": "25ac2956756dd9ea860ccb27fcd64a35",
+      "parent_in": "lidocaine hydrochloride",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 130
+    },
+    {
+      "name": "Lincomycin hydrochloride",
+      "entity_id": "c77e2c678f6497d5ea4b9a42230348aa",
+      "parent_in": "lincomycin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Lisinopril anhydrous",
+      "entity_id": "bd285e1ac1e708730ce47d94c4dacd0b",
+      "parent_in": "lisinopril",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 38
+    },
+    {
+      "name": "Lofexidine hydrochloride",
+      "entity_id": "68e208264f8abae0fefcd9519cba1f1a",
+      "parent_in": "lofexidine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Lomitapide mesylate",
+      "entity_id": "40461188d113e73227ce0e37c3930ed2",
+      "parent_in": "lomitapide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 16
+    },
+    {
+      "name": "Loxapine succinate",
+      "entity_id": "acff57384fa03769dfcd11c549931ae0",
+      "parent_in": "loxapine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 32
+    },
+    {
+      "name": "Lumasiran sodium",
+      "entity_id": "b1054cbf441a9c13161d1fc35eba4540",
+      "parent_in": "lumasiran",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Lysine acetate",
+      "entity_id": "bcdc3a78b02fd68cc030fab38ee5dcd8",
+      "parent_in": "lysine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Lysine hydrochloride",
+      "entity_id": "2e8cd225e0f546e0e553c3c978954ec8",
+      "parent_in": "lysine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Lysine monohydrate",
+      "entity_id": "9f8bf6aaa675777abdc32bfe030d3bdd",
+      "parent_in": "lysine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Mafenide acetate",
+      "entity_id": "fa1391c0b7f0db39b98d6f197e6190df",
+      "parent_in": "mafenide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Magnesium sulfate anhydrous",
+      "entity_id": "a6baf619686cc942a374d66a2b108bc9",
+      "parent_in": "magnesium sulfate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 26
+    },
+    {
+      "name": "Magnesium sulfate monohydrate",
+      "entity_id": "890f809c8adc993759c6ff06a87614b5",
+      "parent_in": "magnesium sulfate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 26
+    },
+    {
+      "name": "Maralixibat chloride",
+      "entity_id": "deca5ddcdfef6196fddb508a0908ad17",
+      "parent_in": "maralixibat",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 24
+    },
+    {
+      "name": "Mechlorethamine hydrochloride",
+      "entity_id": "318016fd037e7fc9dc5da41a489d30d6",
+      "parent_in": "mechlorethamine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Meclofenamate sodium",
+      "entity_id": "d1a315c048e165b0efc00395f7bd33f8",
+      "parent_in": "meclofenamate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Melphalan hydrochloride",
+      "entity_id": "3062e93aef7b5027cee0ff1110ad4a3b",
+      "parent_in": "melphalan",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "mercaptopurine anhydrous",
+      "entity_id": "3d88e333c26acec60077886bff96b0a7",
+      "parent_in": "mercaptopurine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Meropenem anhydrous",
+      "entity_id": "29854d9e722e525d269eb3b1ced84493",
+      "parent_in": "meropenem",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 18
+    },
+    {
+      "name": "Methotrexate sodium",
+      "entity_id": "c1e04759898d626ac7ecf5e60c67492a",
+      "parent_in": "methotrexate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 71
+    },
+    {
+      "name": "Methyldopa anhydrous",
+      "entity_id": "00da3068f5cfa018f8628b1820f62141",
+      "parent_in": "methyldopa",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Methylene blue anhydrous",
+      "entity_id": "9c5f82bb95b6ee7bb25a0320d8958d72",
+      "parent_in": "methylene blue",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 18
+    },
+    {
+      "name": "Metoclopramide hydrochloride",
+      "entity_id": "78ade9d6345be4b2cfb609336ff8dc6e",
+      "parent_in": "metoclopramide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 24
+    },
+    {
+      "name": "Metronidazole benzoate",
+      "entity_id": "ddabc06b7b54062110557c7e273b67cf",
+      "parent_in": "metronidazole",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 64
+    },
+    {
+      "name": "Micafungin sodium",
+      "entity_id": "b576d02094efa63b6f0497026aa5742f",
+      "parent_in": "micafungin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 18
+    },
+    {
+      "name": "Midazolam hydrochloride",
+      "entity_id": "02fe9530cf2bb9f39156c505e8be2715",
+      "parent_in": "midazolam",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 48
+    },
+    {
+      "name": "migalastat hydrochloride",
+      "entity_id": "e3003c3a879a0e76a34871acc22a11b3",
+      "parent_in": "migalastat",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Minocycline hydrochloride",
+      "entity_id": "6f8d4f6641b8c8f66a00b0b9c5be3611",
+      "parent_in": "minocycline",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 44
+    },
+    {
+      "name": "Mirtazapine hemihydrate",
+      "entity_id": "3d08717134784b4ba5e1f70274fe8971",
+      "parent_in": "mirtazapine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 42
+    },
+    {
+      "name": "Mitoxantrone hydrochloride",
+      "entity_id": "4d602a1f0cae22027b93dadc7d82939a",
+      "parent_in": "mitoxantrone",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Mometasone furoate monohydrate",
+      "entity_id": "023c520d0251beec451e81d3cd62fd93",
+      "parent_in": "mometasone furoate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 45
+    },
+    {
+      "name": "Montelukast sodium",
+      "entity_id": "6bb5a52b75479171ac5bb34c7dfdcb67",
+      "parent_in": "montelukast",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 28
+    },
+    {
+      "name": "Motixafortide acetate",
+      "entity_id": "e162053e8373f27b973bfa62dd0e0ee9",
+      "parent_in": "motixafortide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Moxifloxacin hydrochloride",
+      "entity_id": "0414d8cb9b4c564ead5de6e042da8079",
+      "parent_in": "moxifloxacin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 18
+    },
+    {
+      "name": "Moxifloxacin hydrochloride monohydrate",
+      "entity_id": "b7a13117c7b35d6753cbc1f2b9dfb7ee",
+      "parent_in": "moxifloxacin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 18
+    },
+    {
+      "name": "Mupirocin calcium",
+      "entity_id": "3161933c08d5af1675b200fee2e6c5bd",
+      "parent_in": "mupirocin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Mycophenolate mofetil hydrochloride",
+      "entity_id": "cbf5c3625d2a8c06aa1ab92b8f41be1f",
+      "parent_in": "mycophenolate mofetil",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 34
+    },
+    {
+      "name": "Nafarelin acetate",
+      "entity_id": "4afc79dc0df63ab05a442f57d409b2dd",
+      "parent_in": "nafarelin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Nafcillin sodium",
+      "entity_id": "07edae9a57e7983ab676e24f2775f40e",
+      "parent_in": "nafcillin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Naldemedine tosylate",
+      "entity_id": "f1b2e4b5b880503c9f8dfd2b198c393d",
+      "parent_in": "naldemedine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Nalmefene hydrochloride",
+      "entity_id": "15ba487b8f44e6d4e836a7b1f68cadda",
+      "parent_in": "nalmefene",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Naloxegol oxalate",
+      "entity_id": "90af54ff020b296f50a33294e5c53193",
+      "parent_in": "naloxegol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Naloxone hydrochloride dihydrate",
+      "entity_id": "fb9a851a37a7c6299cd71b6ef50e6425",
+      "parent_in": "naloxone",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 13
+    },
+    {
+      "name": "Naratriptan hydrochloride",
+      "entity_id": "c84a2a314c9a9ba636d27fd867ffbd11",
+      "parent_in": "naratriptan",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Nebivolol hydrochloride",
+      "entity_id": "27c73c09cee50d8de4f8973a5bf71d4c",
+      "parent_in": "nebivolol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 32
+    },
+    {
+      "name": "Nedosiran sodium",
+      "entity_id": "357b1b947cde9ba5b2d14c2f02999794",
+      "parent_in": "nedosiran",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Nelfinavir mesylate",
+      "entity_id": "b83f663e6bca9a0a63e643c25181a8d3",
+      "parent_in": "nelfinavir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Neratinib maleate",
+      "entity_id": "94f1729e84f85b2f7efc70f9f0290a2c",
+      "parent_in": "neratinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Netarsudil mesylate",
+      "entity_id": "64f9b657b775e39888516fae69bbe991",
+      "parent_in": "netarsudil",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Nevirapine hemihydrate",
+      "entity_id": "1a5e7baa90f4fd2aa07b1ae889f01bf4",
+      "parent_in": "nevirapine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Nilotinib hydrochloride monohydrate",
+      "entity_id": "96b307dd924734d3663a2be50933322e",
+      "parent_in": "nilotinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 29
+    },
+    {
+      "name": "Nintedanib esylate",
+      "entity_id": "0e6ac35bafca32a152d4012544d7e87a",
+      "parent_in": "nintedanib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Niraparib tosylate",
+      "entity_id": "493b6a35b2d15fed307304ae6a8029c1",
+      "parent_in": "niraparib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Norepinephrine bitartrate",
+      "entity_id": "5c874dd4f0c684b328677f7f40d57fc9",
+      "parent_in": "norepinephrine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 22
+    },
+    {
+      "name": "Nortriptyline hydrochloride",
+      "entity_id": "0e9459cdb765b144b987ab46b2efe55c",
+      "parent_in": "nortriptyline",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 26
+    },
+    {
+      "name": "Octreotide acetate",
+      "entity_id": "c3cd042bf011778160c8ca3c177c2dc5",
+      "parent_in": "octreotide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 80
+    },
+    {
+      "name": "Olanzapine pamoate",
+      "entity_id": "d965ae11a1b633fe34b8beed901c5028",
+      "parent_in": "olanzapine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 78
+    },
+    {
+      "name": "Olezarsen sodium",
+      "entity_id": "8cccd63752fad587ecfa02aee24ef538",
+      "parent_in": "olezarsen",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Olodaterol hydrochloride",
+      "entity_id": "53db66d226d75899e1f09f97b461caec",
+      "parent_in": "olodaterol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Omeprazole magnesium",
+      "entity_id": "66b5cdd66ea2ac2e9fcdb6259ae30baf",
+      "parent_in": "omeprazole",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 30
+    },
+    {
+      "name": "Omeprazole sodium",
+      "entity_id": "cebc87a405cc29d1d886681bafcd77df",
+      "parent_in": "omeprazole",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 30
+    },
+    {
+      "name": "Ondansetron hydrochloride",
+      "entity_id": "66f99e1e9619c99995bd3bee120fe9db",
+      "parent_in": "ondansetron",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 52
+    },
+    {
+      "name": "Oritavancin diphosphate",
+      "entity_id": "369a21f14ad0626919f095484122cb12",
+      "parent_in": "oritavancin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Oseltamivir phosphate",
+      "entity_id": "8f0b1835b91f153ff840d0714201d7a9",
+      "parent_in": "oseltamivir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 32
+    },
+    {
+      "name": "Osilodrostat phosphate",
+      "entity_id": "8d4c276c3957b84c3577246fc965618d",
+      "parent_in": "osilodrostat",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Oxacillin sodium",
+      "entity_id": "70571e68da87875d69dd2f91308cf1b0",
+      "parent_in": "oxacillin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Oxiconazole nitrate",
+      "entity_id": "eaf18d6878ed63d658502048e2c9d50e",
+      "parent_in": "oxiconazole",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Oxycodone terephthalate",
+      "entity_id": "2373d3033e95b9ef044999c1e618228e",
+      "parent_in": "oxycodone",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 37
+    },
+    {
+      "name": "oxyquinoline sulfate",
+      "entity_id": "dbee0fac075c54fc053eb74c64a5d48c",
+      "parent_in": "oxyquinoline",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Oxytocin acetate",
+      "entity_id": "80ee5b2706348fe0bf71b08f46f52605",
+      "parent_in": "oxytocin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Ozanimod hydrochloride",
+      "entity_id": "81369eb2cc01bababc7917ec0c40a9ff",
+      "parent_in": "ozanimod",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Palonosetron hydrochloride",
+      "entity_id": "ec509a4f922fcdc1d1dea4afd10da2f8",
+      "parent_in": "palonosetron",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Paltusotine hydrochloride",
+      "entity_id": "e0351ed5d8cf2f15e736b1c21d2ab6b6",
+      "parent_in": "paltusotine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Pantoprazole sodium",
+      "entity_id": "cb301b73d9a44cc0c731904260ea050d",
+      "parent_in": "pantoprazole",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 34
+    },
+    {
+      "name": "Paromomycin sulfate",
+      "entity_id": "2cae7d20d4e5edc4b5b474dbdbe3d030",
+      "parent_in": "paromomycin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Paroxetine hydrochloride anhydrous",
+      "entity_id": "f6f3c5409857b4f538953511ddc5cde7",
+      "parent_in": "paroxetine hydrochloride",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 27
+    },
+    {
+      "name": "Patisiran sodium",
+      "entity_id": "362808cc3539a46d715f638210314a0e",
+      "parent_in": "patisiran",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Pazopanib hydrochloride",
+      "entity_id": "40593e0b30ab2e9a9696a1066ac37897",
+      "parent_in": "pazopanib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Pemetrexed disodium",
+      "entity_id": "d8ca10340789351b52612a124d105610",
+      "parent_in": "pemetrexed",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 48
+    },
+    {
+      "name": "Pemetrexed monohydrate",
+      "entity_id": "3c6da3543c25bfa2dafb32d8794bf556",
+      "parent_in": "pemetrexed",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 48
+    },
+    {
+      "name": "Penicillin G procaine",
+      "entity_id": "93f274c9db1cf0ce02996223a17aed3f",
+      "parent_in": "penicillin g",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 18
+    },
+    {
+      "name": "Pentazocine hydrochloride",
+      "entity_id": "c802d371bc5413f966a812c6be00b173",
+      "parent_in": "pentazocine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Peramivir anhydrous",
+      "entity_id": "437f417a50b8d365ffdba122daa7ed95",
+      "parent_in": "peramivir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Pexidartinib hydrochloride",
+      "entity_id": "12e69bf4fb0c8143764900df4fd61683",
+      "parent_in": "pexidartinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Phenelzine sulfate",
+      "entity_id": "d9c6ee33df4e50768d4045b58f8e4163",
+      "parent_in": "phenelzine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Pheniramine maleate",
+      "entity_id": "dc325b93088ef7cdff75424027c8f3cb",
+      "parent_in": "pheniramine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Phenylephrine bitartrate",
+      "entity_id": "81c2e5cf2431c228a6c884582743905c",
+      "parent_in": "phenylephrine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 16
+    },
+    {
+      "name": "Phenylephrine tannate",
+      "entity_id": "c6d0430b660b7e32b326b843a6a19274",
+      "parent_in": "phenylephrine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 16
+    },
+    {
+      "name": "Phenyltoloxamine citrate",
+      "entity_id": "f5938792c4b38ad34de0680810ff2e64",
+      "parent_in": "phenyltoloxamine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Pimavanserin tartrate",
+      "entity_id": "51f7dbd1ec4ed9b96bc5b36bc49fbfb3",
+      "parent_in": "pimavanserin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Pioglitazone hydrochloride",
+      "entity_id": "18aae00ca3a51552602f41e6df0b55d0",
+      "parent_in": "pioglitazone",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 18
+    },
+    {
+      "name": "Piperacillin anhydrous",
+      "entity_id": "6bb2980f2c708bf03879e45f3e39a0b9",
+      "parent_in": "piperacillin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Piperacillin sodium",
+      "entity_id": "60353bf971dcd1a8035d50170a39e890",
+      "parent_in": "piperacillin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Polymyxin B sulfate",
+      "entity_id": "3873daa4af0d0254595914c8630c6e03",
+      "parent_in": "polymyxin b",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 1
+    },
+    {
+      "name": "Ponatinib hydrochloride",
+      "entity_id": "7e8d1f7877ddde57b8d93377a6c9cddf",
+      "parent_in": "ponatinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Potassium citrate anhydrous",
+      "entity_id": "316faa6fac0ca974fad0cf1eee736293",
+      "parent_in": "potassium citrate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Potassium citrate trihydrate",
+      "entity_id": "029fcab61a583b4f70410ac204950b6c",
+      "parent_in": "potassium citrate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Prasugrel hydrochloride",
+      "entity_id": "5106b1cade8d5c96276a23ea644c847a",
+      "parent_in": "prasugrel",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Prazosin hydrochloride",
+      "entity_id": "ee3e60c7a9f3c831fb94b052fc9bc07f",
+      "parent_in": "prazosin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 18
+    },
+    {
+      "name": "Procarbazine hydrochloride",
+      "entity_id": "2833f9251706a981717faa780a76b2d4",
+      "parent_in": "procarbazine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Prochlorperazine edisylate",
+      "entity_id": "c97f397193d76fb2a5f045f0a3634385",
+      "parent_in": "prochlorperazine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 18
+    },
+    {
+      "name": "Prochlorperazine maleate",
+      "entity_id": "25b23719fc6327126370075ca81b06f0",
+      "parent_in": "prochlorperazine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 18
+    },
+    {
+      "name": "Proguanil hydrochloride",
+      "entity_id": "fba1e65adfb9026af288a961bdee2b4c",
+      "parent_in": "proguanil",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Prucalopride succinate",
+      "entity_id": "b4292887937854c42ec0071329b40629",
+      "parent_in": "prucalopride",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 16
+    },
+    {
+      "name": "Pseudoephedrine sulfate",
+      "entity_id": "7a7c7816050d41bf727980908dbfdfdf",
+      "parent_in": "pseudoephedrine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 11
+    },
+    {
+      "name": "Quetiapine fumarate",
+      "entity_id": "a88dd95bb137d70da64292a36796a6a6",
+      "parent_in": "quetiapine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 86
+    },
+    {
+      "name": "Quinapril hydrochloride",
+      "entity_id": "ab78ca5fd80f8c7f937427c8d1ddfc80",
+      "parent_in": "quinapril",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 16
+    },
+    {
+      "name": "Quizartinib dihydrochloride",
+      "entity_id": "720089c73ea82ca300860c654e17c2a7",
+      "parent_in": "quizartinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Racepinephrine hydrochloride",
+      "entity_id": "7126fcda1dac58f25dcd88332a916bb6",
+      "parent_in": "racepinephrine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Raltegravir potassium",
+      "entity_id": "f8009e6708f52e0032b1751113e2caec",
+      "parent_in": "raltegravir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Ranitidine hydrochloride",
+      "entity_id": "a57c6abb62631652ca6b6f8e91c91f50",
+      "parent_in": "ranitidine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Rasagiline mesylate",
+      "entity_id": "f7783152756338b361aa252d65918a43",
+      "parent_in": "rasagiline",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Relebactam anhydrous",
+      "entity_id": "3a64cab2fe3d5863d9e0024f3c30ca04",
+      "parent_in": "relebactam",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Remifentanil hydrochloride",
+      "entity_id": "c5a6f776c6e6d5491ec578717382fef4",
+      "parent_in": "remifentanil",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 18
+    },
+    {
+      "name": "Remimazolam besylate",
+      "entity_id": "46837d99d7eb7973911231f85b0a4884",
+      "parent_in": "remimazolam",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Revumenib citrate",
+      "entity_id": "3149f97a2dbda743426c3e148a14fc39",
+      "parent_in": "revumenib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Ribociclib succinate",
+      "entity_id": "388e9f57a8f0ce73a641958c235f338f",
+      "parent_in": "ribociclib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Riboflavin 5'-phosphate sodium",
+      "entity_id": "b6208351dd1f850df46065768a41019d",
+      "parent_in": "riboflavin 5'-phosphate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Rilpivirine hydrochloride",
+      "entity_id": "00325cb508a4a73032209898972125f9",
+      "parent_in": "rilpivirine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Rimegepant sulfate",
+      "entity_id": "f0bcb57096dbf385ec9121e9bcbea065",
+      "parent_in": "rimegepant",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Risedronate sodium hemi-pentahydrate",
+      "entity_id": "68632126fd78b424eb2861f91277f39c",
+      "parent_in": "risedronate sodium",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 20
+    },
+    {
+      "name": "Risedronate sodium monohydrate",
+      "entity_id": "5d619e287c5eb6d8ca4af4540382864c",
+      "parent_in": "risedronate sodium",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 20
+    },
+    {
+      "name": "Ritlecitinib tosylate",
+      "entity_id": "a653694f9a83a1ba67218487b654492a",
+      "parent_in": "ritlecitinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Rivastigmine tartrate",
+      "entity_id": "ffaa25cae2c93955eeb1577e1b1e1efb",
+      "parent_in": "rivastigmine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 48
+    },
+    {
+      "name": "Rizatriptan benzoate",
+      "entity_id": "95ef8c6e2ff87620d3a0e95318d8e45b",
+      "parent_in": "rizatriptan",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 26
+    },
+    {
+      "name": "Rolapitant hydrochloride",
+      "entity_id": "d3be51bc4967d960054a4d8dfef41063",
+      "parent_in": "rolapitant",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Ropinirole hydrochloride",
+      "entity_id": "8b6b061d6a92432a62b9b45cb067c237",
+      "parent_in": "ropinirole",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 38
+    },
+    {
+      "name": "Rucaparib camsylate",
+      "entity_id": "3407f132587eef0a87c7c42a33386007",
+      "parent_in": "rucaparib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Ruxolitinib phosphate",
+      "entity_id": "ea7e7980eeec8f1a92bc476516fd04e2",
+      "parent_in": "ruxolitinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 22
+    },
+    {
+      "name": "Safinamide mesylate",
+      "entity_id": "fcb7efe65c2b5909832eb30883a4e8dc",
+      "parent_in": "safinamide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Salmeterol xinafoate",
+      "entity_id": "3d26befc12c119deda08d5cccd1c3f44",
+      "parent_in": "salmeterol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Samidorphan L-malate",
+      "entity_id": "20f8196424d946916dc13f91bc49414c",
+      "parent_in": "samidorphan",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Sarecycline hydrochloride",
+      "entity_id": "b5af750a6f49800aef7f99e9ad7d9140",
+      "parent_in": "sarecycline",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Saxagliptin anhydrous",
+      "entity_id": "92eaf3c05142b6e1a0c3a74c7c4ffbba",
+      "parent_in": "saxagliptin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Saxagliptin hydrochloride",
+      "entity_id": "16bcb2486aa67257243fe540dbd9d667",
+      "parent_in": "saxagliptin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Saxagliptin hydrochloride dihydrate",
+      "entity_id": "edd595629af4b2dfb9b8697af4b2af64",
+      "parent_in": "saxagliptin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Segesterone acetate",
+      "entity_id": "7ed411033d302da8f6f4973fc70d9e46",
+      "parent_in": "segesterone",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Serdexmethylphenidate chloride",
+      "entity_id": "02433eb0edd20a3694ba7024bc7706bd",
+      "parent_in": "serdexmethylphenidate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Sertaconazole nitrate",
+      "entity_id": "5c907c7cc92c9b094b678bdace646725",
+      "parent_in": "sertaconazole",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Sertraline hydrochloride",
+      "entity_id": "569615f305dd86a8b79e1cb8bfad05c6",
+      "parent_in": "sertraline",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 66
+    },
+    {
+      "name": "Sildenafil citrate",
+      "entity_id": "ef8b9d417ba5bac3d0b833601d03eef2",
+      "parent_in": "sildenafil",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 58
+    },
+    {
+      "name": "Sodium acetate trihydrate",
+      "entity_id": "22cfcab5ed41435fec50e495b472bb16",
+      "parent_in": "sodium acetate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Sodium phosphate dihydrate",
+      "entity_id": "89799b82423599a9248363f2f1df7363",
+      "parent_in": "sodium phosphate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Sodium sulfate anhydrous",
+      "entity_id": "b0bc096a7472992d75bbe2991140361c",
+      "parent_in": "sodium sulfate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Sodium thiosulfate anhydrous",
+      "entity_id": "0a72274fc2c2654967d004f3fa2b3748",
+      "parent_in": "sodium thiosulfate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Sofpironium bromide",
+      "entity_id": "b4f0f3d68c770ddf023f17a0a9975d91",
+      "parent_in": "sofpironium",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Sonidegib phosphate",
+      "entity_id": "01f4d74da2b89e9ad0a6be3355331fa9",
+      "parent_in": "sonidegib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Sorafenib tosylate",
+      "entity_id": "691e9b65bb582f68481c08428f2d01d3",
+      "parent_in": "sorafenib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Streptomycin sulfate",
+      "entity_id": "835f9d527d84a9cbab4f60a7fe4f45f0",
+      "parent_in": "streptomycin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Succinylcholine chloride dihydrate",
+      "entity_id": "08903ba52f2524eddccba7b6c3f92880",
+      "parent_in": "succinylcholine chloride",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 11
+    },
+    {
+      "name": "Sucralfate malate",
+      "entity_id": "3427ede360be53bbfd7a3db3508a6aa7",
+      "parent_in": "sucralfate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Sufentanil citrate",
+      "entity_id": "9af8a17253b57763a5f855716a4c46f7",
+      "parent_in": "sufentanil",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Sugammadex sodium",
+      "entity_id": "62cae23b789397df359b5204fff334ea",
+      "parent_in": "sugammadex",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Sulbactam sodium",
+      "entity_id": "e76de29b1cb371454a0eb468c25a87a1",
+      "parent_in": "sulbactam",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Sumatriptan succinate",
+      "entity_id": "0cab276cdc8423d60058c9f521ecc49b",
+      "parent_in": "sumatriptan",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 52
+    },
+    {
+      "name": "Sunitinib malate",
+      "entity_id": "4647ebcac078926fcb45353abb3a782f",
+      "parent_in": "sunitinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 30
+    },
+    {
+      "name": "Tafenoquine succinate",
+      "entity_id": "9abca5baf4b047be73e6ca54b8f9eca2",
+      "parent_in": "tafenoquine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Talazoparib tosylate",
+      "entity_id": "5914bcfda1a111267049ed3881e3cf1c",
+      "parent_in": "talazoparib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 22
+    },
+    {
+      "name": "Taletrectinib adipate",
+      "entity_id": "f8eb5decfb782e0ddd976a3c266fbb9d",
+      "parent_in": "taletrectinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Tamoxifen citrate",
+      "entity_id": "a7af6e55a8a1a4d8d28c3de45c9f1d61",
+      "parent_in": "tamoxifen",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Tapentadol hydrochloride",
+      "entity_id": "68f3fe2dfc833bcb49788cde750e64e8",
+      "parent_in": "tapentadol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 54
+    },
+    {
+      "name": "Tazemetostat hydrobromide",
+      "entity_id": "820ed68a9724dffe9ac132cc03c66c4d",
+      "parent_in": "tazemetostat",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Tazobactam sodium",
+      "entity_id": "e58bdff383de5bc8f90805956d2d7d93",
+      "parent_in": "tazobactam",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Tecovirimat monohydrate",
+      "entity_id": "5d22884ff8c19d5778af621922d467df",
+      "parent_in": "tecovirimat",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Telavancin hydrochloride",
+      "entity_id": "6ecf577493372441d0b160ca0ba30899",
+      "parent_in": "telavancin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Tenapanor hydrochloride",
+      "entity_id": "0248bab7ae7d73448c311888ce999276",
+      "parent_in": "tenapanor",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Tenofovir alafenamide fumarate",
+      "entity_id": "049bfa5a3d7f3f4d9ec00a93fbbc874a",
+      "parent_in": "tenofovir alafenamide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Tepotinib hydrochloride",
+      "entity_id": "6847ae98b3909a76db6058acc33432f6",
+      "parent_in": "tepotinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Terazosin hydrochloride",
+      "entity_id": "da67d09d387f73f758f7346e4cc4a976",
+      "parent_in": "terazosin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 32
+    },
+    {
+      "name": "Teriparatide acetate",
+      "entity_id": "a642bfecf9ec42cdc5478e2d144e8959",
+      "parent_in": "teriparatide",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 18
+    },
+    {
+      "name": "Tesamorelin acetate",
+      "entity_id": "25fcc7ba14e36839d025f8aaf74f750b",
+      "parent_in": "tesamorelin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Theophylline anhydrous",
+      "entity_id": "be47ebf3646d067c6bae954f05424e47",
+      "parent_in": "theophylline",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 36
+    },
+    {
+      "name": "Thiamine mononitrate",
+      "entity_id": "a9e7a3792fe46426cbc7e7b3e384a86e",
+      "parent_in": "thiamine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 5
+    },
+    {
+      "name": "Thiamine pyrophosphate",
+      "entity_id": "7fbbf1bda39644e24dce6ddafb24de37",
+      "parent_in": "thiamine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 5
+    },
+    {
+      "name": "Thioguanine anhydrous",
+      "entity_id": "8a0b1e3b96c86a6f53744506e7b25bc9",
+      "parent_in": "thioguanine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Thioridazine hydrochloride",
+      "entity_id": "073aa61ebe0292cccb674d1d5089d998",
+      "parent_in": "thioridazine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Thonzonium bromide",
+      "entity_id": "7d17cd7503a52c57dfff34640b0c9040",
+      "parent_in": "thonzonium",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Thonzylamine hydrochloride",
+      "entity_id": "14e0712ee1f94c264a514e459f36de15",
+      "parent_in": "thonzylamine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Timolol anhydrous",
+      "entity_id": "6538815fbf5679fc59d9058a6b04099f",
+      "parent_in": "timolol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 63
+    },
+    {
+      "name": "Timolol maleate",
+      "entity_id": "1202ce05750cfea923133defb5f78a06",
+      "parent_in": "timolol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 63
+    },
+    {
+      "name": "Tipiracil hydrochloride",
+      "entity_id": "b3adeffdbfb814203ef86f216b0f628e",
+      "parent_in": "tipiracil",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Tirofiban hydrochloride",
+      "entity_id": "e90ac07c2fb369c9c56ffe1bcfe93125",
+      "parent_in": "tirofiban",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Tivozanib hydrochloride",
+      "entity_id": "4f56f058601d1179746bdfb188c4b10c",
+      "parent_in": "tivozanib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Tizanidine hydrochloride",
+      "entity_id": "d950953487e7bd7b46cd5a863630317d",
+      "parent_in": "tizanidine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 28
+    },
+    {
+      "name": "Tobramycin sulfate",
+      "entity_id": "148834ecdeb898793f461fce0ed2f8a9",
+      "parent_in": "tobramycin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 44
+    },
+    {
+      "name": "Tofacitinib citrate",
+      "entity_id": "7b888d9c4a1c8b8908ecbd919235b935",
+      "parent_in": "tofacitinib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 22
+    },
+    {
+      "name": "Tolmetin sodium",
+      "entity_id": "88a7379c3768978ba3db015117ac6e18",
+      "parent_in": "tolmetin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Topotecan hydrochloride",
+      "entity_id": "0c98daeb5dfd383a789fc6e9a2f1960e",
+      "parent_in": "topotecan",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 24
+    },
+    {
+      "name": "Toremifene citrate",
+      "entity_id": "bca35cda7b430ea1091001c84a139732",
+      "parent_in": "toremifene",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Tranylcypromine sulfate",
+      "entity_id": "00971a1f77e8a943fdfa3249361ea2d4",
+      "parent_in": "tranylcypromine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Treprostinil sodium",
+      "entity_id": "3c6fbf590f8ad5fa87a58dc1df43fc75",
+      "parent_in": "treprostinil",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 64
+    },
+    {
+      "name": "Trifluoperazine hydrochloride",
+      "entity_id": "71becaa22fc2420316ab2c0a40d75196",
+      "parent_in": "trifluoperazine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 8
+    },
+    {
+      "name": "Trilaciclib dihydrochloride",
+      "entity_id": "0032f3914b1c03689c9095c4276e4f4e",
+      "parent_in": "trilaciclib",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Trimethoprim sulfate",
+      "entity_id": "e1cd2dbdf61b813a91604d4cfeff1a9f",
+      "parent_in": "trimethoprim",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Trimipramine maleate",
+      "entity_id": "71175d5b772a96865be1b761bec716be",
+      "parent_in": "trimipramine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 18
+    },
+    {
+      "name": "Triptorelin pamoate",
+      "entity_id": "675afc14f9848de8de9e54e0875f3124",
+      "parent_in": "triptorelin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 16
+    },
+    {
+      "name": "Tromethamine hydrochloride",
+      "entity_id": "0b03debfd518bd2fe03be9867aa9236a",
+      "parent_in": "tromethamine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Umeclidinium bromide",
+      "entity_id": "1e75b6484c425a62571d09c81f53e05f",
+      "parent_in": "umeclidinium",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Valacyclovir hydrochloride",
+      "entity_id": "df05a8bb394973bf6f1395485f072204",
+      "parent_in": "valacyclovir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 16
+    },
+    {
+      "name": "Valbenazine tosylate",
+      "entity_id": "e553365ab85364b7bc825586c052a1d2",
+      "parent_in": "valbenazine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 12
+    },
+    {
+      "name": "Valganciclovir hydrochloride",
+      "entity_id": "f6ff5476b3239bbed8d7a57ae11550dd",
+      "parent_in": "valganciclovir",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 16
+    },
+    {
+      "name": "Vancomycin hydrochloride",
+      "entity_id": "8eaf62a5ee916d48a3391957aef75776",
+      "parent_in": "vancomycin",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 102
+    },
+    {
+      "name": "Vardenafil hydrochloride",
+      "entity_id": "6a2d6575720020c5da94f78ba3ac1761",
+      "parent_in": "vardenafil",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 16
+    },
+    {
+      "name": "Varenicline tartrate",
+      "entity_id": "3463e1d5f04a2ff256b00d51ba07269d",
+      "parent_in": "varenicline",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 14
+    },
+    {
+      "name": "Venlafaxine hydrochloride",
+      "entity_id": "a6430919ed1b443bb85e10cd289c1cf6",
+      "parent_in": "venlafaxine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 44
+    },
+    {
+      "name": "Vilanterol trifenatate",
+      "entity_id": "2d57b37553df80f5e1192209d4a15017",
+      "parent_in": "vilanterol",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 0
+    },
+    {
+      "name": "Viloxazine hydrochloride",
+      "entity_id": "9b96536e820bada4f1ed2b69629067fb",
+      "parent_in": "viloxazine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 6
+    },
+    {
+      "name": "Vinorelbine tartrate",
+      "entity_id": "2cd3777212d4527682465ad2f578d09d",
+      "parent_in": "vinorelbine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 10
+    },
+    {
+      "name": "Vitamin A palmitate",
+      "entity_id": "c603b354244dddb3b70d9b4571436896",
+      "parent_in": "vitamin a",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Vonoprazan fumarate",
+      "entity_id": "0d1e24565d7ed541ccf00f31663afd85",
+      "parent_in": "vonoprazan",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Vortioxetine hydrobromide",
+      "entity_id": "dee221802427bdefdeb12aeccc52255a",
+      "parent_in": "vortioxetine",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 22
+    },
+    {
+      "name": "Vutrisiran sodium",
+      "entity_id": "c976adc6786e7e3cd49cb6c0dd2192c3",
+      "parent_in": "vutrisiran",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Zavegepant hydrochloride",
+      "entity_id": "a99fccd944583afd2dd53056c0fef2b3",
+      "parent_in": "zavegepant",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 2
+    },
+    {
+      "name": "Zinc acetate dihydrate",
+      "entity_id": "559e8fcfe42ee99684b806fc673f6b6b",
+      "parent_in": "zinc acetate",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 4
+    },
+    {
+      "name": "Ziprasidone hydrochloride",
+      "entity_id": "1016fc02eb6a93647587e178222c4228",
+      "parent_in": "ziprasidone",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 36
+    },
+    {
+      "name": "Ziprasidone mesylate",
+      "entity_id": "da8548f8dec8019ccd86939a5a8e4b78",
+      "parent_in": "ziprasidone",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 36
+    },
+    {
+      "name": "Zoledronic acid anhydrous",
+      "entity_id": "f67a41f59c77770fbe6bb542044c8d67",
+      "parent_in": "zoledronic acid",
+      "parent_in_has_products": true,
+      "product_count_via_parent": 16
+    }
+  ],
+  "dead_end_ingredients": [
+    {
+      "name": "3-iodobenzylguanidine",
+      "entity_id": "307e3bfc44535e062ef03c82fa921930",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "4-aminobenzoate",
+      "entity_id": "0f596cfe82c75e9cbe1b87131bd56abc",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "4-aminobenzoic acid",
+      "entity_id": "1e7c62e71a56f9cefcb672f1e19a2e7a",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "4-cresyl acetate",
+      "entity_id": "db6afdd1df893cd4b243a369f06ee5b7",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "4-hydroxybutyric acid",
+      "entity_id": "bf2b829af8723bd8dfd43b5a6b60b110",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "4-phenylbutyric acid",
+      "entity_id": "eb224d4d8e63e31dc9656767461f6cec",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Aducanumab",
+      "entity_id": "3723c9c0a85930358993f95a363cf7c9",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Aducanumab-avwa",
+      "entity_id": "f10fb7b8a40040fb555e66cc83cf3a46",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Aflibercept-yszy",
+      "entity_id": "455f6b7a1499257aaa8404f80b7ef2a0",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Aldioxa / Chloroxylenol",
+      "entity_id": "d958f02c0dc0fe642fcb4e0b594c5ead",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "alfentanil",
+      "entity_id": "ec0649ade19e36e5e4ea8d191239a5d0",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Allogeneic cultured keratinocytes and dermal fibroblasts in murine collagen",
+      "entity_id": "0765a638cb6fef42c273ffe41b5bd0df",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Allogeneic cultured keratinocytes and dermal fibroblasts in murine collagen-dsat",
+      "entity_id": "33719d906b6ab4ae31411f41f4504f4f",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "allopurinol / lesinurad",
+      "entity_id": "54de68242ef8b74ff2031a106940d608",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Alpha hydroxy acids / Urea",
+      "entity_id": "dac235cbaf0e6bed1402cb11fbf08f39",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "alpha,alpha-dibromo-d-camphor",
+      "entity_id": "2fe25fa3d412182ff0b9f1a3b8f374fd",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Alpha-D-galactosidase enzyme",
+      "entity_id": "4b7d434a7c7c61c564af0806fa743a4b",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Alpha-tocopherol acetate",
+      "entity_id": "f1fb7247b2b89c931223c7679ebe66d8",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Alpha-tocopherol calcium succinate, DL-",
+      "entity_id": "2a242e73d422813633ba92d1dde9530a",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Alpha-tocopherol succinate, D-",
+      "entity_id": "6e0c946c1349688cfc5e499739fcc3d4",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "aluminum hydroxide gel",
+      "entity_id": "2072072a8af81353cf44acb49173be03",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "amiloride hydrochloride, anhydrous",
+      "entity_id": "a58aa160446bb47c08ef1334a251a8eb",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Aminosalicylic acid",
+      "entity_id": "d914f81ff7efd7d555720998b1d19b0e",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Ammonia N-13",
+      "entity_id": "a056be5638b5ce71b42f47a8183135f8",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Ammonium molybdate",
+      "entity_id": "36ca650128deb2f05f00dca638887afe",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "amobarbital",
+      "entity_id": "1807f38fba8392a8dad874164fffac73",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "amobarbital sodium",
+      "entity_id": "383a03653b0cbbb4e133f71fd56e1e2e",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "amphetamine aspartate monohydrate",
+      "entity_id": "e6775a133f62282383381401040a35a5",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "amphotericin B lipid complex",
+      "entity_id": "ab45d96fa537f190a7575e7cf1faf81b",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "amylase / papain",
+      "entity_id": "f37ad64ac7ce02ecd67d48026c7f0b8d",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Anhydrous dextrose",
+      "entity_id": "4908bb9b224fc54613c2b4eb53d49a52",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Anhydrous tacrolimus",
+      "entity_id": "eeb85b473e6f590baafefb9297f0bcc0",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "anthralin",
+      "entity_id": "0ba618dc0514d211a259db379a5490be",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "antithrombin alfa",
+      "entity_id": "a67a65bf5950549381d1bb2b35f83cad",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Apple cider vinegar",
+      "entity_id": "a0962b66ebeaa46ac52aa684aecae527",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Apple pectin / Lactobacillus acidophilus",
+      "entity_id": "18a663accef08ef36ea5bb27ca3b4909",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Arimoclomol",
+      "entity_id": "5a21858611e4b4ac03b74c6e2cdaffeb",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "ascorbic acid / astaxanthin",
+      "entity_id": "3a1af477fd3786ff682735ebbe258c94",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "ascorbic acid / collagen",
+      "entity_id": "bf6c09a4746408905ee92643565a95c0",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "ascorbic acid / collagen, hydrolyzed",
+      "entity_id": "ead7eb4974480ce3437b9eb86d004591",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "ascorbic acid / resveratrol",
+      "entity_id": "72c6da8771e1fa819abd1f5116e4139b",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "aspirin / oxycodone hydrochloride / oxycodone terephthalate",
+      "entity_id": "cc6951743b30ffbb98955915e935cd12",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Atorvastatin calcium propylene glycol solvate",
+      "entity_id": "e7c0759a27167adc11419045ba73a5d7",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Atorvastatin calcium trihydrate",
+      "entity_id": "df4a6191024bba10edf30c570e776865",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Azilsartan kamedoxomil",
+      "entity_id": "49a47154db3a49b9e315223478260c1f",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Bacillus coagulans / inulin",
+      "entity_id": "e3aaa7ec312ceda8542a4afc8873aa9f",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Bacillus coagulans / Lactobacillus acidophilus",
+      "entity_id": "5bb1b0d2073d12df152518778a2f5304",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Bacillus subtilis / inulin",
+      "entity_id": "7737ef0437f807bdf98f8c9f16cd0318",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Barley grain",
+      "entity_id": "ab4a678cba6125a717bddb8d613aad40",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Bee pollen",
+      "entity_id": "8f499a457f10155ecdd76ad4a4b15606",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Benazeprilat",
+      "entity_id": "c5dd3d09f7f2925dd22740c53c2ed0f0",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Benphothiamine",
+      "entity_id": "412e50d628119ac5ddc7d0196835d5fe",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Bentoquatam",
+      "entity_id": "cb3748e15130f1858dfbd7ef2bd58ca3",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Benzoic acid",
+      "entity_id": "2943da81bc40de1a6c3216a9b8506a42",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "benzoin acetate",
+      "entity_id": "58b56f40ebf2fa8f20bb090881eed788",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Berdazimer free acid",
+      "entity_id": "b13a7bd950f799a2c989dcc3ac6a602e",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Beta-D-glucopyranose",
+      "entity_id": "908dc31e3881992efba2ca3de2e0c5ca",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "betamethasone sodium phosphate",
+      "entity_id": "d71a2e907013e7439a844c7f94c6a5ad",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Bifidobacterium animalis / Bifidobacterium longum / Lactobacillus acidophilus",
+      "entity_id": "0019b1f25c0a69c8b3c1d47cc75a4537",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Bifidobacterium bifidum",
+      "entity_id": "cad7fd2f509a1f0dc190b5c1b11f2258",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Bifidobacterium bifidum / Bifidobacterium longum",
+      "entity_id": "df2ffbf05f4562da8802e5eda1debbaa",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Bifidobacterium infantis",
+      "entity_id": "ae7c91866e2d26c39ac92b1027863770",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Bifidobacterium longum",
+      "entity_id": "cb6ac549dec27f14b4ff00b5d7a2c799",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Bismuth-formic-iodide",
+      "entity_id": "61e1ea7c9d9b5e87c89978c085ad8f9a",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Black currant oil",
+      "entity_id": "093d34bed0a12809b1d1c2a952a0d7ee",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Black currant oil / Vitamin E",
+      "entity_id": "a75ee05e7e5403d79fd74b464dd0feba",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Borage oil",
+      "entity_id": "b55be2c4306b2043a6247b2d45c03977",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Bordetella pertussis filamentous hemagglutinin vaccine, inactivated / Bordetella pertussis fimbriae 2/3 vaccine, inactivated / Bordetella pertussis pertactin vaccine, inactivated / Bordetella pertussis toxoid vaccine, inactivated / diphtheria toxoid vaccine, inactivated / poliovirus vaccine inactivated, type 1 (Mahoney) / poliovirus vaccine inactivated, type 2 (MEF-1) / poliovirus vaccine inactivated, type 3 (Saukett) / tetanus toxoid vaccine, inactivated",
+      "entity_id": "3d2860b23edfa882aa67d1a003164070",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Bordetella pertussis filamentous hemagglutinin vaccine, inactivated / Bordetella pertussis pertactin vaccine, inactivated / Bordetella pertussis toxoid vaccine, inactivated / diphtheria toxoid vaccine, inactivated / poliovirus vaccine inactivated, type 1 (Mahoney) / poliovirus vaccine inactivated, type 2 (MEF-1) / poliovirus vaccine inactivated, type 3 (Saukett) / tetanus toxoid vaccine, inactivated",
+      "entity_id": "2da680848b15128ef5c9039513f0625d",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Bordetella pertussis fimbriae 2/3 vaccine, inactivated",
+      "entity_id": "6237ce7118210b34500c40817266577b",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Bordetella pertussis pertactin vaccine, inactivated",
+      "entity_id": "6d83ab4e5a276d2fc30163a682fe9e11",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Bordetella pertussis toxoid vaccine, inactivated",
+      "entity_id": "a6134642c1f15d0056234cb13444b319",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Bran",
+      "entity_id": "e374aabf169c2fcf349982b6747a4e18",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Bretylium",
+      "entity_id": "665f19bb77577b2ffbf44c2ba97f7163",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Bretylium tosylate",
+      "entity_id": "4e9d18cc8a438eaab6f3924da7ab84ec",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Brexanolone",
+      "entity_id": "91a038facc0bbf0ed25d47e315a6e9a4",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Butabarbital",
+      "entity_id": "d19b237ab13c1bac20ab44fd717a30b9",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Butabarbital sodium",
+      "entity_id": "bdc0ead99d7f02ba4e941bc4c7dbc1b8",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Cadexomer iodine",
+      "entity_id": "4d079e04206aad7e2f1f1323d686d846",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Calcium glycerophosphate",
+      "entity_id": "7ccacf2e6ff86060cb840456a3aa0807",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Calcium lactate",
+      "entity_id": "b54902d7749e0b6a9a1b9a80fb84e8fb",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Calcium lactate anhydrous",
+      "entity_id": "0658aca92713d13f6d4b8eab20c165c5",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Calcium oxybate",
+      "entity_id": "b253c9a955a7662587faf49e52814f47",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Calcium pantothenate",
+      "entity_id": "5d1f981d94cfdbd2592a15fc135204ff",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Calcium phosphate, monobasic, anhydrous",
+      "entity_id": "1ca435d028d01439e59b4305acd7e97f",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Camphor (natural)",
+      "entity_id": "607916c4689399775c65589a8468fa1e",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "camphor oil",
+      "entity_id": "773f9376214e5f61613d30ef4610f32d",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "capsaicin / turpentine",
+      "entity_id": "99e4114fc93a71b387cc5a9703b3fd60",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Carbetapentane / Guaifenesin",
+      "entity_id": "59a09d4423a9968a3f4db174eebf847b",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "carbocysteine",
+      "entity_id": "2f9aa06f76746f9820eb7104334190a1",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Carboprost tromethamine",
+      "entity_id": "83d39d488ea83353ae94f62c73ae462b",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "carboxymethylcellulose sodium (0.7 carboxymethyl substitution per saccharide; 100-200 MPA.S at 1%)",
+      "entity_id": "eac2eb87c28b19273785223e3b9d7aa7",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "carboxymethylcellulose sodium (0.7 carboxymethyl substitution per saccharide; 2300 mpa.s at 1%)",
+      "entity_id": "b21e67bc84c8047465a9fd3634abf8aa",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Carboxymethylcellulose sodium (0.7 carboxymethyl substitution per saccharide; 38 MPA.S at 2%)",
+      "entity_id": "85e9b47c6d87e7cdaf6b56ce6aa399bd",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Carboxymethylcellulose sodium (0.7 carboxymethyl substitution per saccharide; 400 MPA.S at 1%)",
+      "entity_id": "f395ad8c17e3960f67be539e968d52f7",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Carboxymethylcellulose sodium (0.7 carboxymethyl substitution per saccharide; 50-100 MPA.S at 1% )",
+      "entity_id": "917c2d9101b8d07191d5398fd079a2aa",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "carboxymethylcellulose sodium (0.9 carboxymethyl substitution per saccharide; 130 MPA.S at 4%)",
+      "entity_id": "884d2a530f84da2a07ec79fa0bf35414",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Carboxymethylcellulose sodium 12",
+      "entity_id": "d1548d6df68ed932d593152114f9c07a",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Castor oil / Peruvian balsam",
+      "entity_id": "9ac93681b222c0e41b93df804ec966d9",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Castor oil / Peruvian balsam / Trypsin",
+      "entity_id": "9594d4672625e1285f44d79d503ab70e",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Cefiderocol sulfate tosylate",
+      "entity_id": "cc2bafb944734f59564eaeca22d8cb83",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Cefpodoxime proxetil",
+      "entity_id": "1741b6719c83c5b5164683a592d4e545",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Cefuroxime axetil",
+      "entity_id": "58bcd97f7b01fded236975a47e04d79a",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "cellulose",
+      "entity_id": "98916dbff555473829a61a10598ae3a3",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Cellulose sodium phosphate",
+      "entity_id": "7c80a691576cc9789c1a0ccf810999a6",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Chenodeoxycholic acid",
+      "entity_id": "0d6d9dad7838e92b904540849e7d0633",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Chikungunya virus antigen, recombinant Senegal strain 37997 capsid protein",
+      "entity_id": "206674ce547715c2bd004cd34152a6f3",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Chikungunya virus antigen, recombinant Senegal strain 37997 envelope protein E1",
+      "entity_id": "b8320c1c090df531bdd5640f18a8769e",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Chikungunya virus antigen, recombinant Senegal strain 37997 envelope protein E2",
+      "entity_id": "c37f5c1c156d0a3b8fa8c48f1df898b4",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "chloramphenicol sodium succinate",
+      "entity_id": "eb66eff9574a78f66defe6e39eff9918",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "chlorophyll",
+      "entity_id": "b3485e7ed1d5b2f34f964157e6751e35",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "chlorpheniramine polistirex",
+      "entity_id": "8621c8f57927e63a94652991edc5ce09",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Chlorpropamide",
+      "entity_id": "033ac6438c1c31724350f615e03f6d52",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Cholecalciferol / Inulin",
+      "entity_id": "e5ccde7c6c231d75d3f3e78c8cb69496",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Cholecalciferol / Soy protein isolate",
+      "entity_id": "574818dbe209d9a632a2ee4af51c7b4b",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Choline C-11",
+      "entity_id": "6b055cca3fe3f96dfab94e96f90fbc2a",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Chondroitin sulfate (shark)",
+      "entity_id": "f91e7a4db591307bf0a1e5d0c4bf4a8a",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Chondroitin sulfate A sodium",
+      "entity_id": "3cb14b188333ae5a0f5f76ae12c8776a",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Chondroitin sulfate sodium (bovine)",
+      "entity_id": "456c64c06d7c9b1249473d9a73ca9b88",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "chondroitin sulfate sodium (shark)",
+      "entity_id": "39ba15f1f7b8cca73a4f3aa63fcc3581",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Chondroitin sulfate, bovine",
+      "entity_id": "608272e7b82953562f7befbef57df699",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "chondroitin sulfates / hyaluronate",
+      "entity_id": "a6d497523fad60a1b68f2986ff85ba98",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Chromium nicotinic acid complex",
+      "entity_id": "a2c45b98634dbead43842eb35aeddb32",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Chromium picolinate / Cinnamon bark",
+      "entity_id": "026b1cc87f551322836581af909546e4",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Chromium picolinate / Gamboge",
+      "entity_id": "128e23a5fb1f6818c2c867ee784b2887",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Chromium picolinate / Inulin",
+      "entity_id": "3623cc550bb1b0e4dd10a7f1bd73995a",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Cider vinegar",
+      "entity_id": "6692dbfd9dcf2ae01a6ead55684ec28d",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Cinnamon bark",
+      "entity_id": "990fd7c4e875b038c89baf7763189b50",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Citicoline",
+      "entity_id": "70f4a0970e6d92d7afa11f8f189fe31e",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Citric acid, anhydrous",
+      "entity_id": "e549fa78ec28076fd14a828339cecdd5",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Citrulline",
+      "entity_id": "550cc92b5e25682b8b9e7fa1bb46c417",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Clavulanic acid",
+      "entity_id": "db55f1e3908a1cddd44d65b01650c05d",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Clindamycin palmitate hydrochloride",
+      "entity_id": "57ed82eccd5d75fe4cc84a62747c3d72",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "clorazepic acid",
+      "entity_id": "54d3e1481f8e0afc2499edd422394b65",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Coconut oil",
+      "entity_id": "7486a300a568e686d8e854f3976e2b95",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Coconut oil / Linseed oil",
+      "entity_id": "46130d38164b2a01ef4317df5d3b8c2f",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Codeine polistirex",
+      "entity_id": "b246471e89705cee39ce991304a2d509",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Colistimethate",
+      "entity_id": "deaae46a3cf5b8ea83ff28219566d7a9",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Collagen",
+      "entity_id": "268786b36fa177e4e39664192763420d",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Collagenase",
+      "entity_id": "ca1f12cfe691bcad55c2056fd9671205",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Collagenase clostridium histolyticum-aaes",
+      "entity_id": "ebd687fc40e1dd0f275203d2b745585d",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Conivaptan",
+      "entity_id": "bc7f4010782af46f78db4f3fc2ce38f0",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Conivaptan hydrochloride",
+      "entity_id": "8486648d900b3444d600f21268e95a19",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Copanlisib",
+      "entity_id": "89c1063cedd84d7f272b8e7ee814c72a",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "copper gluconate",
+      "entity_id": "db3a92b2047bde1663d042f3a982cb35",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Cornsilk",
+      "entity_id": "e77b3656273122892343b146011a3621",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Curcumin",
+      "entity_id": "d5138aa935f6f1dfaf4a956626ae42fe",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "cytarabine liposome",
+      "entity_id": "6fb122956e54c0bd60e36737c7ba39e3",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "D-alpha-tocopheryl acetate",
+      "entity_id": "4df61c41b5b186b9352dc951ea02ab49",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Dapagliflozin propanediol",
+      "entity_id": "bf51c36fef52065f4ee629351389e87a",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Darunavir propylene glycolate",
+      "entity_id": "5ad8b315eaa11a93ef460067ae27838a",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "dasabuvir",
+      "entity_id": "c4a8130a1e6ac31d4099bb001bf2eb7b",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Daunorubicin liposomal",
+      "entity_id": "696a4acdd8bacb8687c764cdb3a7fb6d",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Delafloxacin meglumine",
+      "entity_id": "6e88bf7f5930a9e0e5dbd24860763caf",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Dexamethasone acetate anhydrous",
+      "entity_id": "e5125142f7e3269e7e914ede764accd6",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "dextrose monohydrate",
+      "entity_id": "d8be8b8f54684ea0f75f799f9e28ded7",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Dibasic sodium phosphate heptahydrate",
+      "entity_id": "9e15d9f62572ea5b02c53168355b2305",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "didanosine",
+      "entity_id": "0f13dd45dfe5862b13fb4592838f53bb",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Difamilast",
+      "entity_id": "f276fbc36502bbdfb91b5b2093c19f0d",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Dihydroxyacetone",
+      "entity_id": "7fe2c7411cba2d68d79076877f1d1ab2",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "dimercaprol",
+      "entity_id": "8fa899d04d96a4420e7ebf9e4f24d563",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Dimethicone 100",
+      "entity_id": "f5dc46b3986c68525c5dd3be15cb1b5d",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Dimethicone 410",
+      "entity_id": "aa4871b4654d072ff93877981f6f9b6b",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Dimethyl isosorbide",
+      "entity_id": "f1be3e4ea44e088acaae184451f789d0",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "diosmin",
+      "entity_id": "c3162a1a99173c0cb6939700e4516695",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "diosmin / hesperidin",
+      "entity_id": "ad0a69220c04c82456e436c66d6386b1",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Diphenhydramine / Tripelennamine",
+      "entity_id": "14013cbc92fb4c7941c4958d5c5bfe77",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Disodium citrate sesquihydrate",
+      "entity_id": "f83f0ca032389c580312f713c9b31eb5",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Dl-alpha tocopheryl acetate",
+      "entity_id": "2f1f02291fdda085298e705732e37e9f",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Docosaenoic acid / Eicosapentaenoate",
+      "entity_id": "9e2ff2f5a156c01d1fb2f480d9134f3b",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Dolasetron",
+      "entity_id": "998c4ddbf41706fa1595236c2874047e",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Dotatate gallium ga-68",
+      "entity_id": "909e2006df8af783001744418ab566e0",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Eicosapentaenoic acid",
+      "entity_id": "dcc82c86d0744e0d5324b8728f783a25",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Eltrombopag olamine",
+      "entity_id": "3048617c3ead30ea9bbe50a8bb3879a3",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Enflurane",
+      "entity_id": "9feab18cefced2c33ca4bdc8d4a2c3d0",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Enfuvirtide",
+      "entity_id": "9608298aa546dbaac586cba425595db1",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Equus caballus collagen",
+      "entity_id": "230b6e6e5e4150a2c462cf6f3bfc08a8",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Ergoloid mesylates, USP",
+      "entity_id": "63326d05a8c804df463eb90438455563",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Esomeprazole magnesium dihydrate",
+      "entity_id": "c958d36326a22e31e1c9f9e14a3ea0d7",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Esomeprazole magnesium trihydrate",
+      "entity_id": "17321fbce85271287a86ead3ad3479cd",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "estramustine",
+      "entity_id": "72597c69d6498ac60a1ebe8ff1540892",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Estropipate",
+      "entity_id": "f7c86e2be6a42d38c5d18c6812b1523c",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Etanercept-ykro",
+      "entity_id": "6f671e35a0996c9a6c849cf52d91c254",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Ethinyl estradiol / Ethynodiol",
+      "entity_id": "ece893a0e20a1c2ba8005f16e84acae4",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Ethinyl estradiol / Norgestrel",
+      "entity_id": "867450da15300ce2f8fdc556724439c4",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Ethionamide",
+      "entity_id": "4b65d3b1d17bacea1c8a883db95d3548",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Ethyl chloride",
+      "entity_id": "8951c633c35b523d487b80513aebaeb5",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Ethynodiol",
+      "entity_id": "1b983ad01a698f683a82bad3129946a5",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "ethynodiol diacetate",
+      "entity_id": "b3c9b79c48f45272a593d74561737095",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Etrasimod arginine",
+      "entity_id": "ed54ee8809aabe62fa8b01dd19787beb",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Evening primrose oil",
+      "entity_id": "d37ce42d6b631805e249c475b000fd4b",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Evening primrose oil / Linoleate",
+      "entity_id": "eaa9b11e150654d2ba7d4b156dfb17ef",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Fe heme polypeptide",
+      "entity_id": "f3b98f8f766053bf5b1a53f24c9db8e3",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Fe heme polypeptide / polysaccharide iron complex",
+      "entity_id": "a841749b915036439ff03c58f69616b9",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Ferrous sulfate,dried",
+      "entity_id": "571203f838bf9ed8d2c18e94e9809625",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "fexinidazole",
+      "entity_id": "21cc0818129b00fbf96ae1cee2dd7c99",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Fidanacogene elaparvovec",
+      "entity_id": "f0336d3419959ff1ba2be00ba2032be6",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Fidanacogene elaparvovec-dzkt",
+      "entity_id": "5f52c94b88a4e60ce69af7e757190943",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Fingolimod lauryl sulfate",
+      "entity_id": "6808e2b8f24ef3c7421a732dee35b175",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Fluoroestradiol F-18",
+      "entity_id": "80253802f1c57408753805954d48877e",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Folic acid / Lacticaseibacillus casei",
+      "entity_id": "1e2f6a66fdd7387c487c4bd9f28763a5",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "formaldehyde",
+      "entity_id": "81b578f112505195622b615bad86892c",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Fosaprepitant dimeglumine",
+      "entity_id": "d5b846f305f52d80b01ea7d8e14a9b91",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Foscarbidopa",
+      "entity_id": "ae2febb134061d48fe6bd46a580b17c3",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Fosfomycin tromethamine",
+      "entity_id": "1af19206315650904c41d550f2b15225",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Foslevodopa",
+      "entity_id": "693f7bd148bb984d6b1ba4fa6b1af4c8",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Fosnetupitant",
+      "entity_id": "b651b9343371cc5d54c03853a851f147",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Fostemsavir tromethamine",
+      "entity_id": "6650c63329da52bcf0dc84119798b62c",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Fructooligosaccharide",
+      "entity_id": "ac08b602767693d696b779d2d883994e",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Fructooligosaccharide / Lactobacillus acidophilus",
+      "entity_id": "c1356d4e9a7bbdbc898be23bde90afee",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "futibatinib",
+      "entity_id": "19d1ea7706436a67ca572dcfe8cb7d95",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Gelatin",
+      "entity_id": "e8c02205100dc754357dfb2181555ca1",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Gentian violet cation",
+      "entity_id": "3f89d5d03b1d673e2442b2c782e1efb2",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Ginger root",
+      "entity_id": "5a167dc6e7acc05a864e47001a5bcd70",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Glucosamine sulfate potassium chloride",
+      "entity_id": "2d84df0e6e5dd992af43ea112cf1d1a4",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Glutamic acid",
+      "entity_id": "5d64ae51d1f3c17cb04377da74e0e376",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Glyceryl phosphate",
+      "entity_id": "204141e01ccbcd04490727bbf7429956",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Glycolic acid",
+      "entity_id": "9f0cdbb63500b8eb46aa1b87f686287b",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Glyoxyloyl carbocysteine",
+      "entity_id": "f7f5fc180223e286e035da6478f1da2c",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Heparin, porcine",
+      "entity_id": "61ce723e1a3086e2eb84457d95d70a67",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hepatitis B surface antigen (isoform M), recombinant",
+      "entity_id": "4e8b35e40222a9e6b7674399c5a5fc53",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hepatitis B surface antigen (isoform S), recombinant",
+      "entity_id": "9a1e8e8c934fd3238c139a651e8a79c8",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hesperidin",
+      "entity_id": "c5f9ddbc855efd9873b57ceec0b438e9",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hesperidin methylchalcone",
+      "entity_id": "4269b9aa10dc85a5152d78ed2f2bc6be",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Histidine monohydrochloride monohydrate",
+      "entity_id": "2191e54cd0ffe4183dac2b1683cbeca0",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Horse chestnut seed",
+      "entity_id": "8a36db971f68c15a3ef124187bdc3595",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Human adenovirus B serotype 7 strain 55142",
+      "entity_id": "95ff113156b4bf8b13ad14c77c6d7c1e",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Human adenovirus E serotype 4 strain CL-68578",
+      "entity_id": "48f5ed319510533e794d9e6031614f84",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Human chorionic gonadotropin",
+      "entity_id": "5c21ff8eb1867e1c9b1f597cdb80d0dc",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hyaluronic acid",
+      "entity_id": "92499d9c1a9aac9c7ae4aa7b23d03520",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "hyaluronidase-fihj",
+      "entity_id": "caa5ba543a785388f645084532603b2d",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hyaluronidase-lpuj",
+      "entity_id": "768bf0d4b48aca211ccd16494cbd3290",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hyaluronidase-nvhy",
+      "entity_id": "0612b863d6ec0baa63ef26c0fba90acd",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "hyaluronidase-ocsq",
+      "entity_id": "ee053ef8da1544864fe9ddb82aa70df1",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hyaluronidase-oysk",
+      "entity_id": "0be590c7e33a48f7a6d3d7fe7ef04cbc",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hyaluronidase-qvfc",
+      "entity_id": "799e0dd052c1166dc69bc08d6bb88839",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "hyaluronidase-tqjs",
+      "entity_id": "7307643726380e79a6a8d52013de2ce9",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hyaluronidase-zzxf",
+      "entity_id": "51769c16a16cb08c8f330cb856165b4b",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hydrocodone polistirex",
+      "entity_id": "a9a306ac8df65cfa6b296798d9de8fdb",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hydrocortisone sodium succinate",
+      "entity_id": "bec866717860778ecccc95289c6e9edb",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hydroxyethyl starch 130-0.4",
+      "entity_id": "850d87aa3ce64cc85600cfca18df9257",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hylan G-F 20",
+      "entity_id": "cac8f1c642befebc29eb65639608372f",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hypochlorous acid",
+      "entity_id": "b626f036ad211e85a1f931130042eb6a",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hypromellose 2208 (100 MPA.S)",
+      "entity_id": "a6dc708ec68ffae770e34c39fd084122",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hypromellose 2208 (100000 MPA.S)",
+      "entity_id": "73e1a3b7b8247c19d222ad8176502ca0",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hypromellose 2208 (15000 MPA.S)",
+      "entity_id": "584a4c622cf8a22d068d4a2df8d9f089",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hypromellose 2208 (3 MPA.S)",
+      "entity_id": "7651510737ddaa931202305da3a4142d",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hypromellose 2208 (4000 CPS)",
+      "entity_id": "8e539788b921dbaefda8457868828931",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hypromellose 2906 (4000 mpa.s)",
+      "entity_id": "f33f4fb2464ebfad7ac9c30ce0fdb47f",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hypromellose 2910 (15 MPA.S)",
+      "entity_id": "7629042f887f114bd56417508ac53409",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hypromellose 2910 (15000 MPA.S)",
+      "entity_id": "3983dbc5cadc4394c126b51283d435ad",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hypromellose 2910 (3 MPA.S)",
+      "entity_id": "9fda84cb4bdbfdd82d95b49c6745f801",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hypromellose 2910 (4000 MPA.S)",
+      "entity_id": "3e8177fbe6f5e597d2fb1f70ab8e7952",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hypromellose 2910 (5 MPA.S)",
+      "entity_id": "a3fb009e086c46008b6088192eb0e83a",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hypromellose 2910 (50 MPA.S)",
+      "entity_id": "3affe4e7b06d9c9572acc1acf13be139",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Hypromellose 2910 (6 cps)",
+      "entity_id": "05336a2364212a500d48ab4da270fe30",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "ibrexafungerp",
+      "entity_id": "82e8a9704340e8807babaa8ab49cad0e",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Ibuprofen lysine",
+      "entity_id": "f7cef82a2b869f8759bf53d6e518ad91",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "ibuprofen, sodium salt",
+      "entity_id": "575684a302e4966d7b8bca7525925ea7",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "inert ingredients",
+      "entity_id": "e00f20ffc00edd2d7e21ad0254b34485",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "infigratinib",
+      "entity_id": "e11264ee412140a5b7575558f6ba9362",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Influenza A virus A/California/122/2022 (H3N2) antigen",
+      "entity_id": "4aaebc3d4dfdda4d6f2aa2c0049f017e",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Influenza A virus A/Darwin/11/2021 (H3N2) antigen",
+      "entity_id": "a9a8e92ab5231b713af54e85e44e4488",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Influenza A virus A/Darwin/9/2021 (H3N2) antigen",
+      "entity_id": "0303efa19e472d2a19031febcda3fa51",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Influenza A virus A/Delaware/55/2019 (H1N1) antigen",
+      "entity_id": "9ffca1261c1a4afd55fd12a6f4868595",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Influenza A virus A/Massachusetts/18/2022 (H3N2) antigen",
+      "entity_id": "59cc2cdeadc611a4d0ea1039ecfcf23c",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Influenza A virus A/Sydney/1304/2022 (H3N2) antigen",
+      "entity_id": "545ff898910a2fb029390758c051b24a",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Influenza A virus A/Thailand/8/2022 (H3N2) antigen",
+      "entity_id": "730af394dcc781e041b2b47853d45a60",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Influenza A virus A/Victoria/2570/2019 (H1N1) antigen",
+      "entity_id": "28dc2d3d9f5de5831e60d4a399335b6b",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Influenza B virus B/Singapore/INFTT-16-0610/2016 antigen",
+      "entity_id": "ff3316584b2f7e66a0bd42497a4a2387",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Interferon alfa-n3",
+      "entity_id": "5eef95277fd0b9b1876dc4fc49f90ed6",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "inulin",
+      "entity_id": "366645ca690b930778d3fe5d7f231bc9",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Inulin / Lacticaseibacillus rhamnosus",
+      "entity_id": "5d52cb489672d57addacec57bacde393",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Inulin lauryl carbamate",
+      "entity_id": "ef45eb6d125c57f5a601a6224a5f5144",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Iobenguane I-123",
+      "entity_id": "0eb977f2079d01d4dc8fd2d4799e964b",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Iobenguane I-131",
+      "entity_id": "697bb678dd0c2a80e30bb4ff81065810",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Iron succinyl milk protein complex",
+      "entity_id": "0c06cd7b19be56ad8507003d2843ea19",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Isocarboxazid",
+      "entity_id": "433731a871f328d63c68fafe39f4b5de",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Isopropyl unoprostone",
+      "entity_id": "21817a660fe31d384af86df205b90fe9",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "isoxsuprine",
+      "entity_id": "41cd06592afcc920acc35656510b1c17",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Isoxsuprine hydrochloride",
+      "entity_id": "a645c6881bca333505f75361387bce1b",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Krill oil",
+      "entity_id": "1e554cb01f83c7528a5f61d8f2155131",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Lactase",
+      "entity_id": "79af238d7034055d11eedee482fef139",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Lactic acid",
+      "entity_id": "57c062fb2f0aa9da45ea992ea2911d20",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Lactic acid, L-",
+      "entity_id": "a87e36ede66b9a605f87dfa02fc3ccd2",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Lacticaseibacillus casei",
+      "entity_id": "a8e6a1dd7e2b7a093ac0da5fca97a365",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Lacticaseibacillus casei KE-99",
+      "entity_id": "aa1a0cbc852594475485a3f37817c44a",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Lacticaseibacillus rhamnosus",
+      "entity_id": "5e9aae221c091f425ec0694e700b8182",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Lacticaseibacillus rhamnosus GG",
+      "entity_id": "30b7ba9092cd16f9a98b6400d3f699fe",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Lactiplantibacillus plantarum",
+      "entity_id": "6386322500258fc29a9f745f9c8a52f5",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Lactobacillus acidophilus / Lactobacillus delbrueckii subsp. bulgaricus",
+      "entity_id": "d2ebb3ab48295443db1a5c41a3933feb",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Lactobacillus delbrueckii subsp. bulgaricus",
+      "entity_id": "cee0aa3c1162b3ab04a42bca690a9e40",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Latanoprost acid",
+      "entity_id": "9533ecad56dea7a6bbb438f2e13dc9ae",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Lecithin",
+      "entity_id": "b39b130e96444e51de7a914411e2103b",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Levomefolic acid",
+      "entity_id": "da39704895712b3b81b831c1d893a182",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Limosilactobacillus reuteri",
+      "entity_id": "da202ff26b01a440336a4b62f8bda2c7",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Limosilactobacillus reuteri subsp. reuteri F275",
+      "entity_id": "c491d48679d5a1b90e591cf56fcede09",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "lindane",
+      "entity_id": "8911965d2961d01b4b78e5a0856a7f32",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Linseed oil",
+      "entity_id": "6212cf48c0dd25da7b48284d85b6d89c",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "lithium",
+      "entity_id": "7b2477f6f360145bdf015eff0bda9bf5",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Lithium orotate",
+      "entity_id": "85d65fdebd739fa3975952301b5d53e2",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Liver derivative complex",
+      "entity_id": "f1d5de0cc1d0cd975483921750f82d7a",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Liver extract",
+      "entity_id": "344f8979127cbc6e3d32c40c07fdc7cc",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Lucinactant",
+      "entity_id": "68783b27d2ae0052a31a880e8bc65ac7",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Lycopene",
+      "entity_id": "e81625757aa3a664819607e1deca3c00",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Magnesium amino acid chelate",
+      "entity_id": "24f8bb98e1ac9473bf158c60f89f222b",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Magnesium aspartate",
+      "entity_id": "0b84e67d79659b763742507be59eb989",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Magnesium aspartate / Potassium aspartate",
+      "entity_id": "c40f0409d0ae809ebdb2c08f50d4c79f",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Magnesium aspartate anhydrous",
+      "entity_id": "ac04bf5ee6f13a24eb1fc41ac889619c",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Magnesium gluconate",
+      "entity_id": "6fb6221550fbc66078ffbe97d1ababdf",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Magnesium glycinate",
+      "entity_id": "cf0a3fdfef6f4fb88619b314a632a413",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Magnesium lactate",
+      "entity_id": "fa5396b5a2dba4ecfec8b9a993116218",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Magnesium oxybate",
+      "entity_id": "28c8402b4bd7b8a7512bda7ffa1fabb2",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Magnesium, chelated",
+      "entity_id": "d6882712a1f4d54b8006313bbdd9e910",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Mannose",
+      "entity_id": "96ecc5639fda1553d6350210dd9e090b",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Menthol, (+)-",
+      "entity_id": "705c320d5b54bd47295c7283daa434c4",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Merbromin",
+      "entity_id": "6714a1a8f07219b5309c88d60b49f42b",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Metaproterenol",
+      "entity_id": "90a137d15da775bf76ae630f347d4bec",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Metaproterenol sulfate",
+      "entity_id": "f5f354d7c92920c38902bdebf043f4b8",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Metformin / Rosiglitazone",
+      "entity_id": "d9521fbf164bd04ca2c14dc7109942ab",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Methyclothiazide",
+      "entity_id": "266775433968ad94f2a93512b11b6c6f",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Methyl 5-aminolevulinate",
+      "entity_id": "2221be51332ab83ebe99e665e00581c9",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Methyl aminolevulinate hydrochloride",
+      "entity_id": "7cab15094c7843834e542bb2ba4fb70f",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Methylcellulose (100 CPS)",
+      "entity_id": "053d5cf5c5d7432d9351505f40188be7",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Methylcellulose (4000 CPS)",
+      "entity_id": "2dff17528368e8e8238ec21d39ae02c4",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Methyldopate",
+      "entity_id": "0a86dc65315e9085661c6922116d2a70",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Methyldopate hydrochloride",
+      "entity_id": "82948b1b552d016456085246288b255d",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Methylene blue cation",
+      "entity_id": "28954311f5759899e280c1e21fb753c2",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Methylprednisolone sodium succinate",
+      "entity_id": "35d3c73ea8fad7d6504355e7898b900e",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Metipranolol",
+      "entity_id": "98a939d5acaf882f6751041ea1e52719",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Mobocertinib",
+      "entity_id": "d15a58882cec20d15b668ef970e34c7c",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Molybdenum",
+      "entity_id": "66cda5336af4f7c8890a0150494c387f",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Momelotinib dihydrochloride monohydrate",
+      "entity_id": "4a160bc046116176f783422f45ff4309",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Monobasic sodium phosphate, dihydrate",
+      "entity_id": "2fc369d10915510e4e73615db761848c",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Monosodium glutamate anhydrous",
+      "entity_id": "5d8d84002795d5b76ee95a10a2bcf499",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Morphine sulfate liposomal",
+      "entity_id": "19f2a1f5e6c9e77382556582b6799abf",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Moxetumomab pasudotox",
+      "entity_id": "f55358bd6538bf23a838f0ff582312ec",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Moxetumomab pasudotox-tdfk",
+      "entity_id": "6f6fa5a97402a18ad2112e13b4130b17",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Naphazoline / Polyethylene glycol 300",
+      "entity_id": "afc225bebe5296a0f407f46518d61228",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Nattokinase",
+      "entity_id": "da6e2c42276d3c2e511fb2a94636a3d7",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Neisseria meningitidis serogroup B recombinant LP2086 B01 protein variant antigen",
+      "entity_id": "3b0a38ccedd0fc7f78a1686710cba2d3",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Neisseria meningitidis serogroup B recombinant NADA fusion protein antigen",
+      "entity_id": "2df824762df02d7f2c4a2f7c8597c695",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Neisseria meningitidis serogroup B recombinant NHBA fusion protein antigen",
+      "entity_id": "3d66129b3617dd29bf0948de8a984401",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Neisseria meningitidis serogroup B strain NZ98/254 outer membrane vesicle",
+      "entity_id": "f5fc492e209c79baed5b456db192b0d5",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Niacin / Pantethine",
+      "entity_id": "1e58defc2314bd511172eb612603c0d0",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Niraparib tosylate monohydrate",
+      "entity_id": "f540bcf326780f019fef43bbf11f9e18",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Nirogacestat",
+      "entity_id": "17e5dd5d9b6766296e68251f7df9a878",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Nitrofurantoin, monohydrate",
+      "entity_id": "550bca64c5dab2182127a27c070890bf",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Norgestrel",
+      "entity_id": "4ff2f621f144c775ed4bcab9a9d4b2ab",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "obecabtagene autoleucel",
+      "entity_id": "d32ad1967557da7c0c07d87449f7306f",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Omacetaxine mepesuccinate",
+      "entity_id": "4e5c1c1c6acf3a199d3bb25b65fb7b39",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Ombitasvir",
+      "entity_id": "a7d53bf9863a1d3f1fc41ed3d2136858",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Ombitasvir / Paritaprevir / Ritonavir",
+      "entity_id": "156b2a2ef2e9d1f831de0f686173a769",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "oteseconazole",
+      "entity_id": "eb3b78bc7c3b7aa6b84693d101178038",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Oxandrolone",
+      "entity_id": "6ddd6e6bab2193503e4742122dc1e2cb",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Ozenoxacin",
+      "entity_id": "e69dd2ecacfcf32420c05230b7c3421b",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Pamidronic acid",
+      "entity_id": "3e525db8bb89522bf6107a8deb595adc",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Pancuronium",
+      "entity_id": "06d8cefa2b3fe24491395b560f203e33",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Pancuronium bromide",
+      "entity_id": "f9caa6fdaf56ba4ae3b9f0207a3af963",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Panobinostat",
+      "entity_id": "dea0262e1281c1044ba1c5cb2c75a621",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Papain / Urea",
+      "entity_id": "7ae2df18a0f9b3fcdd9c17186e21abb9",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Paritaprevir",
+      "entity_id": "c7fccd7cc1fbffa8d88b4326c5dfaed0",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Paroxetine hydrochloride, hemihydrate",
+      "entity_id": "e1b59857a83ef038afba56aa04e02508",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Pemetrexed disodium hemipentahydrate",
+      "entity_id": "73cb8cbb2a64f1c278b4b1228ae500ff",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Pemetrexed disodium heptahydrate",
+      "entity_id": "2c349b494038cdaf9f656d6777b14598",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Pentosan polysulphate sodium",
+      "entity_id": "722cb924efcb7a1eac32da8dffc985f2",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Peruvian balsam",
+      "entity_id": "9d0a10a47fd696580ab94d6e598b1532",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Phenylacetic acid",
+      "entity_id": "27e41f5a838dab928767e6983b3e3d22",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Phenylephrine hydrochloride, DL-",
+      "entity_id": "58fae09b2d5e7e65925e088b044e78cb",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Picosulfate sodium",
+      "entity_id": "f43694e0f70f697cc51fc0aca5734551",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Podophyllin",
+      "entity_id": "666685bf0eb37619cd5d6fc357d35c71",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Poloxamer 407 / Simethicone",
+      "entity_id": "8c7e24dc4b69576ef747ec6d066d1e81",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Polyethylene glycol 300",
+      "entity_id": "16a3d4e6ada6d035a674d2110022dd66",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Polyethylene glycols",
+      "entity_id": "bae45962fbf38416af6c671bd4b3c495",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Polyethylene glycols / Polyvinyl alcohol",
+      "entity_id": "7822575fec994df97a59f95de22cb95d",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Polyethylene glycols / Propylene glycol",
+      "entity_id": "84702b7fc1a53d10a3f4771a775d4d40",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Polypodium leucotomos",
+      "entity_id": "a5e76c635d64b748103d6d477fe846ee",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Potassium",
+      "entity_id": "d19aa51553a3d9c6f87499afbdba04b6",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Potassium aspartate",
+      "entity_id": "47a7a84d5386bcdcf7ac77eb1fc4acb3",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Potassium gluconate",
+      "entity_id": "6a09b9b0710b12abecb73f9a34cf4b6b",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Potassium oxybate",
+      "entity_id": "b68dc27957bd8e4534fc0f83294d1269",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Potassium,chelated",
+      "entity_id": "68e2271eab6be04b4d37224792f8b776",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Povidone K12",
+      "entity_id": "31c96682623296016f825e9b64655b42",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Povidone K30",
+      "entity_id": "16e77d3970078fafa33caa1cd64e961e",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Povidone K90",
+      "entity_id": "96c776f1e10fe3676e359961c0e5d7ec",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Propantheline",
+      "entity_id": "1b0bc8428995cd649e6dcfe819999dfd",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Propantheline bromide",
+      "entity_id": "5b5f9649dac3ce8ace4f2888e60fb921",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Propolis",
+      "entity_id": "ff85cf0b6915d659e135da03189635be",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Propylene glycol 2-(2-methylbutyrate)",
+      "entity_id": "75462d44d41b267b0d15b006de13eba7",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Propylhexedrine",
+      "entity_id": "f1b792e2097e79ecbe90cd8709d72c5d",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Pyrogallol",
+      "entity_id": "549dd8af411ed9f527a9c73e2be6d5c9",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Pyruvic acid",
+      "entity_id": "f9629b0d887f933d74930f67182064b4",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Quercetin",
+      "entity_id": "89fa2e068fd0736d2e42d9dce2575be2",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Radium Ra-223 cation",
+      "entity_id": "4966f2d4ea0917f69b59c7e399c2d78b",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Red yeast rice",
+      "entity_id": "d133ad57f94e4e3e0a46d45c000c8453",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Red yeast rice / Ubidecarenone",
+      "entity_id": "f97fbc3cfa59cb74d509ca411caae1d2",
+      "type": "MIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Respiratory syncytial virus pre-fusion F protein, B, recombinant, stabilized",
+      "entity_id": "297c551501e328e60ac185c480e40586",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Retapamulin",
+      "entity_id": "379acca152be71e755276986b6fef3c7",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Reteplase",
+      "entity_id": "8b99f8c66b1027fcb188ebab93de43c9",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Retinol acetate",
+      "entity_id": "40e2f614ff030188bb80b6549abecfb6",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Riboflavin 5'-phosphate sodium anhydrous",
+      "entity_id": "4004756ccc63e7dd2409e4e4685c93a3",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Rifamycin SV",
+      "entity_id": "4b5e5cfef95f50d624d59712a7d47fce",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Rotavirus vaccine, live attenuated, G1P[8] human 89-12 strain",
+      "entity_id": "b15abda871617bb3f215cba8229bb605",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Rutin",
+      "entity_id": "7f82b51d4e41fa3de778623aa1d2fcf4",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "S-adenosylmethionine",
+      "entity_id": "28d7172806ec7bac2450b5f39e2b8dbc",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Saccharomyces cerevisiae",
+      "entity_id": "7c7e2d0d515745db671ade376fa71af3",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Saccharomyces cerevisiae var. boulardii CNCM I-1079",
+      "entity_id": "6f9bfae55cff56ab2c1dda07c94b3b73",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Salmon oil",
+      "entity_id": "74da7a92a383392f1008500f69fe2f1e",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Samarium",
+      "entity_id": "b7b0c66fdd1198dc48a6280e09d902ff",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Samarium Sm153",
+      "entity_id": "d43dca06a414558d96d4fb2b9b57b11f",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "SARS-CoV-2 (COVID-19) vaccine, mRNA-1273",
+      "entity_id": "a94e3a9c6fbe69511e2c8d9e0d2d327a",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "SARS-CoV-2 (COVID-19) vaccine, mRNA-1273 OMICRON (BA.4/BA.5)",
+      "entity_id": "9b7282aa6b36aaa6775f2540d5d08caa",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "SARS-CoV-2 (COVID-19) vaccine, mRNA-1273 OMICRON (KP.2)",
+      "entity_id": "473e3587e4a5a6521574bdd8659800e3",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "SARS-CoV-2 (COVID-19) vaccine, mRNA-BNT162b2",
+      "entity_id": "5abe6acee0c76bb0f263b2416707b2e8",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "SARS-CoV-2 (COVID-19) vaccine, mRNA-BNT162b2 OMICRON (BA.4/BA.5)",
+      "entity_id": "4a8a3e4934d552e162408483cd599309",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "SARS-CoV-2 (COVID-19) vaccine, mRNA-BNT162b2 OMICRON (KP.2)",
+      "entity_id": "f49e35b161275ff476f05068c4bb7a3d",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "SARS-CoV-2 (COVID-19) vaccine, protein NVX-CoV2373",
+      "entity_id": "5d751cfa750c8c24ea3f57472778fbc5",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Seladelpar lysine",
+      "entity_id": "7438fb033eeccfeb7682ef4ff1ff2aa7",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Silicic acid",
+      "entity_id": "cbb2fcc480e276fd9e69b6dd88b6c531",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium acetate, anhydrous",
+      "entity_id": "5e5bbaa53abb35ed20561472c2f0db05",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium acetylated hyaluronate",
+      "entity_id": "a608228401c393c794fc3785fc365abe",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium benzoate",
+      "entity_id": "af02ecd08cb02000c3e66eb0330aed03",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium dodecyl sulfate",
+      "entity_id": "12c975225fda91971e2c04a2d2a7b3f2",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium fluoride f-18",
+      "entity_id": "192b22e50a0e3814d79cb350b169c2a7",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium folate",
+      "entity_id": "e155ba606cd01a2af897869e04c939e2",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium glutamate",
+      "entity_id": "a6f56af88ecad2e031a2d0263d100c1e",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium glycerophosphate",
+      "entity_id": "202d670794f05dbfc6738c5ab0787d52",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium glycolate",
+      "entity_id": "8d42d1a8b61994caabddbb0cf27dcd55",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium hyaluronate",
+      "entity_id": "567c014e7a517babbc21d87f07ecf7aa",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium hydroxide",
+      "entity_id": "e72b2f7145704b3ddab2397979570f6e",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium iodide I123",
+      "entity_id": "8b45827882a9eb105a0eadbb67ddffa3",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium iodide I131",
+      "entity_id": "4acf2c54e1abcb64eeebd9e9a2c993cb",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium lactate",
+      "entity_id": "ac192b8a8f108135526f7b0915a39fe8",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium pantothenate",
+      "entity_id": "d1972b8c56a3b2a12ec7844c671ae5be",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium phenylacetate",
+      "entity_id": "141b09f6d1c6cba9d5d0dde29cb10507",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium phosphate P32",
+      "entity_id": "e37fcb1c1f53fd0245ec65a2514ae82e",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium phosphate, dibasic, anhydrous",
+      "entity_id": "08dde8efc8f74e46891848385559021d",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium phosphate, dibasic, dihydrate",
+      "entity_id": "c996b600e42dac7003051cb0622b7fc2",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium phosphate, dibasic, dodecahydrate",
+      "entity_id": "eb26756591390f54ea101c82476fc21c",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium phosphate, dibasic, monohydrate",
+      "entity_id": "e14a45039187980358401464b2f1261d",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium phosphate, monobasic, anhydrous",
+      "entity_id": "69537ce6c5a89005a1740577712187b6",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium phosphate,monobasic,monohydrate",
+      "entity_id": "51be68407495db61faed40ce61d1e5df",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium pyruvate",
+      "entity_id": "aa5169ff5317ce90f10f15bf253708d3",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium salicylate",
+      "entity_id": "c8011bfe9a0d25ceea85905e35a42ffe",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium selenite",
+      "entity_id": "71d45a482ff9d7dbf2ab725604810de8",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sodium valproate",
+      "entity_id": "6ffe6bf99c3773e55f97500c9c4e5a15",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Soy protein isolate",
+      "entity_id": "113f8f2328537f598ffc9417d35f0888",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Soybean lecithin",
+      "entity_id": "896affd3a134f2a5b05d3a1cfec8e012",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Spirulina",
+      "entity_id": "a17a6a799f9b2dd54be35e45602f767c",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Stavudine",
+      "entity_id": "befd5b43d51f3cd18f54dff3c4a552f3",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Strontium",
+      "entity_id": "2ea04efd8673bd6c5bb28e2e703525cf",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Strontium-89 chloride",
+      "entity_id": "17bd1861f6aa0457f3c10746bcce5f42",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sulopenem etzadroxil",
+      "entity_id": "f6bde3c18a93620d58559de6e35eb6c6",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Sunvozertinib",
+      "entity_id": "83649693ed3513afaf80ef14f30de3ce",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Tea tree oil",
+      "entity_id": "e2f9048d1496464f7ea0a49fabd30466",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Tegaserod",
+      "entity_id": "da213805253bf0b345734576341b83c7",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Tegaserod maleate",
+      "entity_id": "59b15aeca23aa4105b876d4eea1064a7",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Telisotuzumab vedotin",
+      "entity_id": "6ee79ee66e87e226681b38c10791ea70",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Thioctic acid",
+      "entity_id": "1600aa45bc790b3929be6ccce54dcfbd",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Tiotropium bromide monohydrate",
+      "entity_id": "8408b7a7d58a3ea64a62e8a34e85770c",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Tiotropium bromide, anhydrous",
+      "entity_id": "ec346e409270c8dca2b526165a4ef300",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Tisotumab vedotin",
+      "entity_id": "e643f2231a7e622c070af70ad5c35ffd",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Tocopherol acetate",
+      "entity_id": "13f5a4eb2c929cac071d3f1cd12cbe5d",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Tocopherol,DL-alpha",
+      "entity_id": "a4a6b188d63809e6140cca3c5cc87f7a",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Tolazamide",
+      "entity_id": "78218726890238439d01c5e1b000fb5a",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Trametinib dimethyl sulfoxide",
+      "entity_id": "8335acbce3ff25a581d18c805c7ed78b",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Triacetin",
+      "entity_id": "5533f5e71d0edc7e46f8980651fc6a3c",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Trichloroacetate",
+      "entity_id": "ac2fe5bd3476357c14c32570c555dce3",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Trichloroacetic acid",
+      "entity_id": "d0f996d8b4cf71bfa30ec631979c5f98",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Trichophyton antigen",
+      "entity_id": "405557698a5612f7c9ede60167a214db",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Trypsin",
+      "entity_id": "49c37938fa7c9b089c2339523bd90190",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Turpentine",
+      "entity_id": "5a2b9cc46a86d70b43bde86e49c8d24e",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Tyrosine disodium dihydrate",
+      "entity_id": "67f10aa8a2a93ca32c047b61d173324c",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Ubiquinol",
+      "entity_id": "863bdb34c72ac4014ae85bc0a7b3c46e",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Vardenafil hydrochloride trihydrate",
+      "entity_id": "59eeaab7caeab9f8e07d9696c1d5497c",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Varicella zoster immune globulin (human)",
+      "entity_id": "1d6b5a5826476465e6eaec3eab53451e",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Venlafaxine besylate monohydrate",
+      "entity_id": "dafbc2cb0130a7e9d3d62706809e51e8",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Vincristine sulfate liposome",
+      "entity_id": "fb5faf5497d3a976e0c2c997d29f002b",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Vorapaxar",
+      "entity_id": "e041e98eca44d12de018353c71f17c49",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Water, O-15",
+      "entity_id": "daa19e7576f1a048af388702cde8b62e",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Water, O-18",
+      "entity_id": "68a39c33cea0e4e413fc33aa5c9bf476",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Wheat dextrin",
+      "entity_id": "3fe0ad1f85eb5b869f2ed7109e55cbb3",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Zinc gluconate",
+      "entity_id": "a713758d42ef8b393fbe3aa53ea1dc0e",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Zinc glycinate",
+      "entity_id": "9ebf6cd059a2272b78cb7639099fc9f9",
+      "type": "IN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Zinc lactate",
+      "entity_id": "5d747d029a6ed292aefaeea67e84b38d",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Zinc sulfate, heptahydrate",
+      "entity_id": "402ecb377081101486447d41934dd6c9",
+      "type": "PIN",
+      "reason": "no connected products"
+    },
+    {
+      "name": "Zinc undecylenate",
+      "entity_id": "c1fbc273a93d0998bdcb9bdba8863e25",
+      "type": "PIN",
+      "reason": "no connected products"
+    }
+  ],
+  "new_blacklist_names": [
+    "ethinyl estradiol / ethynodiol",
+    "ethinyl estradiol / norgestrel",
+    "fexinidazole",
+    "futibatinib",
+    "levomefolate calcium",
+    "nirogacestat",
+    "norgestrel",
+    "obecabtagene autoleucel",
+    "oteseconazole",
+    "penicillin g procaine"
+  ]
+}

@@ -13,6 +13,7 @@ interface Drug {
   ca_price: number | null;
   spread_percent: number | null;
   ca_cheaper: boolean;
+  cheapest_country: "US" | "CA" | "MX";
   ndcs: string[];
   dins: string[];
   ingredient_name: string | null;
@@ -21,6 +22,38 @@ interface Drug {
   bc_price: number | null;
   ns_price: number | null;
   odb_price: number | null;
+  // Mexican prices (all in USD)
+  mx_profeco_price: number | null;
+  mx_semar_price: number | null;
+  mx_inprfm_price: number | null;
+  mx_cheapest_source: "PROFECO" | "SEMAR" | "INPRFM" | null;
+  mx_cheapest_price: number | null;
+  mx_match_type: "direct" | "sbd_to_generic_scd" | null;
+}
+
+// Color helpers for 3-country comparison
+function countryColor(d: Drug): string {
+  if (d.cheapest_country === "MX") return "#f59e0b"; // amber/orange
+  if (d.cheapest_country === "CA") return "#f43f5e"; // rose (CA cheaper)
+  return "#22d3ee"; // cyan (US cheaper)
+}
+
+function countryLabel(d: Drug): string {
+  if (d.cheapest_country === "MX") return "MX cheaper";
+  if (d.cheapest_country === "CA") return "CA cheaper";
+  return "US cheaper";
+}
+
+function countryTextColor(d: Drug): string {
+  if (d.cheapest_country === "MX") return "text-amber-400";
+  if (d.cheapest_country === "CA") return "text-rose-400";
+  return "text-cyan-400";
+}
+
+function countryBgColor(d: Drug): string {
+  if (d.cheapest_country === "MX") return "bg-amber-500/10 border-amber-500/30";
+  if (d.cheapest_country === "CA") return "bg-rose-500/10 border-rose-500/30";
+  return "bg-cyan-500/10 border-cyan-500/30";
 }
 
 interface DrugTableProps {
@@ -89,7 +122,7 @@ function SpreadChart({ drugs, onSelect }: DrugTableProps) {
     >
       <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
         <p className="text-xs text-gray-500">
-          Left = CA cheaper · Right = US cheaper · Y = US unit price (log) · Click a point for details
+          Left = CA/MX cheaper · Right = US cheaper · Y = US unit price (log) · Click a point for details
         </p>
         <select
           value={typeFilter}
@@ -155,7 +188,7 @@ function SpreadChart({ drugs, onSelect }: DrugTableProps) {
             const cx    = xScale(d.spread_percent!);
             const cy    = yScale(d.us_price!);
             const isHot = tooltip?.drug === d;
-            const color = d.ca_cheaper ? "#f43f5e" : "#22d3ee";
+            const color = countryColor(d);
             return (
               <circle
                 key={i}
@@ -209,7 +242,7 @@ function SpreadChart({ drugs, onSelect }: DrugTableProps) {
             ))}
 
           <text x={zeroX / 2} y={IH + 46} textAnchor="middle" fontSize={11} fill="rgba(244,63,94,0.7)">
-            ← CA cheaper
+            ← CA/MX cheaper
           </text>
           <text x={zeroX + (IW - zeroX) / 2} y={IH + 46} textAnchor="middle" fontSize={11} fill="rgba(34,211,238,0.7)">
             US cheaper →
@@ -243,14 +276,20 @@ function SpreadChart({ drugs, onSelect }: DrugTableProps) {
             <span>🇺🇸 US (NADAC)</span>
             <span className="text-white font-mono">${tooltip.drug.us_price?.toFixed(4)}</span>
           </div>
-          <div className="flex justify-between gap-4 text-gray-400 mb-2">
+          <div className="flex justify-between gap-4 text-gray-400 mb-1">
             <span>🇨🇦 CA Best</span>
             <span className="text-white font-mono">${tooltip.drug.ca_price?.toFixed(4)}</span>
           </div>
-          <div className={`font-bold text-sm ${tooltip.drug.ca_cheaper ? "text-rose-400" : "text-cyan-400"}`}>
+          {tooltip.drug.mx_cheapest_price !== null && (
+            <div className="flex justify-between gap-4 text-gray-400 mb-2">
+              <span>🇲🇽 MX Best ({tooltip.drug.mx_cheapest_source})</span>
+              <span className="text-white font-mono">${tooltip.drug.mx_cheapest_price?.toFixed(4)}</span>
+            </div>
+          )}
+          <div className={`font-bold text-sm ${countryTextColor(tooltip.drug)}`}>
             {tooltip.drug.spread_percent! > 0 ? "+" : ""}{tooltip.drug.spread_percent?.toFixed(1)}%
             <span className="text-xs font-normal ml-1 text-gray-500">
-              ({tooltip.drug.ca_cheaper ? "CA cheaper" : "US cheaper"})
+              ({countryLabel(tooltip.drug)})
             </span>
           </div>
           <div className="flex items-center gap-1.5 mt-2 pt-2 border-t border-gray-800">
@@ -266,14 +305,18 @@ function SpreadChart({ drugs, onSelect }: DrugTableProps) {
         </div>
       )}
 
-      <div className="flex gap-6 mt-3 text-xs text-gray-500 flex-wrap items-center">
+      <div className="flex gap-4 mt-3 text-xs text-gray-500 flex-wrap items-center">
         <span className="flex items-center gap-1.5">
           <span className="w-3 h-3 rounded-full bg-rose-500 inline-block" />
-          CA cheaper ({valid.filter((d) => d.ca_cheaper).length})
+          CA cheaper ({valid.filter((d) => d.cheapest_country === "CA").length})
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="w-3 h-3 rounded-full bg-amber-500 inline-block" />
+          MX cheaper ({valid.filter((d) => d.cheapest_country === "MX").length})
         </span>
         <span className="flex items-center gap-1.5">
           <span className="w-3 h-3 rounded-full bg-cyan-400 inline-block" />
-          US cheaper ({valid.filter((d) => !d.ca_cheaper).length})
+          US cheaper ({valid.filter((d) => d.cheapest_country === "US").length})
         </span>
         <span className="flex items-center gap-1.5 ml-2">
           <span className="inline-block w-5 border-t border-dashed border-violet-400" />
@@ -291,7 +334,7 @@ function SpreadChart({ drugs, onSelect }: DrugTableProps) {
 function DrugTable({ drugs, onSelect }: DrugTableProps) {
   const [search,    setSearch]    = useState("");
   const [ttyFilter, setTtyFilter] = useState<"ALL" | "SBD" | "SCD">("ALL");
-  const [sortKey,   setSortKey]   = useState<"name" | "spread" | "us_price" | "ca_price">("spread");
+  const [sortKey,   setSortKey]   = useState<"name" | "spread" | "us_price" | "ca_price" | "mx_price">("spread");
   const [sortDir,   setSortDir]   = useState<"asc" | "desc">("desc");
 
   const filtered = useMemo(() => {
@@ -311,6 +354,7 @@ function DrugTable({ drugs, onSelect }: DrugTableProps) {
         spread:   [a.spread_percent ?? -Infinity, b.spread_percent ?? -Infinity],
         us_price: [a.us_price       ?? -Infinity, b.us_price       ?? -Infinity],
         ca_price: [a.ca_price       ?? -Infinity, b.ca_price       ?? -Infinity],
+        mx_price: [a.mx_cheapest_price ?? -Infinity, b.mx_cheapest_price ?? -Infinity],
       };
       const [av, bv] = vals[sortKey];
       return sortDir === "asc" ? av - bv : bv - av;
@@ -334,7 +378,7 @@ function DrugTable({ drugs, onSelect }: DrugTableProps) {
           placeholder="Search drug name…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="bg-[#05050f] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:border-violet-500 focus:outline-none flex-1 min-w-[200px]"
+          className="bg-[#05050f] border border-pink-500/30 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 shadow-[0_0_15px_rgba(236,72,153,0.25)] focus:border-pink-500/50 focus:outline-none flex-1 min-w-[200px]"
         />
         <select
           value={ttyFilter}
@@ -376,6 +420,12 @@ function DrugTable({ drugs, onSelect }: DrugTableProps) {
                 </th>
                 <th
                   className="text-right p-3 font-medium cursor-pointer hover:text-white select-none"
+                  onClick={() => toggleSort("mx_price")}
+                >
+                  MX Price{arrow("mx_price")}
+                </th>
+                <th
+                  className="text-right p-3 font-medium cursor-pointer hover:text-white select-none"
                   onClick={() => toggleSort("spread")}
                 >
                   Spread{arrow("spread")}
@@ -407,9 +457,12 @@ function DrugTable({ drugs, onSelect }: DrugTableProps) {
                   <td className="p-3 text-right text-gray-300 font-mono text-xs">
                     {d.ca_price ? `$${d.ca_price.toFixed(4)}` : "—"}
                   </td>
+                  <td className="p-3 text-right text-gray-300 font-mono text-xs">
+                    {d.mx_cheapest_price ? `$${d.mx_cheapest_price.toFixed(4)}` : "—"}
+                  </td>
                   <td className="p-3 text-right">
                     {d.spread_percent !== null ? (
-                      <span className={d.ca_cheaper ? "text-rose-400" : "text-cyan-400"}>
+                      <span className={countryTextColor(d)}>
                         {d.spread_percent > 0 ? "+" : ""}
                         {d.spread_percent.toFixed(1)}%
                       </span>
@@ -453,7 +506,7 @@ function DrugDetail({ drug, onBack }: { drug: Drug; onBack: () => void }) {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="bg-[#05050f] rounded-xl p-4 border border-gray-800">
             <div className="text-sm text-gray-500 mb-1">🇺🇸 US Price (NADAC)</div>
             <div className="text-2xl font-bold text-white font-mono">
@@ -466,42 +519,102 @@ function DrugDetail({ drug, onBack }: { drug: Drug; onBack: () => void }) {
               {drug.ca_price ? `$${drug.ca_price.toFixed(4)}` : "N/A"}
             </div>
           </div>
+          <div className="bg-[#05050f] rounded-xl p-4 border border-gray-800">
+            <div className="text-sm text-gray-500 mb-1">🇲🇽 MX Price (Cheapest USD)</div>
+            <div className="text-2xl font-bold text-white font-mono">
+              {drug.mx_cheapest_price ? `$${drug.mx_cheapest_price.toFixed(4)}` : "N/A"}
+            </div>
+            {drug.mx_cheapest_source && (
+              <div className="text-xs text-amber-400 mt-1">
+                via {drug.mx_cheapest_source}
+                {drug.mx_match_type === "sbd_to_generic_scd" && (
+                  <span className="text-gray-500 ml-1">(generic equiv.)</span>
+                )}
+              </div>
+            )}
+          </div>
         </div>
 
         {(drug.bc_price || drug.ns_price || drug.odb_price) && (
-          <div className="grid grid-cols-3 gap-3">
-            {[
-              { label: "BC PharmaCare", value: drug.bc_price },
-              { label: "Nova Scotia",   value: drug.ns_price },
-              { label: "Ontario ODB",   value: drug.odb_price },
-            ].map(({ label, value }) => (
-              <div key={label} className="bg-[#05050f] rounded-xl p-3 border border-gray-800">
-                <div className="text-xs text-gray-500 mb-1">{label}</div>
-                <div className="text-lg font-semibold text-white font-mono">
-                  {value ? `$${value.toFixed(4)}` : "—"}
+          <div>
+            <div className="text-xs text-gray-500 mb-2 uppercase tracking-wider">🇨🇦 Canadian Sources</div>
+            <div className="grid grid-cols-3 gap-3">
+              {[
+                { label: "BC PharmaCare", value: drug.bc_price },
+                { label: "Nova Scotia",   value: drug.ns_price },
+                { label: "Ontario ODB",   value: drug.odb_price },
+              ].map(({ label, value }) => (
+                <div key={label} className="bg-[#05050f] rounded-xl p-3 border border-gray-800">
+                  <div className="text-xs text-gray-500 mb-1">{label}</div>
+                  <div className="text-lg font-semibold text-white font-mono">
+                    {value ? `$${value.toFixed(4)}` : "—"}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
+          </div>
+        )}
+
+        {(drug.mx_profeco_price || drug.mx_semar_price || drug.mx_inprfm_price) && (
+          <div>
+            <div className="text-xs text-gray-500 mb-2 uppercase tracking-wider">🇲🇽 Mexican Sources</div>
+            <div className="grid grid-cols-3 gap-3">
+              {[
+                { label: "PROFECO (Retail)",          value: drug.mx_profeco_price, type: "Retail/consumer" },
+                { label: "SEMAR (Military)",           value: drug.mx_semar_price,   type: "Institutional" },
+                { label: "INPRFM (Psychiatric Inst.)", value: drug.mx_inprfm_price,  type: "Institutional" },
+              ].map(({ label, value, type }) => (
+                <div key={label} className="bg-[#05050f] rounded-xl p-3 border border-gray-800">
+                  <div className="text-xs text-gray-500 mb-1">{label}</div>
+                  <div className="text-lg font-semibold text-white font-mono">
+                    {value ? `$${value.toFixed(4)}` : "—"}
+                  </div>
+                  <div className="text-[10px] text-gray-600 mt-0.5">{type}</div>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
         {drug.spread_percent !== null && (
-          <div
-            className={`p-4 rounded-xl border ${
-              drug.ca_cheaper
-                ? "bg-rose-500/10 border-rose-500/30"
-                : "bg-cyan-500/10 border-cyan-500/30"
-            }`}
-          >
-            <div className="text-sm text-gray-400 mb-1">Price Spread</div>
-            <div className={`text-3xl font-bold font-mono ${drug.ca_cheaper ? "text-rose-400" : "text-cyan-400"}`}>
+          <div className={`p-4 rounded-xl border ${countryBgColor(drug)}`}>
+            <div className="text-sm text-gray-400 mb-1">Price Spread (US vs Cheapest Non-US)</div>
+            <div className={`text-3xl font-bold font-mono ${countryTextColor(drug)}`}>
               {drug.spread_percent > 0 ? "+" : ""}{drug.spread_percent.toFixed(1)}%
             </div>
             <div className="text-sm text-gray-500 mt-1">
-              {drug.ca_cheaper ? "Canada is cheaper" : "US is cheaper"}
+              {drug.cheapest_country === "US" ? "US is cheapest"
+                : drug.cheapest_country === "CA" ? "Canada is cheapest"
+                : "Mexico is cheapest"}
             </div>
           </div>
         )}
+
+        {/* Cheapest Source Badge — shows the single cheapest source across all 6 sources */}
+        {(() => {
+          const allSources: { label: string; price: number | null; country: string }[] = [
+            { label: "🇺🇸 US NADAC",          price: drug.us_price,       country: "US" },
+            { label: "🇨🇦 Ontario ODB",       price: drug.odb_price,      country: "CA" },
+            { label: "🇨🇦 BC PharmaCare",     price: drug.bc_price,       country: "CA" },
+            { label: "🇨🇦 Nova Scotia",       price: drug.ns_price,       country: "CA" },
+            { label: "🇲🇽 PROFECO (Retail)",  price: drug.mx_profeco_price, country: "MX" },
+            { label: "🇲🇽 SEMAR (Military)",   price: drug.mx_semar_price,   country: "MX" },
+            { label: "🇲🇽 INPRFM",            price: drug.mx_inprfm_price,  country: "MX" },
+          ].filter((s) => s.price !== null && s.price > 0);
+          if (allSources.length < 2) return null;
+          const cheapest = allSources.reduce((min, s) => s.price! < min.price! ? s : min);
+          const badgeColor = cheapest.country === "MX" ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
+            : cheapest.country === "CA" ? "bg-rose-500/20 text-rose-300 border-rose-500/40"
+            : "bg-cyan-500/20 text-cyan-300 border-cyan-500/40";
+          return (
+            <div className="flex items-center gap-3 flex-wrap">
+              <span className="text-sm text-gray-500">Cheapest source:</span>
+              <span className={`text-sm font-bold px-3 py-1 rounded-full border ${badgeColor}`}>
+                {cheapest.label} — ${cheapest.price!.toFixed(4)}
+              </span>
+            </div>
+          );
+        })()}
 
         {(drug.us_product_name || drug.ca_product_name) && (
           <div className="space-y-2">
@@ -565,13 +678,12 @@ function DrugDetail({ drug, onBack }: { drug: Drug; onBack: () => void }) {
 }
 
 // ─── Main Component ───────────────────────────────────────────────────────────
-export default function MarketCrossSection() {
-  const [tab,          setTab]          = useState<"overview" | "methodology">("overview");
+export function MarketCrossSectionContent() {
   const [view,         setView]         = useState<"chart" | "table">("chart");
   const [drugs,        setDrugs]        = useState<Drug[]>([]);
   const [loading,      setLoading]      = useState(true);
   const [selectedDrug, setSelectedDrug] = useState<Drug | null>(null);
-  const [atcMapping,   setAtcMapping]   = useState<Record<string, any>>({});
+  const [error,        setError]        = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/data/manifest.json")
@@ -587,6 +699,7 @@ export default function MarketCrossSection() {
           ca_price:        d.ca?.best_price_usd  ?? null,
           spread_percent:  d.spread_percent      ?? null,
           ca_cheaper:      d.ca_cheaper          ?? false,
+          cheapest_country: d.cheapest_country   ?? "US",
           ndcs:            d.us?.ndcs            ?? [],
           dins:            d.ca?.dins            ?? [],
           ingredient_name: d.us?.ingredient_name ?? null,
@@ -595,18 +708,17 @@ export default function MarketCrossSection() {
           bc_price:        d.ca?.bc_price        ?? null,
           ns_price:        d.ca?.ns_price        ?? null,
           odb_price:       d.ca?.odb_price       ?? null,
+          mx_profeco_price:  d.mx_profeco_price  ?? null,
+          mx_semar_price:    d.mx_semar_price    ?? null,
+          mx_inprfm_price:   d.mx_inprfm_price   ?? null,
+          mx_cheapest_source: d.mx_cheapest_source ?? null,
+          mx_cheapest_price:  d.mx_cheapest_price ?? null,
+          mx_match_type:      d.mx_match_type    ?? null,
         }));
         setDrugs(mapped);
         setLoading(false);
       })
       .catch(() => setLoading(false));
-  }, []);
-
-  useEffect(() => {
-    fetch("/data/rxcui_to_atc.json")
-      .then((r) => r.json())
-      .then((data) => setAtcMapping(data))
-      .catch(() => console.warn("ATC mapping not available"));
   }, []);
 
   const stats = useMemo(() => {
@@ -626,57 +738,9 @@ export default function MarketCrossSection() {
     };
   }, [drugs]);
 
-  const atcAnalysis = useMemo(() => {
-    if (!Object.keys(atcMapping).length || !drugs.length) return null;
-
-    const l1Covered = new Set<string>();
-    const l2Covered = new Set<string>();
-    const l1Counts: Record<string, number> = {};
-    const l2Counts: Record<string, number> = {};
-    
-    const allL1 = new Set<string>();
-    const allL2 = new Set<string>();
-    Object.values(atcMapping).forEach((m: any) => {
-      if (m.atc_l1_code) allL1.add(m.atc_l1_code);
-      if (m.atc_l2_code) allL2.add(m.atc_l2_code);
-    });
-
-    drugs.forEach((d) => {
-      const rxcui = d.rxcui?.toString();
-      const mapping = rxcui ? atcMapping[rxcui] : null;
-      if (mapping) {
-        if (mapping.atc_l1_code) {
-          l1Covered.add(mapping.atc_l1_code);
-          l1Counts[mapping.atc_l1_code] = (l1Counts[mapping.atc_l1_code] || 0) + 1;
-        }
-        if (mapping.atc_l2_code) {
-          l2Covered.add(mapping.atc_l2_code);
-          l2Counts[mapping.atc_l2_code] = (l2Counts[mapping.atc_l2_code] || 0) + 1;
-        }
-      }
-    });
-
-    const topL1 = Object.entries(l1Counts)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 8);
-    const topL2 = Object.entries(l2Counts)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 8);
-
-    return {
-      l1Covered: l1Covered.size,
-      l1Total: allL1.size,
-      l2Covered: l2Covered.size,
-      l2Total: allL2.size,
-      topL1,
-      topL2,
-      coveragePercent: Math.round((l2Covered.size / allL2.size) * 100),
-    };
-  }, [drugs, atcMapping]);
-
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#05050f] flex items-center justify-center">
+      <div className="flex items-center justify-center py-20">
         <div className="flex items-center gap-3 text-white/50">
           <div className="w-5 h-5 rounded-full border-2 border-violet-500 border-t-transparent animate-spin" />
           Loading market data…
@@ -689,17 +753,10 @@ export default function MarketCrossSection() {
   const spreadColor = (v: number) => (v < 0 ? "text-rose-400" : "text-cyan-400");
 
   return (
-    <div className="min-h-screen bg-[#05050f] text-gray-100 relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-violet-500/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-cyan-500/5 rounded-full blur-3xl" />
-      </div>
-
-      <Header />
-
-      <div className="relative max-w-6xl mx-auto px-4 py-8">
-        <h1 className="text-3xl font-bold text-white mb-2">Market Index</h1>
-        <p className="text-gray-400 mb-8">Cross-border pharmaceutical pricing analysis</p>
+    <div className="text-gray-100 relative">
+      <div className="relative max-w-6xl mx-auto px-0 py-0">
+        <h2 className="text-2xl font-bold text-white mb-2">Market Index</h2>
+        <p className="text-gray-400 mb-6">Cross-border pharmaceutical pricing analysis — US 🇺🇸 · Canada 🇨🇦 · Mexico 🇲🇽</p>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
           <StatCard label="Brand (SBD)"         value={stats.brand}      color="text-pink-400"  />
@@ -709,29 +766,14 @@ export default function MarketCrossSection() {
           <StatCard label="Avg Spread (Generic)" value={fmtSpread(stats.avgGeneric)} color={spreadColor(stats.avgGeneric)} />
         </div>
 
-        <div className="flex gap-2 mb-6 bg-[#0a0a14] p-1 rounded-xl border border-gray-800 w-fit">
-          {(["overview", "methodology"] as const).map((t) => (
-            <button
-              key={t}
-              onClick={() => { setTab(t); setSelectedDrug(null); }}
-              className={`px-6 py-2 rounded-lg text-sm font-medium transition-all ${
-                tab === t ? "bg-violet-500 text-white" : "text-gray-400 hover:text-white"
-              }`}
-            >
-              {t.charAt(0).toUpperCase() + t.slice(1)}
-            </button>
-          ))}
-        </div>
-
         <AnimatePresence mode="wait">
-          {tab === "overview" ? (
-            <motion.div
-              key="overview"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="space-y-6"
-            >
+          <motion.div
+            key="overview"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            className="space-y-6"
+          >
               {selectedDrug ? (
                 <DrugDetail drug={selectedDrug} onBack={() => setSelectedDrug(null)} />
               ) : (
@@ -751,6 +793,27 @@ export default function MarketCrossSection() {
                       </button>
                     ))}
                   </div>
+
+                  {/* Color Legend */}
+                  <div className="bg-[#0a0a14] border border-gray-800 rounded-xl p-3 flex items-center gap-4 text-xs text-gray-400 flex-wrap">
+                    <span className="text-gray-500 font-medium">Color Legend:</span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-3 h-3 rounded-full bg-rose-500 inline-block" />
+                      <span className="text-rose-400">CA cheaper</span>
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-3 h-3 rounded-full bg-amber-500 inline-block" />
+                      <span className="text-amber-400">MX cheaper</span>
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-3 h-3 rounded-full bg-cyan-400 inline-block" />
+                      <span className="text-cyan-400">US cheaper</span>
+                    </span>
+                    <span className="text-gray-600 ml-auto">
+                      Spread = (cheapest non-US − US) / US × 100
+                    </span>
+                  </div>
+
                   {view === "chart"
                     ? <SpreadChart drugs={drugs} onSelect={setSelectedDrug} />
                     : <DrugTable   drugs={drugs} onSelect={setSelectedDrug} />
@@ -758,119 +821,23 @@ export default function MarketCrossSection() {
                 </>
               )}
             </motion.div>
-          ) : (
-            <motion.div
-              key="methodology"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="space-y-6"
-            >
-              <div className="bg-[#0a0a14] border border-gray-800 rounded-2xl p-6">
-                <h3 className="text-lg font-semibold text-white mb-4">Selection Criteria</h3>
-                <div className="space-y-4 text-gray-300 text-sm">
-                  <p>
-                    The 299-drug cohort was selected to achieve broad coverage across Level 1 and Level 2 
-                    ATC (Anatomical Therapeutic Chemical) categories. Products were chosen from a 
-                    metathesaurus-derived mapping of ATC codes to RxCUIs, prioritizing:
-                  </p>
-                  <ul className="space-y-2 ml-4 text-gray-400">
-                    <li>• Complete price data across all 4 jurisdictions (US NADAC + 3 Canadian provinces)</li>
-                    <li>• Maximum coverage across ATC Level 1 anatomical categories</li>
-                    <li>• Representative sampling within ATC Level 2 therapeutic subgroups</li>
-                    <li>• Mix of brand (SBD) and generic (SCD) formulations</li>
-                  </ul>
-                </div>
-              </div>
-
-              {atcAnalysis && (
-                <div className="bg-[#0a0a14] border border-gray-800 rounded-2xl p-6">
-                  <h3 className="text-lg font-semibold text-white mb-4">ATC Coverage Achieved</h3>
-                  
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                    <div className="bg-[#05050f] rounded-xl p-4 border border-gray-800">
-                      <div className="text-2xl font-bold text-violet-400">
-                        {atcAnalysis.l1Covered}/{atcAnalysis.l1Total}
-                      </div>
-                      <div className="text-xs text-gray-500 mt-1">ATC Level 1 Categories</div>
-                    </div>
-                    <div className="bg-[#05050f] rounded-xl p-4 border border-gray-800">
-                      <div className="text-2xl font-bold text-cyan-400">
-                        {atcAnalysis.l2Covered}/{atcAnalysis.l2Total}
-                      </div>
-                      <div className="text-xs text-gray-500 mt-1">ATC Level 2 Categories</div>
-                    </div>
-                    <div className="bg-[#05050f] rounded-xl p-4 border border-gray-800">
-                      <div className="text-2xl font-bold text-emerald-400">
-                        {atcAnalysis.coveragePercent}%
-                      </div>
-                      <div className="text-xs text-gray-500 mt-1">L2 Coverage</div>
-                    </div>
-                    <div className="bg-[#05050f] rounded-xl p-4 border border-gray-800">
-                      <div className="text-2xl font-bold text-white">
-                        {drugs.filter(d => atcMapping[d.rxcui?.toString() || ""]).length}
-                      </div>
-                      <div className="text-xs text-gray-500 mt-1">Drugs with ATC Mapping</div>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div>
-                      <h4 className="text-sm font-medium text-gray-400 mb-3">Top Level 1 Categories</h4>
-                      <div className="space-y-2">
-                        {atcAnalysis.topL1.map(([code, count]) => {
-                          const name = atcMapping[Object.keys(atcMapping).find(k => atcMapping[k].atc_l1_code === code)!]?.atc_l1_name || code;
-                          return (
-                            <div key={code} className="flex justify-between items-center text-sm">
-                              <span className="text-gray-300">{code} — {name}</span>
-                              <span className="text-violet-400 font-mono">{count}</span>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                    <div>
-                      <h4 className="text-sm font-medium text-gray-400 mb-3">Top Level 2 Categories</h4>
-                      <div className="space-y-2">
-                        {atcAnalysis.topL2.map(([code, count]) => {
-                          const name = atcMapping[Object.keys(atcMapping).find(k => atcMapping[k].atc_l2_code === code)!]?.atc_l2_name?.replace(/^[^:]+:\s*/, "") || code;
-                          return (
-                            <div key={code} className="flex justify-between items-center text-sm">
-                              <span className="text-gray-300">{code} — {name}</span>
-                              <span className="text-cyan-400 font-mono">{count}</span>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              <div className="bg-[#0a0a14] border border-gray-800 rounded-2xl p-6">
-                <h3 className="text-lg font-semibold text-white mb-4">Spread Analysis Methodology</h3>
-                <div className="space-y-4 text-gray-300 text-sm">
-                  <p>
-                    The spread calculation compares US NADAC (National Average Drug Acquisition Cost)
-                    pricing against Canadian provincial formulary pricing (best available province).
-                    Spread = (CA price − US price) / US price × 100. Negative values indicate
-                    Canada is cheaper; positive values indicate the US is cheaper.
-                  </p>
-                </div>
-              </div>
-
-              <div className="bg-[#0a0a14] border border-gray-800 rounded-2xl p-6">
-                <h3 className="text-lg font-semibold text-white mb-4">Data Sources</h3>
-                <ul className="space-y-2 text-sm text-gray-400">
-                  <li>• US: CMS NADAC (National Average Drug Acquisition Cost)</li>
-                  <li>• CA: Provincial formularies — BC PharmaCare, Nova Scotia Pharmacare, Ontario ODB</li>
-                  <li>• ATC: WHO Drug Dictionary / RxNorm metathesaurus mapping</li>
-                  <li>• Updated: Weekly automated pipeline</li>
-                </ul>
-              </div>
-            </motion.div>
-          )}
         </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
+// Full-page wrapper for standalone /explorer route (backward compatibility)
+export default function MarketCrossSection() {
+  return (
+    <div className="min-h-screen bg-[#05050f] text-gray-100 relative overflow-hidden">
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-violet-500/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-cyan-500/5 rounded-full blur-3xl" />
+      </div>
+      <Header />
+      <div className="relative max-w-6xl mx-auto px-4 py-8">
+        <MarketCrossSectionContent />
       </div>
     </div>
   );

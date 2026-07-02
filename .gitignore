@@ -1,20 +1,48 @@
-__pycache__/
-*.py[cod]
-*.log
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+build/
+**/dist/
+**/build/
+
+# Vite cache
+.vite/
+**/.vite/
+
+# Environment files
 .env
-.venv/
-venv/
-*.swp
+.env.local
+.env.*.local
+
+# OS files
 .DS_Store
+Thumbs.db
 
-# Health Canada DPD raw data
-data/Canada/health_canada_dpd_fresh/
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
 
-# Canadian Pricing Sources
-data/Canada/bc_pharmcare/
+# Logs
+*.log
+npm-debug.log*
 
-# Archive scripts
-data/Canada/archive/
+# Large raw data files (keep scripts, ignore bulky JSON data)
+data/Mexico/profeco/
+data/Mexico/**/*.json
+!data/Mexico/mexican_rxcui_matches.json
+!data/Mexico/mexico_data_summary.json
+!data/Mexico/mexico_matching_summary.json
+!data/Mexico/scd_sbd_cache.json
+!data/Mexico/spanish_english_ingredient_map.json
 
-# Geo Pharma App
-frontend/geo_pharma_app/filters/output/
+# Dev artifacts
+frontend/geo_pharma_app/disconnected-ingredients.json
+frontend/geo_pharma_app/filters/
+
+# Audit reports (local only)
+frontend/geo_pharma_app/SECURITY_AUDIT.md

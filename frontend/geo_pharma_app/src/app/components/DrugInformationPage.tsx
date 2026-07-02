@@ -1,12 +1,72 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useLocation } from 'react-router';
 import { Header } from './Header';
+import { buildIngredientTree } from '../lib/ingredients';
+import type { IngredientNode } from '../lib/ingredients';
+import { CurrencySelector } from './shared/CurrencySelector';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 const SPACE_ID       = 'e8173628fb65f0957475a58933040614';
 const GEO_API        = 'https://testnet-api.geobrowser.io/graphql';
 const PKG_API = 'https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug';
 const DISPENSING_FEE = 5.00;
+
+// ── Currency conversion (matches Top300Coverage.tsx exactly) ─────────────────
+const CURRENCY_SYMBOLS: Record<string, string> = {
+  USD: "$",
+  CAD: "C$",
+  MXN: "MX$",
+};
+
+// Fallback rates — same as Top300Coverage.tsx convertPrice() defaults
+const FALLBACK_RATES = {
+  USD_to_CAD: 1.37,
+  USD_to_MXN: 17.5,
+  CAD_to_USD: 1 / 1.37,
+  MXN_to_USD: 1 / 17.5,
+  as_of: "fallback",
+};
+
+function getExchangeRates(data: CoverageData | null) {
+  return data?.summary?.exchange_rates ?? FALLBACK_RATES;
+}
+
+/** Convert a USD price to the display currency */
+function convertFromUsd(priceUsd: number | null | undefined, toCurrency: "USD" | "CAD" | "MXN", rates: any): number | null {
+  if (priceUsd === null || priceUsd === undefined) return null;
+  if (toCurrency === "USD") return priceUsd;
+  if (toCurrency === "CAD") return priceUsd * (rates?.USD_to_CAD ?? FALLBACK_RATES.USD_to_CAD);
+  if (toCurrency === "MXN") return priceUsd * (rates?.USD_to_MXN ?? FALLBACK_RATES.USD_to_MXN);
+  return priceUsd;
+}
+
+/** Convert a CAD price to the display currency (via USD) */
+function convertFromCad(priceCad: number | null | undefined, toCurrency: "USD" | "CAD" | "MXN", rates: any): number | null {
+  if (priceCad === null || priceCad === undefined) return null;
+  if (toCurrency === "CAD") return priceCad;
+  const usd = priceCad * (rates?.CAD_to_USD ?? FALLBACK_RATES.CAD_to_USD);
+  if (toCurrency === "USD") return usd;
+  if (toCurrency === "MXN") return usd * (rates?.USD_to_MXN ?? FALLBACK_RATES.USD_to_MXN);
+  return priceCad;
+}
+
+/** Convert an MXN price to the display currency (via USD) */
+function convertFromMxn(priceMxn: number | null | undefined, toCurrency: "USD" | "CAD" | "MXN", rates: any): number | null {
+  if (priceMxn === null || priceMxn === undefined) return null;
+  if (toCurrency === "MXN") return priceMxn;
+  const usd = priceMxn * (rates?.MXN_to_USD ?? FALLBACK_RATES.MXN_to_USD);
+  if (toCurrency === "USD") return usd;
+  if (toCurrency === "CAD") return usd * (rates?.USD_to_CAD ?? FALLBACK_RATES.USD_to_CAD);
+  return priceMxn;
+}
+
+function fmtPriceCurrency(p: number | null | undefined, currency: "USD" | "CAD" | "MXN"): string {
+  if (p === null || p === undefined) return "—";
+  const sym = CURRENCY_SYMBOLS[currency] || "$";
+  if (p < 0.01) return `${sym}${p.toFixed(4)}`;
+  if (p < 1) return `${sym}${p.toFixed(3)}`;
+  return `${sym}${p.toFixed(2)}`;
+}
 
 const RELATION_IDS = {
   SCD: 'c1617a1e32844adeb5ff4c4445dc2ba6',
@@ -59,6 +119,17 @@ interface Product {
   type: 'SCD' | 'SBD'; 
 }
 
+interface IndexProduct {
+  id: string;
+  name: string;
+  type: 'SCD' | 'SBD';
+  rxcui?: string;
+}
+
+type UnifiedSearchResult =
+  | { kind: 'ingredient'; data: Ingredient; depth: number }
+  | { kind: 'product'; data: IndexProduct };
+
 interface NdcRow { 
   id: string; 
   name: string; 
@@ -88,9 +159,12 @@ interface PkgSection {
 }
 
 interface NDCIndexEntry {
+  name: string;
   hasNDC: boolean;
   hasDIN: boolean;
   hasSetId: boolean;
+  type: 'SCD' | 'SBD';
+  rxcui?: string;
 }
 
 interface NDCIndex {
@@ -123,6 +197,43 @@ export interface CaPriceOption {
   unitPrice: number;
   total: number;
 }
+
+interface CoverageProduct {
+  rxcui: string;
+  name: string;
+  tty: string;
+  price_usd: number;
+  price_mxn?: number;
+  price_cad?: number;
+  currency?: string;
+  source?: string;
+  from_manifest?: boolean;
+}
+
+interface CoverageSubstance {
+  substance_name: string;
+  ingredient_rxcuis: string[];
+  products: {
+    us: CoverageProduct[];
+    ca: CoverageProduct[];
+    mx: CoverageProduct[];
+  };
+}
+
+interface CoverageData {
+  version: string;
+  substances: CoverageSubstance[];
+  summary: {
+    exchange_rates?: {
+      USD_to_CAD: number;
+      USD_to_MXN: number;
+      CAD_to_USD: number;
+      MXN_to_USD: number;
+      as_of: string;
+    };
+  };
+}
+
 // ── GraphQL helper ────────────────────────────────────────────────────────────
 async function gql(query: string): Promise<any> {
   const r = await fetch(GEO_API, {
@@ -452,10 +563,29 @@ async function loadPackage(setId: string): Promise<any | null> {
 
 async function loadNDCIndex(): Promise<NDCIndex | null> {
   try {
-    const r = await fetch('https://geopharma-data-west.s3.us-west-2.amazonaws.com/product-index.json');
+    // Load from local file — avoids S3 CORS issues and ensures fresh index.
+    // The file is served from public/ (dev) or dist/ (production via systemd).
+    // Old URL (broken — CORS + stale 2026-06-12, no blacklist/whitelist):
+    //   https://geopharma-data-west.s3.us-west-2.amazonaws.com/product-index.json
+    const r = await fetch('/product-ndc-index.json');
     if (!r.ok) return null;
     return r.json();
   } catch {
+    return null;
+  }
+}
+
+// Load coverage data (top_300_coverage.json) for MX pricing
+let _coverageData: CoverageData | null | undefined;
+async function loadCoverageData(): Promise<CoverageData | null> {
+  if (_coverageData !== undefined) return _coverageData;
+  try {
+    const r = await fetch('/data/top_300_coverage.json');
+    if (!r.ok) return null;
+    _coverageData = (await r.json()) as CoverageData;
+    return _coverageData;
+  } catch {
+    _coverageData = null;
     return null;
   }
 }
@@ -474,8 +604,30 @@ async function loadProductRxcui(productId: string): Promise<string | null> {
     return null;
   }
 }
+
+// Find the parent ingredient(s) for a product by querying backlinks.
+// Returns ingredient objects (id + name + assumed kind 'IN').
+async function findParentIngredients(productId: string): Promise<Ingredient[]> {
+  try {
+    const d = await gql(`{
+      entity(id:"${productId}") {
+        backlinks(filter:{typeId:{in:["${RELATION_IDS.SCD}","${RELATION_IDS.SBD}"]}}, first:20) {
+          nodes { fromEntity { id name } }
+        }
+      }
+    }`);
+    const nodes = d?.entity?.backlinks?.nodes ?? [];
+    return nodes.map((n: any) => ({
+      id: n.fromEntity.id,
+      name: n.fromEntity.name.charAt(0).toUpperCase() + n.fromEntity.name.slice(1),
+      kind: 'IN' as const,
+    }));
+  } catch {
+    return [];
+  }
+}
 // ── Hooks ─────────────────────────────────────────────────────────────────────
-function useClickOutside(ref: React.RefObject<HTMLElement>, handler: () => void) {
+function useClickOutside(ref: React.RefObject<HTMLElement | null>, handler: () => void) {
   useEffect(() => {
     const listener = (event: MouseEvent | TouchEvent) => {
       if (!ref.current || ref.current.contains(event.target as Node)) return;
@@ -494,94 +646,138 @@ function useClickOutside(ref: React.RefObject<HTMLElement>, handler: () => void)
 interface PriceCardProps {
   flag: string;
   label: string;
-  value: number | null;
-  unit?: number | null;
+  countryTag: string;          // "US", "CA", "MX"
+  value: number | null;        // total in native currency (see valueCurrency)
+  unit?: number | null;        // unit price in native currency
   qty?: number;
   badge?: string;
-  badgeBg?: string;
-  badgeFg?: string;
-  border?: string;
-  fg?: string;
+  accent: string;              // accent color (hex or rgba)
   allPrices?: CaPriceOption[];
+  nativePrice?: number | null; // price in native currency
+  nativeCurrency?: string;     // "MXN", "CAD", etc.
+  nativeLabel?: string;        // "MX$3.00" pre-formatted
+  displayCurrency?: "USD" | "CAD" | "MXN";  // currency to display prices in
+  exchangeRates?: { USD_to_CAD: number; USD_to_MXN: number; CAD_to_USD: number; MXN_to_USD: number; as_of: string };
+  valueCurrency?: "USD" | "CAD" | "MXN";  // native currency of value/unit (default USD)
 }
 
-function PriceCard({ flag, label, value, unit, qty, badge, badgeBg, badgeFg, border, fg, allPrices }: PriceCardProps) {
+function PriceCard({ flag, label, countryTag, value, unit, qty, badge, accent, allPrices, nativePrice, nativeCurrency, nativeLabel, displayCurrency = "USD", exchangeRates, valueCurrency = "USD" }: PriceCardProps) {
   const [expanded, setExpanded] = useState(false);
+
+  // Determine the native currency of this card's price
+  const cardNativeCurrency: "USD" | "CAD" | "MXN" = valueCurrency;
+
+  // Convert a price from the card's native currency to the display currency
+  const convertToDisplay = (price: number | null | undefined): number | null => {
+    if (price === null || price === undefined) return null;
+    if (valueCurrency === "USD") return convertFromUsd(price, displayCurrency, exchangeRates);
+    if (valueCurrency === "CAD") return convertFromCad(price, displayCurrency, exchangeRates);
+    if (valueCurrency === "MXN") return convertFromMxn(price, displayCurrency, exchangeRates);
+    return price;
+  };
+
+  const displayTotal = convertToDisplay(value);
+  const displayUnit = convertToDisplay(unit);
+  const dispSym = CURRENCY_SYMBOLS[displayCurrency] || "$";
+
+  // Show native price as secondary label when display currency differs from native
+  const showNativeSecondary = displayCurrency !== cardNativeCurrency && nativePrice != null && nativePrice > 0;
 
   return (
     <div
-      className="rounded-xl p-4 flex flex-col gap-1"
-      style={{ border: `1px solid ${border ?? 'rgba(255,255,255,0.1)'}`, background: 'rgba(255,255,255,0.03)' }}
+      className="rounded-lg p-1.5 h-36 flex flex-col bg-[#0a0a14] border border-gray-800 transition-all duration-200 hover:border-gray-700 overflow-hidden"
+      style={{ borderLeft: `2px solid ${accent}` }}
     >
+      {/* Header: flag + label + country dot */}
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-sm font-medium text-gray-300">
-          <span>{flag}</span>
+        <div className="flex items-center gap-1 text-[11px] font-medium text-gray-400 leading-tight">
+          <span className="text-xs">{flag}</span>
           <span>{label}</span>
         </div>
-        {badge && (
-          <span
-            className="text-[10px] font-semibold px-2 py-0.5 rounded-full"
-            style={{ background: badgeBg, color: badgeFg }}
-          >
-            {badge}
-          </span>
-        )}
+        <span
+          className="w-1.5 h-1.5 rounded-full shrink-0"
+          style={{ background: accent }}
+          title={countryTag}
+        />
       </div>
 
       {value != null ? (
         <>
-          <div className="text-2xl font-bold mt-1" style={{ color: fg ?? 'white' }}>
-            ${value.toFixed(2)}
+          {/* Total price in display currency */}
+          <div className="text-lg font-bold text-gray-100 leading-tight">
+            {fmtPriceCurrency(displayTotal, displayCurrency)}
+            <span className="text-[10px] text-gray-500 font-normal ml-1">{displayCurrency}</span>
           </div>
 
+          {/* Unit breakdown */}
           {unit != null && qty != null && (
-            <div className="text-xs text-gray-500">
-              ${unit.toFixed(4)} × {qty} units + ${DISPENSING_FEE.toFixed(2)} fee
+            <div className="text-[11px] text-gray-500 leading-tight">
+              {fmtPriceCurrency(displayUnit, displayCurrency)}/unit × {qty} + {fmtPriceCurrency(convertFromUsd(DISPENSING_FEE, displayCurrency, exchangeRates), displayCurrency)} fee
             </div>
           )}
 
+          {/* Native currency display — show when display currency differs from card's native currency */}
+          {showNativeSecondary && (
+            <div className="text-[11px] text-gray-500 leading-tight">
+              {fmtPriceCurrency(nativePrice, cardNativeCurrency)} {cardNativeCurrency} native
+            </div>
+          )}
+          {/* Keep original nativeLabel for Mexico when display is USD (backward compat) */}
+          {!showNativeSecondary && nativeLabel && (
+            <div className="text-[11px] text-gray-500 leading-tight">
+              {nativeLabel}
+              {nativeCurrency && nativeCurrency !== 'USD' && ` ${nativeCurrency}`}
+            </div>
+          )}
+
+          {/* Badge (e.g. source name) */}
+          {badge && (
+            <div className="text-[10px] text-gray-600 leading-tight">{badge}</div>
+          )}
+
+          {/* Expandable multi-source comparison (Canada) */}
           {allPrices && allPrices.length > 1 && (
             <button
               onClick={() => setExpanded(e => !e)}
-              className="mt-1 flex items-center gap-1 text-xs self-start hover:opacity-80 transition-opacity"
-              style={{ color: fg ?? '#60a5fa' }}
+              className="mt-0 flex items-center gap-1 text-[11px] self-start hover:opacity-80 transition-opacity text-gray-400"
             >
               {expanded ? 'Hide' : `Compare all ${allPrices.length} sources`}
-              <span className="text-[10px]">{expanded ? '▲' : '▼'}</span>
+              <span className="text-[9px]">{expanded ? '▲' : '▼'}</span>
             </button>
           )}
 
           {expanded && allPrices && (
-            <div
-              className="mt-1 pt-2 space-y-1.5"
-              style={{ borderTop: `1px solid ${border ?? 'rgba(255,255,255,0.1)'}` }}
-            >
-              {allPrices.map((p, i) => (
-                <div key={p.source} className="flex justify-between items-start text-xs">
-                  <span style={i === 0 ? { color: fg } : { color: '#6b7280' }}>
+            <div className="mt-0.5 pt-1 space-y-0.5 border-t border-gray-800">
+              {allPrices.map((p, i) => {
+                const convertedTotal = convertFromCad(p.total, displayCurrency, exchangeRates);
+                const convertedUnitPrice = convertFromCad(p.unitPrice, displayCurrency, exchangeRates);
+                return (
+                <div key={p.source} className="flex justify-between items-start text-[11px]">
+                  <span className={i === 0 ? 'text-gray-300' : 'text-gray-500'}>
                     {p.source}
                     {i === 0 && (
                       <span
                         className="ml-1 text-[9px] rounded px-1"
-                        style={{ background: badgeBg ?? 'rgba(255,255,255,0.08)', color: fg }}
+                        style={{ background: `${accent}20`, color: accent }}
                       >
                         best
                       </span>
                     )}
                   </span>
                   <div className="text-right">
-                    <div style={i === 0 ? { color: fg, fontWeight: 600 } : { color: '#9ca3af' }}>
-                      ${p.total.toFixed(2)}
+                    <div className={i === 0 ? 'text-gray-300 font-semibold' : 'text-gray-500'}>
+                      {fmtPriceCurrency(convertedTotal, displayCurrency)}
                     </div>
-                    <div className="text-gray-600">${p.unitPrice.toFixed(4)}/unit</div>
+                    <div className="text-gray-600">{fmtPriceCurrency(convertedUnitPrice, displayCurrency)}/unit</div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </>
       ) : (
-        <div className="text-gray-600 text-sm mt-1">Not Available</div>
+        <div className="text-gray-600 text-xs leading-tight">Not Available</div>
       )}
     </div>
   );
@@ -594,15 +790,20 @@ export default function DrugInformationPage() {
   // ── State ───────────────────────────────────────────────────────────────────
   const [ingredients, setIngredients] = useState<Ingredient[]>([]);
   const [ingLoading, setIngLoading] = useState(true);
-  const [search, setSearch] = useState('');
-  const [selIng, setSelIng] = useState<Ingredient | null>(null);
-  const [ingVisibleCount, setIngVisibleCount] = useState(60);
-  const [showDrop, setShowDrop] = useState(false);
-  
-  const [products, setProducts] = useState<Product[]>([]);
+  const [allProducts, setAllProducts] = useState<IndexProduct[]>([]);
   const [prodLoading, setProdLoading] = useState(false);
+
+  // Unified search
+  const [unifiedSearch, setUnifiedSearch] = useState('');
+  const [showUnifiedDrop, setShowUnifiedDrop] = useState(false);
+  const [activeSearchIdx, setActiveSearchIdx] = useState(-1);
+
+  // Selection state
+  const [selIng, setSelIng] = useState<Ingredient | null>(null);
   const [selProd, setSelProd] = useState<Product | null>(null);
-  const [showProdDrop, setShowProdDrop] = useState(false);
+  
+  // Products for selected ingredient (from Geo)
+  const [products, setProducts] = useState<Product[]>([]);
   
   const [qty, setQty] = useState(30);
   const [ndcs, setNdcs] = useState<NdcRow[]>([]);
@@ -616,9 +817,10 @@ export default function DrugInformationPage() {
   
   const [ndcIndex, setNdcIndex] = useState<NDCIndex | null>(null);
   const [indexLoading, setIndexLoading] = useState(true);
+  const [coverageData, setCoverageData] = useState<CoverageData | null>(null);
+  const [displayCurrency, setDisplayCurrency] = useState<"USD" | "CAD" | "MXN">("USD");
   
-  const dropRef = useRef<HTMLDivElement>(null);
-  const prodDropRef = useRef<HTMLDivElement>(null);
+  const unifiedDropRef = useRef<HTMLDivElement>(null);
   const hasConsumedState = useRef(false);
 
   const caRealPrices = useMemo<CaPriceOption[] | null>(() => {
@@ -646,8 +848,7 @@ export default function DrugInformationPage() {
   }, [dins, qty]);
 
   // ── Click outside handlers ───────────────────────────────────────────────────
-  useClickOutside(dropRef, () => setShowDrop(false));
-  useClickOutside(prodDropRef, () => setShowProdDrop(false));
+  useClickOutside(unifiedDropRef, () => setShowUnifiedDrop(false));
 
   // ── Effects ─────────────────────────────────────────────────────────────────
   useEffect(() => {
@@ -655,8 +856,22 @@ export default function DrugInformationPage() {
     loadNDCIndex()
       .then(idx => {
         setNdcIndex(idx);
+        // Build product search index from NDC index
+        if (idx?.products) {
+          const prods: IndexProduct[] = Object.entries(idx.products).map(([id, entry]) => ({
+            id,
+            name: entry.name,
+            type: entry.type,
+            rxcui: entry.rxcui,
+          }));
+          prods.sort((a, b) => a.name.localeCompare(b.name));
+          setAllProducts(prods);
+          console.log(`[DrugInfo] Loaded ${prods.length} products from NDC index`);
+        }
       })
       .finally(() => setIndexLoading(false));
+    // Also load coverage data for MX pricing
+    loadCoverageData().then(setCoverageData);
   }, []);
 
   useEffect(() => {
@@ -667,27 +882,36 @@ export default function DrugInformationPage() {
       .finally(() => setIngLoading(false));
   }, []);
 
+  // Handle deep-linking from Landing Page (via location.state)
   useEffect(() => {
     if (hasConsumedState.current) return;
     const state = location.state as any;
     const ing = state?.ingredient;
     const prod = state?.product;
- 
-    console.log('Received state:', state);
-    console.log('Ingredient:', ing);
-    console.log('Product:', prod);
- 
+
+    console.log('[DrugInfo] Received state:', state);
+
     if (ing?.id && ing?.name) {
       hasConsumedState.current = true;
       setSelIng(ing);
-      setSearch(ing.name);
-    
-      // If product is also provided, store it for auto-selection
       if (prod?.id && prod?.name) {
-        // Store product in a ref or state that will be applied after products load
         (window as any).__pendingProduct = prod;
       }
-    
+      window.history.replaceState({}, document.title);
+    } else if (prod?.id && prod?.name) {
+      // Product-only deep link — find parent ingredient via backlinks
+      hasConsumedState.current = true;
+      (window as any).__pendingProduct = prod;
+      findParentIngredients(prod.id).then(parents => {
+        if (parents.length > 0) {
+          console.log('[DrugInfo] Found parent ingredient for product:', parents[0]);
+          setSelIng(parents[0]);
+        } else {
+          // No parent found — set product directly
+          setSelProd({ id: prod.id, name: prod.name, type: prod.type ?? 'SCD' });
+          delete (window as any).__pendingProduct;
+        }
+      });
       window.history.replaceState({}, document.title);
     }
   }, [location.state]);
@@ -767,30 +991,82 @@ export default function DrugInformationPage() {
     .finally(() => setLoading(false));
   }, [selProd]);
 
-  // ── Handlers ───────────────────────────────────────────────────────────────
-  const handleClearIngredient = useCallback(() => {
-    setSelIng(null);
-    setSearch('');
-    setProducts([]);
-    setSelProd(null);
-    setNdcs([]);
-    setDins([]);
-    setPkgData(null);
-  }, []);
+  // ── Derived (search & product filtering) ────────────────────────────────────
+  
+  // Build the hierarchical tree from the full ingredient list
+  const ingredientTree = useMemo(() => {
+    return buildIngredientTree(ingredients as Array<{ id: string; name: string; kind: 'IN' | 'MIN' | 'PIN' }>);
+  }, [ingredients]);
 
-  const handleIngredientSelect = useCallback((ing: Ingredient) => {
-    setSelIng(ing);
-    setSearch(ing.name);
-    setShowDrop(false);
-  }, []);
+  // Unified search results: ingredients (hierarchical) + products
+  const unifiedSearchResults = useMemo<UnifiedSearchResult[]>(() => {
+    if (!unifiedSearch.trim()) return [];
+    const q = unifiedSearch.toLowerCase();
 
-  // ── Derived ─────────────────────────────────────────────────────────────────
-  const filtered = useMemo(() => {
-    if (!search.length) return ingredients;
-    return ingredients.filter(i => 
-      i.name.toLowerCase().includes(search.toLowerCase())
-    );
-  }, [ingredients, search]);
+    // Score helper: startsWith = 0, includes = 1, no match = Infinity
+    const score = (name: string) => {
+      const lower = name.toLowerCase();
+      if (lower.startsWith(q)) return 0;
+      if (lower.includes(q)) return 1;
+      return Infinity;
+    };
+
+    // ── Ingredient results with hierarchical nesting ──
+    const ingResults: UnifiedSearchResult[] = [];
+    for (const node of ingredientTree) {
+      const parentScore = score(node.name);
+
+      if (node.isParent) {
+        const childResults = node.children
+          .map(child => ({ child, score: score(child.name) }))
+          .filter(x => x.score < Infinity)
+          .sort((a, b) => {
+            if (a.score !== b.score) return a.score - b.score;
+            return a.child.name.localeCompare(b.child.name);
+          });
+
+        if (parentScore < Infinity) {
+          ingResults.push({ kind: 'ingredient', data: { id: node.entityId, name: node.name, kind: node.type }, depth: 0 });
+          for (const { child } of childResults) {
+            ingResults.push({ kind: 'ingredient', data: { id: child.entityId, name: child.name, kind: child.type }, depth: 1 });
+          }
+        } else if (childResults.length > 0) {
+          ingResults.push({ kind: 'ingredient', data: { id: node.entityId, name: node.name, kind: node.type }, depth: 0 });
+          for (const { child } of childResults) {
+            ingResults.push({ kind: 'ingredient', data: { id: child.entityId, name: child.name, kind: child.type }, depth: 1 });
+          }
+        }
+      } else {
+        if (parentScore < Infinity) {
+          ingResults.push({ kind: 'ingredient', data: { id: node.entityId, name: node.name, kind: node.type }, depth: 0 });
+        }
+      }
+    }
+
+    // Sort ingredient results by score then name
+    ingResults.sort((a, b) => {
+      const sa = score(a.data.name);
+      const sb = score(b.data.name);
+      if (sa !== sb) return sa - sb;
+      return a.data.name.localeCompare(b.data.name);
+    });
+
+    // ── Product results ──
+    const prodResults: UnifiedSearchResult[] = allProducts
+      .map(p => ({ item: p, score: score(p.name) }))
+      .filter(x => x.score < Infinity)
+      .sort((a, b) => {
+        if (a.score !== b.score) return a.score - b.score;
+        return a.item.name.localeCompare(b.item.name);
+      })
+      .slice(0, 10)
+      .map(x => ({ kind: 'product' as const, data: x.item }));
+
+    // Limit ingredients to 10 as well
+    const ingLimited = ingResults.slice(0, 10);
+
+    return [...ingLimited, ...prodResults];
+  }, [unifiedSearch, ingredientTree, allProducts]);
 
   const filteredProducts = useMemo(() => {
     if (!ndcIndex) return products;
@@ -801,16 +1077,104 @@ export default function DrugInformationPage() {
     });
   }, [products, ndcIndex]);
 
-  const handleProductSelect = useCallback((productId: string) => {
+  // ── Handlers ───────────────────────────────────────────────────────────────
+  const handleClearSelection = useCallback(() => {
+    setSelIng(null);
+    setSelProd(null);
+    setUnifiedSearch('');
+    setProducts([]);
+    setNdcs([]);
+    setDins([]);
+    setPkgData(null);
+  }, []);
+
+  // Select ingredient from search results
+  const handleIngredientSelect = useCallback((ing: Ingredient) => {
+    setSelIng(ing);
+    setSelProd(null);
+    setUnifiedSearch('');
+    setShowUnifiedDrop(false);
+  }, []);
+
+  // Select product from search results — find parent ingredient via backlinks
+  const handleProductSearchSelect = useCallback((prod: IndexProduct) => {
+    setShowUnifiedDrop(false);
+    setUnifiedSearch('');
+    // Find parent ingredient
+    findParentIngredients(prod.id).then(parents => {
+      if (parents.length > 0) {
+        setSelIng(parents[0]);
+        // Store as pending product to auto-select when products load
+        (window as any).__pendingProduct = { id: prod.id, name: prod.name, type: prod.type };
+      } else {
+        // No parent found — load product directly
+        setSelProd({ id: prod.id, name: prod.name, type: prod.type });
+      }
+    });
+  }, []);
+
+  // Click ingredient in breadcrumb — go up to product list
+  const handleBreadcrumbIngClick = useCallback(() => {
+    setSelProd(null);
+    setNdcs([]);
+    setDins([]);
+    setPkgData(null);
+  }, []);
+
+  // Select product from the product list/cards
+  const handleProductCardSelect = useCallback((productId: string) => {
     const product = filteredProducts.find(p => p.id === productId);
-    setSelProd(product ?? null);
+    if (product) {
+      setSelProd(product);
+    }
   }, [filteredProducts]);
+
+  // Keyboard navigation for unified search
+  const handleSearchKey = useCallback((e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActiveSearchIdx(i => Math.min(i + 1, unifiedSearchResults.length - 1));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActiveSearchIdx(i => Math.max(i - 1, -1));
+    } else if (e.key === 'Enter') {
+      if (activeSearchIdx >= 0 && unifiedSearchResults[activeSearchIdx]) {
+        const result = unifiedSearchResults[activeSearchIdx];
+        if (result.kind === 'ingredient') {
+          handleIngredientSelect(result.data);
+        } else {
+          handleProductSearchSelect(result.data);
+        }
+      }
+    } else if (e.key === 'Escape') {
+      setShowUnifiedDrop(false);
+    }
+  }, [activeSearchIdx, unifiedSearchResults, handleIngredientSelect, handleProductSearchSelect]);
 
   const pricedNdcs = useMemo(() => ndcs.filter(n => n.nadac !== null), [ndcs]);
   const bestNadac = useMemo(() => pricedNdcs.length ? Math.min(...pricedNdcs.map(n => n.nadac!)) : null, [pricedNdcs]);
   const cpNdcs = useMemo(() => ndcs.filter(n => n.costplus !== null), [ndcs]);
   const bestCostplus = useMemo(() => cpNdcs.length ? Math.min(...cpNdcs.map(n => n.costplus!)) : null, [cpNdcs]);
   const bestNdc = useMemo(() => pricedNdcs.length ? pricedNdcs.reduce((a, b) => a.nadac! < b.nadac! ? a : b) : null, [pricedNdcs]);
+
+  // Mexico pricing — look up the selected product's rxcui in coverage data
+  const mxPriceData = useMemo<{ unitUsd: number; unitMxn: number; source: string } | null>(() => {
+    if (!coverageData || !selProd) return null;
+    const rxcui = ndcIndex?.products?.[selProd.id]?.rxcui;
+    if (!rxcui) return null;
+    for (const sub of coverageData.substances) {
+      const mxProds = sub.products.mx;
+      const match = mxProds.find(p => p.rxcui === rxcui);
+      if (match && match.price_usd > 0) {
+        return {
+          unitUsd: match.price_usd,
+          unitMxn: match.price_mxn ?? 0,
+          source: match.source ?? 'MX',
+        };
+      }
+    }
+    return null;
+  }, [coverageData, selProd, ndcIndex]);
 
   const sections = useMemo(() => {
     if (!pkgData?.sections) return [];
@@ -826,251 +1190,409 @@ export default function DrugInformationPage() {
   return (
     <div className="min-h-screen bg-[#05050f] text-gray-100">
       <Header />
-      
+
       <div className="max-w-[1400px] mx-auto px-2 py-4">
-        {/* Header */}
-        <div className="mb-4">
-          <h1 className="text-2xl font-bold text-white">Drug Information</h1>
-          <p className="text-gray-400 text-sm">
-            Search ingredients · Compare pricing · View package inserts
-          </p>
+        {/* Page header — matches Top 300 Coverage header style */}
+        <div className="mb-6 px-6">
+          <h1 className="text-3xl font-bold text-white mb-2">Drug Information</h1>
         </div>
 
-        {/* Controls Row */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-          {/* Ingredient */}
-          <div className="relative" ref={dropRef}>
-            <label className="block text-xs font-semibold text-gray-400 uppercase mb-1">
-              Ingredient
-            </label>
-            <div className="relative">
+        {/* Unified Search Box */}
+        <div className="relative mb-4" ref={unifiedDropRef}>
+          <div className="relative">
+            <div className="flex items-center gap-3 px-4 py-3 rounded-xl border border-pink-500/30 bg-white/[0.03] shadow-[0_0_15px_rgba(236,72,153,0.25)] transition-all">
+              <svg className="w-5 h-5 text-white/25 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
               <input
                 type="text"
-                value={search}
-                onChange={e => { setSearch(e.target.value); setIngVisibleCount(60); }}
-                onFocus={() => { setShowDrop(true); setIngVisibleCount(60); }}
-                placeholder={ingLoading ? "Loading..." : "Search ingredients..."}
-                className="w-full bg-[#0a0a14] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:border-violet-500 focus:outline-none"
+                value={unifiedSearch}
+                onChange={e => { setUnifiedSearch(e.target.value); setShowUnifiedDrop(true); setActiveSearchIdx(-1); }}
+                onFocus={() => setShowUnifiedDrop(true)}
+                onKeyDown={handleSearchKey}
+                placeholder={ingLoading || indexLoading ? "Loading..." : "Search drugs by name or ingredient..."}
+                className="flex-1 bg-transparent text-white placeholder:text-white/25 outline-none text-sm"
               />
-              {selIng && (
-                <button 
-                  onClick={handleClearIngredient}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 text-xs"
-                >
-                  ✕
-                </button>
-              )}
-            </div>
-
-            {showDrop && filtered.length > 0 && (
-              <div 
-                className="absolute z-50 w-full mt-1 bg-[#0a0a14] border border-gray-700 rounded-lg shadow-xl max-h-60 overflow-y-auto"
-                onScroll={e => {
-                  const el = e.currentTarget;
-                  if (el.scrollHeight - el.scrollTop - el.clientHeight < 80) {
-                    setIngVisibleCount(c => Math.min(c + 60, filtered.length));
-                  }
-                }}
-              >
-                {filtered.slice(0, ingVisibleCount).map(ing => (
-                  <button
-                    key={ing.id}
-                    onMouseDown={(e) => {
-                      e.stopPropagation();
-                      handleIngredientSelect(ing);
-                    }}
-                    className="w-full text-left px-3 py-2 text-sm hover:bg-gray-800 flex items-center gap-2"
-                  >
-                    <span className="text-gray-200">{ing.name}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>  
-
-          {/* Product */}
-          <div className="relative" ref={prodDropRef}>
-            <label className="block text-xs font-semibold text-gray-400 uppercase mb-1">
-              Product
-            </label>
-            <div className="relative">
-              <input
-                type="text"
-                value={selProd?.name ?? ''}
-                onClick={() => setShowProdDrop(!showProdDrop)}
-                readOnly
-                placeholder={!selIng ? 'Select ingredient first...' : prodLoading ? 'Loading...' : filteredProducts.length === 0 ? 'No products with NDC/DIN' : 'Select product...'}
-                className="w-full bg-[#0a0a14] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:border-violet-500 focus:outline-none cursor-pointer"
-              />
-              {selProd && (
-                <button 
-                  onClick={() => { setSelProd(null); setNdcs([]); setDins([]); setPkgData(null); }}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 text-xs"
-                >
-                  ✕
-                </button>
-              )}
-            </div>
-            {showProdDrop && filteredProducts.length > 0 && (
-              <div className="absolute z-50 w-full mt-1 bg-[#0a0a14] border border-gray-700 rounded-lg shadow-xl max-h-60 overflow-y-auto">
-                {filteredProducts.map(p => (
-                  <button
-                    key={p.id}
-                    onMouseDown={(e) => {
-                      e.stopPropagation();
-                      handleProductSelect(p.id);
-                      setShowProdDrop(false);
-                    }}
-                    className="w-full text-left px-3 py-2 text-sm hover:bg-gray-800 flex items-center gap-2"
-                  >
-                    <span className="text-gray-200">{p.name}</span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Qty */}
-          <div>
-            <label className="block text-xs font-semibold text-gray-400 uppercase mb-1">
-              Quantity
-            </label>
-            <input
-              type="number"
-              min={1}
-              max={1000}
-              value={qty}
-              onChange={e => setQty(Math.max(1, Math.min(1000, parseInt(e.target.value) || 1)))}
-              className="w-full bg-[#0a0a14] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none"
-            />
-          </div>
-        </div>
-
-        {/* Main Content */}
-        {selProd && (
-          <div className={`grid gap-6 transition-all duration-300 ${sideDrawerOpen ? 'grid-cols-1 lg:grid-cols-[300px_1fr]' : 'grid-cols-1'}`}>
-            {/* Left Column: Collapsible Drawer */}
-            {sideDrawerOpen && (
-              <div className="space-y-4">
-                {/* Collapse Button */}
+              {unifiedSearch && (
                 <button
-                  onClick={() => setSideDrawerOpen(false)}
-                  className="w-full py-2 px-4 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-sm text-gray-300 flex items-center justify-center gap-2 transition-colors"
-                >
-                  <span>←</span> Hide Pricing & Codes
-                </button>
+                  onClick={() => { setUnifiedSearch(''); setShowUnifiedDrop(false); }}
+                  className="text-white/25 hover:text-white/60 transition-colors text-sm"
+                >✕</button>
+              )}
+            </div>
+          </div>
 
-                {/* Price Cards */}
-                <div className="grid grid-cols-1 gap-3">
-                  <PriceCard
-                    flag="🇺🇸"
-                    label="CMS NADAC"
-                    badge="NATIONAL AVG"
-                    badgeBg="rgba(16,185,129,0.15)"
-                    badgeFg="#34d399"
-                    border="rgba(16,185,129,0.3)"
-                    fg="#34d399"
-                    value={bestNadac !== null ? bestNadac * qty + DISPENSING_FEE : null}
-                    unit={bestNadac}
-                    qty={qty}
-                  />
-                  <PriceCard
-                    flag="🇺🇸"
-                    label="Cost Plus Drugs"
-                    border="rgba(59,130,246,0.3)"
-                    fg="#60a5fa"
-                    value={bestCostplus !== null ? bestCostplus * qty + DISPENSING_FEE : null}
-                    unit={bestCostplus}
-                    qty={qty}
-                  />
-                  <PriceCard
-                    flag="🇨🇦"
-                    label="Canadian Pricing"
-                    badge={caRealPrices ? caRealPrices[0].source : undefined}
-                    badgeBg="rgba(220,38,38,0.15)"
-                    badgeFg="#f87171"
-                    border="rgba(220,38,38,0.3)"
-                    fg="#f87171"
-                    value={caRealPrices ? caRealPrices[0].total : null}
-                    unit={caRealPrices ? caRealPrices[0].unitPrice : undefined}
-                    qty={qty}
-                    allPrices={caRealPrices ?? undefined}
-                  />
+          {/* Autocomplete Dropdown */}
+          {showUnifiedDrop && unifiedSearch.trim() && (
+            <div className="absolute z-50 w-full mt-1 bg-[#0c0c1e] border border-white/10 rounded-xl shadow-2xl max-h-96 overflow-y-auto">
+              {unifiedSearchResults.length === 0 ? (
+                <div className="px-5 py-4 text-white/40 text-sm">
+                  {ingLoading ? 'Loading ingredients...' : 'No results found'}
+                </div>
+              ) : (
+                <>
+                  {/* Ingredients section */}
+                  {unifiedSearchResults.some(r => r.kind === 'ingredient') && (
+                    <div className="px-5 py-2 text-xs text-white/30 uppercase tracking-wider border-b border-white/5 sticky top-0 bg-[#0c0c1e]">
+                      Ingredients
+                    </div>
+                  )}
+                  {unifiedSearchResults.map((result, i) => {
+                    if (result.kind !== 'ingredient') return null;
+                    const ing = result.data;
+                    const depth = result.depth;
+                    const isChild = depth > 0;
+                    const kindBadge = ing.kind === 'IN'
+                      ? 'bg-violet-500/15 text-violet-300 border-violet-500/20'
+                      : ing.kind === 'PIN'
+                        ? 'bg-pink-500/15 text-pink-300 border-pink-500/20'
+                        : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/20';
+
+                    return (
+                      <button
+                        key={`ing-${ing.id}-${i}`}
+                        onMouseDown={() => handleIngredientSelect(ing)}
+                        className={`w-full flex items-center gap-3 px-5 py-3 text-left transition-colors border-b border-white/5
+                          ${i === activeSearchIdx ? 'bg-white/8' : 'hover:bg-white/5'}`}
+                        style={isChild ? { paddingLeft: '3.5rem' } : undefined}
+                      >
+                        {isChild && <span className="shrink-0 text-white/20 text-xs">└</span>}
+                        <span className={`shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded border ${kindBadge}`}>
+                          {ing.kind}
+                        </span>
+                        <span className={`text-sm font-medium capitalize flex-1 ${isChild ? 'text-white/60' : 'text-white'}`}>
+                          {ing.name}
+                        </span>
+                        <span className="text-white/20 text-xs shrink-0">View products →</span>
+                      </button>
+                    );
+                  })}
+
+                  {/* Products section */}
+                  {unifiedSearchResults.some(r => r.kind === 'product') && (
+                    <div className="px-5 py-2 text-xs text-white/30 uppercase tracking-wider border-b border-white/5 sticky top-0 bg-[#0c0c1e]">
+                      Products
+                    </div>
+                  )}
+                  {unifiedSearchResults.map((result, i) => {
+                    if (result.kind !== 'product') return null;
+                    const prod = result.data;
+                    const actualIdx = unifiedSearchResults.findIndex(r => r.kind === 'product') + unifiedSearchResults.indexOf(result) - unifiedSearchResults.findIndex(r => r.kind === 'product');
+                    const badgeClass = prod.type === 'SCD'
+                      ? 'bg-amber-500/15 text-amber-300 border-amber-500/20'
+                      : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/20';
+                    const badgeLabel = prod.type === 'SCD' ? 'Generic' : 'Brand';
+
+                    return (
+                      <button
+                        key={`prod-${prod.id}-${i}`}
+                        onMouseDown={() => handleProductSearchSelect(prod)}
+                        className={`w-full flex items-center gap-3 px-5 py-3 text-left transition-colors border-b border-white/5
+                          ${i === activeSearchIdx ? 'bg-white/8' : 'hover:bg-white/5'}`}
+                      >
+                        <span className={`shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded border ${badgeClass}`}>
+                          {badgeLabel}
+                        </span>
+                        <span className="text-white text-sm font-medium flex-1">
+                          {prod.name}
+                        </span>
+                        <span className="text-white/20 text-xs shrink-0">View details →</span>
+                      </button>
+                    );
+                  })}
+                </>
+              )}
+            </div>
+          )}
+        </div>
+
+        {/* Breadcrumb Navigation */}
+        {selIng && (
+          <div className="flex items-center gap-2 mb-4 text-sm">
+            <button
+              onClick={handleClearSelection}
+              className="text-gray-500 hover:text-violet-400 transition-colors"
+            >
+              Drug Information
+            </button>
+            <span className="text-gray-600">›</span>
+            <button
+              onClick={handleBreadcrumbIngClick}
+              className={`transition-colors capitalize ${selProd ? 'text-violet-400 hover:text-violet-300' : 'text-white'}`}
+            >
+              {selIng.name}
+            </button>
+            {selProd && (
+              <>
+                <span className="text-gray-600">›</span>
+                <span className="text-white/80 truncate max-w-[400px]">{selProd.name}</span>
+              </>
+            )}
+            <button
+              onClick={handleClearSelection}
+              className="ml-auto text-gray-500 hover:text-gray-300 text-xs"
+            >
+              ✕ Clear
+            </button>
+          </div>
+        )}
+
+        {/* Product List (when ingredient selected, no product selected) */}
+        {selIng && !selProd && (
+          <div>
+            {prodLoading ? (
+              <div className="py-20 text-center text-gray-500">
+                <div className="animate-pulse">Loading products...</div>
               </div>
-                {/* NDC Table */}
-                {ndcs.length > 0 && (
-                  <div className="bg-[#0a0a14] border border-gray-700 rounded-lg overflow-hidden">
-                    <div className="px-3 py-2 border-b border-gray-700 bg-gray-800/50">
-                      <h3 className="text-xs font-semibold text-gray-300 uppercase">
-                        🇺🇸 NDCs ({ndcs.length})
-                      </h3>
-                    </div>
-                    <div className="max-h-48 overflow-y-auto">
-                      <table className="w-full text-xs">
-                        <thead className="bg-gray-800/30 text-gray-500">
-                          <tr>
-                            <th className="text-left px-3 py-1">NDC</th>
-                            <th className="text-left px-3 py-1">Manufacturer</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-gray-800">
-                          {ndcs.map((ndc, idx) => (
-                            <tr key={ndc.id} className={idx % 2 === 0 ? 'bg-[#0a0a14]' : 'bg-gray-900/20'}>
-                              <td className="px-3 py-1.5 text-gray-300 font-mono">{ndc.name}</td>
-                              <td className="px-3 py-1.5 text-gray-400 truncate max-w-[150px]">
-                                {ndc.manufacturer || '—'}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                )}
+            ) : filteredProducts.length > 0 ? (
+              <>
+                <h2 className="text-sm font-semibold text-gray-400 uppercase mb-3">
+                  Select a product ({filteredProducts.length})
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {filteredProducts.map(p => {
+                    const indexEntry = ndcIndex?.products[p.id];
+                    const isSCD = p.type === 'SCD';
+                    const badgeClass = isSCD
+                      ? 'bg-amber-500/15 text-amber-300 border-amber-500/20'
+                      : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/20';
+                    const badgeLabel = isSCD ? 'Generic (SCD)' : 'Brand (SBD)';
 
-                {/* DIN Table */}
-                {dins.length > 0 && (
-                  <div className="bg-[#0a0a14] border border-gray-700 rounded-lg overflow-hidden">
-                    <div className="px-3 py-2 border-b border-gray-700 bg-gray-800/50">
-                      <h3 className="text-xs font-semibold text-gray-300 uppercase">
-                        🇨🇦 DINs ({dins.length})
-                      </h3>
-                    </div>
-                    <div className="max-h-48 overflow-y-auto">
-                      <table className="w-full text-xs">
-                        <thead className="bg-gray-800/30 text-gray-500">
-                          <tr>
-                            <th className="text-left px-3 py-1">DIN</th>
-                            <th className="text-left px-3 py-1">Manufacturer</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-gray-800">
-                          {dins.map((din, idx) => (
-                            <tr key={din.id} className={idx % 2 === 0 ? 'bg-[#0a0a14]' : 'bg-gray-900/20'}>
-                              <td className="px-3 py-1.5 text-gray-300 font-mono">{din.dinNumber}</td>
-                              <td className="px-3 py-1.5 text-gray-400 truncate max-w-[150px]">
-                                {din.labeler || '—'}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
+                    return (
+                      <button
+                        key={p.id}
+                        onClick={() => handleProductCardSelect(p.id)}
+                        className="text-left p-4 rounded-xl border border-gray-700/50 bg-[#0a0a14] hover:border-violet-500/40 hover:bg-violet-500/5 transition-all group"
+                      >
+                        <div className="flex items-start justify-between gap-2 mb-2">
+                          <span className="text-sm text-white/90 font-medium leading-snug flex-1">
+                            {p.name}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className={`text-[10px] font-mono px-2 py-0.5 rounded border ${badgeClass}`}>
+                            {badgeLabel}
+                          </span>
+                          {indexEntry && (
+                            <span className="text-[10px] text-gray-500">
+                              {indexEntry.hasNDC ? '🇺🇸 NDC' : ''}
+                              {indexEntry.hasNDC && indexEntry.hasDIN ? ' · ' : ''}
+                              {indexEntry.hasDIN ? '🇨🇦 DIN' : ''}
+                            </span>
+                          )}
+                          <span className="text-violet-400/0 group-hover:text-violet-400 text-xs ml-auto transition-colors">
+                            →
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </>
+            ) : (
+              <div className="py-12 text-center text-gray-600 border border-dashed border-gray-700 rounded-lg">
+                <p className="text-sm">No products with NDC/DIN data found for this ingredient</p>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Main Content — Product Details */}
+        {selProd && (
+          <div className="space-y-4">
+            {/* Pricing Toggle — compact, translucent with magenta backlight glow */}
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => setSideDrawerOpen(!sideDrawerOpen)}
+                className="inline-flex items-center gap-2 py-1.5 px-4 text-sm font-medium text-gray-300 hover:text-white bg-transparent hover:bg-white/[0.03] border border-pink-500/20 rounded-full shadow-[0_0_15px_rgba(236,72,153,0.25)] transition-all"
+              >
+                <svg
+                  className={`w-4 h-4 text-pink-400/80 transition-transform duration-200 ${sideDrawerOpen ? 'rotate-90' : ''}`}
+                  fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                >
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                </svg>
+                <span>Pricing</span>
+                {!sideDrawerOpen && (bestNadac !== null || bestCostplus !== null || caRealPrices || mxPriceData) && (
+                  <span className="text-gray-500 ml-1 font-normal text-xs">
+                    · from ${(bestNadac ?? bestCostplus ?? mxPriceData?.unitUsd ?? 0).toFixed(2)}/unit
+                  </span>
                 )}
+              </button>
+            </div>
+
+            {/* Collapsible Pricing Panel — all 6 elements on one level */}
+            {sideDrawerOpen && (
+              <div className="space-y-2">
+                {/* Quantity Input + Currency Converter — inside the collapsible panel */}
+                <div className="flex items-center gap-3 pb-1 flex-wrap">
+                  <div className="flex items-center gap-2">
+                    <label className="text-xs text-gray-500">Quantity</label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={1000}
+                      value={qty}
+                      onChange={e => setQty(Math.max(1, Math.min(1000, parseInt(e.target.value) || 1)))}
+                      className="w-20 bg-[#0a0a14] border border-gray-800 rounded-md px-2 py-1 text-sm text-white focus:border-gray-600 focus:outline-none"
+                    />
+                    <span className="text-xs text-gray-600">units · calculates total cost</span>
+                  </div>
+                  {/* Currency converter — same style as Top300Coverage */}
+                  <div className="flex items-center gap-2 ml-auto">
+                    <span className="text-xs text-gray-500">Currency:</span>
+                    <CurrencySelector value={displayCurrency} onChange={setDisplayCurrency} />
+                  </div>
+                </div>
+
+                {/* 6-element same-level layout: 2x2 pricing grid + NDC/DIN side by side */}
+                <div className="flex flex-col xl:flex-row gap-2 items-stretch">
+                  {/* 2x2 Pricing Cards Grid — left block, ~1/3 width */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 xl:flex-[1] xl:min-w-0 auto-rows-fr">
+                    {/* US: NADAC */}
+                    <PriceCard
+                      flag="🇺🇸"
+                      label="CMS NADAC"
+                      countryTag="US"
+                      accent="#60a5fa"
+                      badge="National Avg"
+                      value={bestNadac !== null ? bestNadac * qty + DISPENSING_FEE : null}
+                      unit={bestNadac}
+                      qty={qty}
+                      displayCurrency={displayCurrency}
+                      exchangeRates={getExchangeRates(coverageData)}
+                      valueCurrency="USD"
+                    />
+                    {/* US: Cost Plus Drugs */}
+                    <PriceCard
+                      flag="🇺🇸"
+                      label="Cost Plus Drugs"
+                      countryTag="US"
+                      accent="#60a5fa"
+                      value={bestCostplus !== null ? bestCostplus * qty + DISPENSING_FEE : null}
+                      unit={bestCostplus}
+                      qty={qty}
+                      displayCurrency={displayCurrency}
+                      exchangeRates={getExchangeRates(coverageData)}
+                      valueCurrency="USD"
+                    />
+                    {/* Canada */}
+                    <PriceCard
+                      flag="🇨🇦"
+                      label="Canadian Pricing"
+                      countryTag="CA"
+                      accent="#f87171"
+                      badge={caRealPrices ? caRealPrices[0].source : undefined}
+                      value={caRealPrices ? caRealPrices[0].total : null}
+                      unit={caRealPrices ? caRealPrices[0].unitPrice : undefined}
+                      qty={qty}
+                      allPrices={caRealPrices ?? undefined}
+                      displayCurrency={displayCurrency}
+                      exchangeRates={getExchangeRates(coverageData)}
+                      valueCurrency="CAD"
+                    />
+                    {/* Mexico — only show if MX pricing data exists for this product */}
+                    {mxPriceData && (
+                      <PriceCard
+                        flag="🇲🇽"
+                        label="Mexico Pricing"
+                        countryTag="MX"
+                        accent="#34d399"
+                        badge={mxPriceData.source}
+                        value={mxPriceData.unitUsd * qty + DISPENSING_FEE}
+                        unit={mxPriceData.unitUsd}
+                        qty={qty}
+                        nativePrice={mxPriceData.unitMxn}
+                        nativeCurrency="MXN"
+                        nativeLabel={`MX$${mxPriceData.unitMxn.toFixed(2)}/unit native`}
+                        displayCurrency={displayCurrency}
+                        exchangeRates={getExchangeRates(coverageData)}
+                        valueCurrency="USD"
+                      />
+                    )}
+                  </div>
+
+                  {/* NDC + DIN Tables — right block, side by side, ~2/3 width */}
+                  {(ndcs.length > 0 || dins.length > 0) && (
+                    <div className="flex gap-2 xl:flex-[2] xl:min-w-0">
+                      {/* NDC Table — half of the right block */}
+                      {ndcs.length > 0 && (
+                        <div className="bg-[#0a0a14] border border-gray-800 rounded-lg overflow-hidden flex-1 xl:min-w-0">
+                          <div className="px-2 py-1.5 border-b border-gray-800 bg-gray-900/30">
+                            <h3 className="text-[10px] font-semibold text-gray-400 uppercase">
+                              🇺🇸 NDCs ({ndcs.length})
+                            </h3>
+                          </div>
+                          <div className="max-h-48 overflow-y-auto">
+                            <table className="w-full text-xs">
+                              <thead className="bg-gray-900/20 text-gray-500">
+                                <tr>
+                                  <th className="text-left px-2 py-1">NDC</th>
+                                  <th className="text-left px-2 py-1">Mfr</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-gray-800">
+                                {ndcs.map((ndc, idx) => (
+                                  <tr key={ndc.id} className={idx % 2 === 0 ? 'bg-[#0a0a14]' : 'bg-gray-900/10'}>
+                                    <td className="px-2 py-1.5 text-gray-300 font-mono text-[10px]">{ndc.name}</td>
+                                    <td className="px-2 py-1.5 text-gray-400 text-[10px] whitespace-normal break-words">
+                                      {ndc.manufacturer || '—'}
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* DIN Table — half of the right block */}
+                      {dins.length > 0 && (
+                        <div className="bg-[#0a0a14] border border-gray-800 rounded-lg overflow-hidden flex-1 xl:min-w-0">
+                          <div className="px-2 py-1.5 border-b border-gray-800 bg-gray-900/30">
+                            <h3 className="text-[10px] font-semibold text-gray-400 uppercase">
+                              🇨🇦 DINs ({dins.length})
+                            </h3>
+                          </div>
+                          <div className="max-h-48 overflow-y-auto">
+                            <table className="w-full text-xs">
+                              <thead className="bg-gray-900/20 text-gray-500">
+                                <tr>
+                                  <th className="text-left px-2 py-1">DIN</th>
+                                  <th className="text-left px-2 py-1">Mfr</th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-gray-800">
+                                {dins.map((din, idx) => (
+                                  <tr key={din.id} className={idx % 2 === 0 ? 'bg-[#0a0a14]' : 'bg-gray-900/10'}>
+                                    <td className="px-2 py-1.5 text-gray-300 font-mono text-[10px]">{din.dinNumber}</td>
+                                    <td className="px-2 py-1.5 text-gray-400 text-[10px] whitespace-normal break-words">
+                                      {din.labeler || '—'}
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
 
                 {/* Provenance Toggle */}
                 {bestNdc?.setId && (
                   <button
                     onClick={() => setShowProvenance(!showProvenance)}
-                    className="w-full py-2 px-4 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-sm text-gray-300 transition-colors"
+                    className="text-xs text-gray-500 hover:text-gray-300 transition-colors py-1"
                   >
-                    {showProvenance ? 'Hide' : 'Show'} Provenance & Identifiers
+                    {showProvenance ? '− Hide' : '+ Show'} Provenance & Identifiers
                   </button>
                 )}
 
                 {showProvenance && bestNdc?.setId && (
-                  <div className="bg-[#0a0a14] border border-gray-700 rounded-lg p-4 space-y-2">
+                  <div className="bg-[#0a0a14] border border-gray-800 rounded-lg p-4 space-y-2">
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-500">Set ID</span>
                       <span className="text-gray-300 font-mono text-xs">{bestNdc.setId}</span>
@@ -1088,23 +1610,13 @@ export default function DrugInformationPage() {
               </div>
             )}
 
-            {/* Right Column: Package Insert */}
-            <div className={sideDrawerOpen ? 'lg:mt-8' : 'col-span-full'}>
-              {/* Show toggle button when drawer is closed */}
-              {!sideDrawerOpen && (
-                <button
-                  onClick={() => setSideDrawerOpen(true)}
-                  className="mb-4 py-2 px-4 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-sm text-gray-300 flex items-center gap-2"
-                >
-                  <span>→</span> Show Pricing & Codes
-                </button>
-              )}
-              
+            {/* Package Insert */}
+            <div>
               {pkgData ? (
-                <div className="bg-[#0a0a14] border border-gray-700 rounded-lg overflow-hidden h-[750px] flex">
+                <div className="bg-[#0a0a14] border border-gray-800 rounded-lg overflow-hidden h-[750px] flex">
                   {/* Sections List */}
-                  <div className="w-1/3 border-r border-gray-700 overflow-y-auto">
-                    <div className="p-3 border-b border-gray-700 bg-gray-800/50">
+                  <div className="w-1/3 border-r border-gray-800 overflow-y-auto">
+                    <div className="p-3 border-b border-gray-800 bg-gray-900/30">
                       <h3 className="text-sm font-semibold text-gray-300">
                         {sections.length} Sections
                       </h3>
@@ -1115,8 +1627,8 @@ export default function DrugInformationPage() {
                           key={idx}
                           onClick={() => setActiveSection(idx)}
                           className={`w-full text-left px-3 py-2 text-xs transition-colors ${
-                            activeSection === idx 
-                              ? 'bg-violet-500/10 text-violet-300 border-l-2 border-violet-500' 
+                            activeSection === idx
+                              ? 'bg-violet-500/10 text-violet-300 border-l-2 border-violet-500'
                               : 'text-gray-400 hover:bg-gray-800 hover:text-gray-200'
                           }`}
                         >
@@ -1128,7 +1640,7 @@ export default function DrugInformationPage() {
 
                   {/* Content Viewer */}
                   <div className="w-2/3 flex flex-col">
-                    <div className="p-3 border-b border-gray-700 bg-gray-800/50 flex justify-between items-center">
+                    <div className="p-3 border-b border-gray-800 bg-gray-900/30 flex justify-between items-center">
                       <h3 className="text-sm font-semibold text-gray-300 truncate">
                         {curSec?.section_title || curSec?.title || 'Section Content'}
                       </h3>
@@ -1145,22 +1657,22 @@ export default function DrugInformationPage() {
                   <div className="animate-pulse">Loading package insert...</div>
                 </div>
               ) : (
-                <div className="h-[400px] flex flex-col items-center justify-center text-gray-600 border border-dashed border-gray-700 rounded-lg">
-                  <svg 
-                    className="w-12 h-12 mb-3 opacity-50" 
-                    fill="none" 
-                    stroke="currentColor" 
+                <div className="h-[400px] flex flex-col items-center justify-center text-gray-600 border border-dashed border-gray-800 rounded-lg">
+                  <svg
+                    className="w-12 h-12 mb-3 opacity-50"
+                    fill="none"
+                    stroke="currentColor"
                     viewBox="0 0 24 24"
                   >
-                    <path 
-                      strokeLinecap="round" 
-                      strokeLinejoin="round" 
-                      strokeWidth={1} 
-                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" 
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={1}
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                     />
                   </svg>
                   <p className="text-sm">
-                    Select a product with a Set ID to view package insert
+                    No package insert available for this product
                   </p>
                 </div>
               )}
@@ -1168,10 +1680,14 @@ export default function DrugInformationPage() {
           </div>
         )}
 
-        {/* Empty State */}
-        {!selProd && !loading && (
+        {/* Empty State — no ingredient selected */}
+        {!selIng && !loading && (
           <div className="text-center py-20 text-gray-600">
-            <p>Select an ingredient and product to view pricing and package information</p>
+            <svg className="w-12 h-12 mx-auto mb-4 opacity-30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1}
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <p className="text-sm">Search for a drug or ingredient above to get started</p>
           </div>
         )}
       </div>

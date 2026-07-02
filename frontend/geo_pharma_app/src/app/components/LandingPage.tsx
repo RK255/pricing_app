@@ -3,16 +3,11 @@ import { useNavigate } from "react-router";
 import { motion, AnimatePresence } from "motion/react";
 import { loadIngredients } from "../lib/ingredients";
 import type { Ingredient } from "../lib/ingredients";
+import { buildIngredientTree } from "../lib/ingredients";
+import { SideDrawer } from "./SideDrawer";
+import { NAV_LINKS } from "./shared/navLinks";
 
 const geoLogo = new URL("../../imports/geo_logo.svg", import.meta.url).href;
-
-const NAV_LINKS = [
-  { label: "Market Index",      path: "/explorer"  },
-  { label: "Drug Information", path: "/drug-info"  },
-  { label: "ATC Explorer",     path: "/atc-explorer" },
-  { label: "Bounties",         path: "/bounties"   },
-  { label: "Ontology",         path: "/ontology"   },
-];
 
 // Product type for index products
 interface Product {
@@ -24,7 +19,7 @@ interface Product {
 
 // Combined search result type
 type SearchResult = 
-  | { kind: 'ingredient'; data: Ingredient }
+  | { kind: 'ingredient'; data: Ingredient; depth?: number }
   | { kind: 'product'; data: Product };
 
 export function LandingPage() {
@@ -90,7 +85,9 @@ export function LandingPage() {
   // Load products from the NDC/DIN index
   async function loadProductsFromIndex(): Promise<Product[]> {
     try {
-      const response = await fetch('https://geopharma-data-west.s3.us-west-2.amazonaws.com/product-index.json');
+      // Load from local file — avoids S3 CORS issues and ensures fresh index.
+      // Old URL (broken): https://geopharma-data-west.s3.us-west-2.amazonaws.com/product-index.json
+      const response = await fetch('/product-ndc-index.json');
       if (!response.ok) return [];
       const index = await response.json();
       
@@ -118,16 +115,54 @@ export function LandingPage() {
       return Infinity;
     };
     
-    // Get ingredients that match, sorted by startsWith first
-    const ingMatches = ingredients
-      .map(i => ({ item: i, score: score(i.name) }))
-      .filter(x => x.score < Infinity)
-      .sort((a, b) => {
-        if (a.score !== b.score) return a.score - b.score;
-        return a.item.name.localeCompare(b.item.name);
-      })
-      .slice(0, 20)
-      .map(x => ({ kind: 'ingredient' as const, data: x.item }));
+    // Build hierarchical ingredient tree, then filter
+    const tree = buildIngredientTree(ingredients);
+    const ingResults: SearchResult[] = [];
+
+    for (const node of tree) {
+      const parentScore = score(node.name);
+
+      if (node.isParent) {
+        // Score children
+        const childResults = node.children
+          .map(child => ({ child, score: score(child.name) }))
+          .filter(x => x.score < Infinity)
+          .sort((a, b) => {
+            if (a.score !== b.score) return a.score - b.score;
+            return a.child.name.localeCompare(b.child.name);
+          });
+
+        if (parentScore < Infinity) {
+          // Parent matches — include it (depth 0)
+          ingResults.push({ kind: 'ingredient', data: { id: node.entityId, name: node.name, kind: node.type }, depth: 0 });
+          // Include all matching children right after (depth 1)
+          for (const { child } of childResults) {
+            ingResults.push({ kind: 'ingredient', data: { id: child.entityId, name: child.name, kind: child.type }, depth: 1 });
+          }
+        } else if (childResults.length > 0) {
+          // Parent doesn't match but children do — include parent first, then children
+          ingResults.push({ kind: 'ingredient', data: { id: node.entityId, name: node.name, kind: node.type }, depth: 0 });
+          for (const { child } of childResults) {
+            ingResults.push({ kind: 'ingredient', data: { id: child.entityId, name: child.name, kind: child.type }, depth: 1 });
+          }
+        }
+      } else {
+        // Flat node
+        if (parentScore < Infinity) {
+          ingResults.push({ kind: 'ingredient', data: { id: node.entityId, name: node.name, kind: node.type }, depth: 0 });
+        }
+      }
+    }
+
+    // Sort ingredient results by score (startsWith first), then by name
+    ingResults.sort((a, b) => {
+      const sa = score(a.data.name);
+      const sb = score(b.data.name);
+      if (sa !== sb) return sa - sb;
+      return a.data.name.localeCompare(b.data.name);
+    });
+
+    const ingMatches = ingResults.slice(0, 20);
     
     // Get products that match, sorted by startsWith first  
     const prodMatches = products
@@ -241,52 +276,8 @@ export function LandingPage() {
         />
       </button>
 
-      {/* ── Side drawer ──────────────────────────────────────────────────── */}
-      <AnimatePresence>
-        {menuOpen && (
-          <>
-            <motion.div
-              key="backdrop"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
-              onClick={() => setMenuOpen(false)}
-            />
-            <motion.nav
-              key="drawer"
-              initial={{ x: "-100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "-100%" }}
-              transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              className="fixed top-0 left-0 h-full w-60 z-50 flex flex-col pt-8 px-6"
-              style={{ background: "#06060e", borderRight: "1px solid rgba(255,255,255,0.06)" }}
-            >
-              <img src={geoLogo} alt="Geo" className="w-9 h-9 opacity-80 mb-10" />
-              {NAV_LINKS.filter(({ path }) => path !== "/atc-explorer").map(({ label, path }) => (
-                <button
-                  key={path}
-                  onClick={() => { navigate(path); setMenuOpen(false); }}
-                  className="text-left text-white/45 hover:text-violet-400 transition-colors py-4 text-sm font-medium"
-                  style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }}
-                >
-                  {label}
-                </button>
-              ))}
-              <a
-                href="https://curator.geobrowser.io/community/f4b2c309f04048e7afdd0172fa10a1d4/details?spaceId=19f11bc6f1a62ac434936af814d1f8b5&occurrenceStart=1783526400000"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-left text-white/45 hover:text-violet-400 transition-colors py-4 text-sm font-medium"
-                style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }}
-              >
-                Pharma Space Call
-              </a>
-            </motion.nav>
-          </>
-        )}
-      </AnimatePresence>
+      {/* ── Side drawer (shared component) ───────────────────────────────── */}
+      <SideDrawer open={menuOpen} onClose={() => setMenuOpen(false)} />
 
       {/* ── Ambient glow ─────────────────────────────────────────────────── */}
       <div className="absolute inset-0 pointer-events-none">
@@ -314,7 +305,7 @@ export function LandingPage() {
           />
           <div className="text-center">
             <h1 className="text-5xl font-bold text-white tracking-tight leading-tight">
-              Pharma Explorer
+              Pharma Space Explorer
             </h1>
             <p className="text-white/35 text-sm mt-2 font-light tracking-wide">
               Cross-border drug information · powered by Geo Network
@@ -383,15 +374,21 @@ export function LandingPage() {
                     )}
                     {suggestions.filter(s => s.kind === 'ingredient').map((result, i) => {
                       const ing = result.data as Ingredient;
+                      const depth = (result as any).depth ?? 0;
+                      const isChild = depth > 0;
                       return (
                         <button
                           key={ing.id}
                           onMouseDown={() => handleSelect(result)}
+                          style={isChild ? { paddingLeft: '3rem' } : undefined}
                           className={`w-full flex items-center gap-4 px-5 py-3.5
                             text-left transition-colors
                             ${i === activeIdx ? "bg-white/8" : "hover:bg-white/5"}
                             border-b border-white/5`}
                         >
+                          {isChild && (
+                            <span className="shrink-0 text-white/20 text-xs">└</span>
+                          )}
                           <span className={`shrink-0 text-xs font-mono px-1.5 py-0.5 rounded border ${
                             ing.kind === 'IN'  ? 'bg-violet-500/15 text-violet-300 border-violet-500/20' :
                             ing.kind === 'PIN' ? 'bg-pink-500/15 text-pink-300 border-pink-500/20' :
@@ -399,7 +396,9 @@ export function LandingPage() {
                           }`}>
                             {ing.kind}
                           </span>
-                          <span className="text-white text-sm font-medium capitalize flex-1">
+                          <span className={`text-sm font-medium capitalize flex-1 ${
+                            isChild ? 'text-white/60' : 'text-white'
+                          }`}>
                             {ing.name}
                           </span>
                           <span className="text-white/20 text-xs shrink-0">

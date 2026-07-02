@@ -60,7 +60,7 @@ export function PharmaDetail() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-[#0a0a14] border border-gray-800 rounded-2xl p-6 mb-6"
+          className="bg-[#0a0a14] border border-pink-500/30 rounded-2xl p-6 mb-6 shadow-[0_0_15px_rgba(236,72,153,0.25)]"
         >
           <div className="flex items-start justify-between">
             <div>

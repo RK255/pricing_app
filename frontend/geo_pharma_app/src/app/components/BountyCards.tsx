@@ -168,7 +168,7 @@ export function BountyCards() {
               onClick={() => bounty.bountyPage ? setExpandedId(expandedId === bounty.id ? null : bounty.id) : null}
               className={`bg-[#0a0a14] border rounded-2xl p-6 transition-all ${
                 bounty.bountyPage
-                  ? "cursor-pointer hover:border-violet-500/30 hover:shadow-lg hover:shadow-violet-500/5"
+                  ? "cursor-pointer hover:border-pink-500/30 hover:shadow-lg hover:shadow-[0_0_15px_rgba(236,72,153,0.15)]"
                   : "cursor-not-allowed opacity-40 grayscale"
               } ${
                 bounty.highPriority ? "border-l-4 border-l-pink-500 border-gray-800" : "border-gray-800"

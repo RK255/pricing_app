@@ -212,7 +212,7 @@ function DrugTable({ drugs, onSelect }: DrugTableProps) {
           placeholder="Search drug name…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="flex-1 min-w-[200px] px-3 py-2 rounded-xl text-sm text-white bg-white/10 border border-white/20 placeholder-white/40 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400/50"
+          className="flex-1 min-w-[200px] px-3 py-2 rounded-xl text-sm text-white bg-white/10 border border-pink-500/30 shadow-[0_0_15px_rgba(236,72,153,0.25)] placeholder-white/40 focus:outline-none focus:border-pink-500/50"
         />
 
         <select
