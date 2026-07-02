@@ -60,7 +60,7 @@ export function SideDrawer({ open, onClose }: SideDrawerProps) {
             </button>
 
             <img src={geoLogo} alt="Geo" className="w-9 h-9 opacity-80 mb-10" />
-            {NAV_LINKS.filter(({ path }) => path !== "/atc-explorer").map(({ label, path }) => (
+            {NAV_LINKS.filter(({ path }) => path !== "/atc-explorer" && path !== "/").map(({ label, path }) => (
               <button
                 key={path}
                 onClick={() => { navigate(path); onClose(); }}
