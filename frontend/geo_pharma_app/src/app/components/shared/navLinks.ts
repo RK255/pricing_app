@@ -12,7 +12,6 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Home",             path: "/",                  icon: "🏠" },
   { label: "Drug Information", path: "/drug-info",         icon: "💊" },
   { label: "Top 300 Coverage", path: "/top-300-coverage",  icon: "📊" },
-  { label: "ATC Explorer",     path: "/atc-explorer",      icon: "🧭" },
   { label: "Bounties",         path: "/bounties",          icon: "🏆" },
   { label: "Ontology",         path: "/ontology",          icon: "🧬" },
 ];
