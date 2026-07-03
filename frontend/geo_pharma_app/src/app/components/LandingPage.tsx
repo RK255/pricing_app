@@ -6,6 +6,7 @@ import type { Ingredient } from "../lib/ingredients";
 import { buildIngredientTree } from "../lib/ingredients";
 import { SideDrawer } from "./SideDrawer";
 import { NAV_LINKS } from "./shared/navLinks";
+import { ThemeToggle } from "./shared/ThemeToggle";
 
 const geoLogo = new URL("../../imports/geo_logo.svg", import.meta.url).href;
 
@@ -248,13 +249,18 @@ export function LandingPage() {
   const showDrop = focused && suggestions.length > 0;
 
   return (
-    <div className="min-h-screen bg-[#05050f] flex flex-col items-center justify-center px-4 relative overflow-hidden">
+    <div className="min-h-screen bg-gray-50 dark:bg-[#05050f] flex flex-col items-center justify-center px-4 relative overflow-hidden">
+
+      {/* ── Theme toggle (upper-right) ──────────────────────────────────── */}
+      <div className="fixed top-5 right-5 z-50">
+        <ThemeToggle />
+      </div>
 
       {/* ── Hamburger button ─────────────────────────────────────────────── */}
       <button
         onClick={() => setMenuOpen(v => !v)}
         aria-label="Toggle menu"
-        className="fixed top-5 left-5 z-50 w-10 h-10 flex flex-col items-center justify-center gap-[5px] rounded-lg bg-white/5 hover:bg-white/10 border border-pink-500/30 shadow-[0_0_15px_rgba(236,72,153,0.25)] transition-colors"
+        className="fixed top-5 left-5 z-50 w-10 h-10 flex flex-col items-center justify-center gap-[5px] rounded-lg bg-white dark:bg-white/5 hover:bg-gray-100 dark:bg-white/10 border border-pink-500/30 shadow-[0_0_15px_rgba(236,72,153,0.25)] transition-colors"
       >
         <motion.span
           animate={menuOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
@@ -304,10 +310,10 @@ export function LandingPage() {
             onClick={() => navigate("/")}
           />
           <div className="text-center">
-            <h1 className="text-5xl font-bold text-white tracking-tight leading-tight">
+            <h1 className="text-5xl font-bold text-gray-900 dark:text-white tracking-tight leading-tight">
               Pharma Space Explorer
             </h1>
-            <p className="text-white/35 text-sm mt-2 font-light tracking-wide">
+            <p className="text-gray-600 dark:text-white/35 text-sm mt-2 font-light tracking-wide">
               Cross-border drug information · powered by Geo Network
             </p>
           </div>
@@ -321,9 +327,9 @@ export function LandingPage() {
           className="relative w-full"
         >
           <div className={`flex items-center gap-3 px-5 py-4 rounded-2xl border transition-all
-            bg-white/[0.03] border-pink-500/30 shadow-[0_0_15px_rgba(236,72,153,0.25)]`}
+            bg-white dark:bg-white/[0.03] border-pink-500/30 shadow-[0_0_15px_rgba(236,72,153,0.25)]`}
           >
-            <svg className="w-5 h-5 text-white/25 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="w-5 h-5 text-gray-600 dark:text-white/25 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
@@ -336,14 +342,14 @@ export function LandingPage() {
               onBlur={() => setTimeout(() => setFocused(false), 160)}
               onKeyDown={handleKey}
               placeholder={!loading ? "Search ingredients, products, or combinations…" : "Loading…"}
-              className="flex-1 bg-transparent text-white placeholder:text-white/25
+              className="flex-1 bg-transparent text-gray-900 dark:text-white placeholder:text-gray-600 dark:text-white/25
                 outline-none text-base"
               autoFocus
             />
             {query && (
               <button
                 onClick={() => { setQuery(""); setSuggestions([]); inputRef.current?.focus(); }}
-                className="text-white/25 hover:text-white/60 transition-colors text-sm leading-none"
+                className="text-gray-600 dark:text-white/25 hover:text-gray-600 dark:text-white/60 transition-colors text-sm leading-none"
               >✕</button>
             )}
           </div>
@@ -357,18 +363,18 @@ export function LandingPage() {
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.12 }}
                 className="absolute top-full left-0 right-0 mt-2 z-50
-                  bg-[#0c0c1e] border border-white/10 rounded-2xl overflow-hidden shadow-2xl
+                  bg-gray-100 dark:bg-[#0c0c1e] border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-2xl
                   max-h-96 overflow-y-auto"
               >
                 {loading && !suggestions.length ? (
-                  <div className="px-5 py-4 text-white/40 text-sm">Loading…</div>
+                  <div className="px-5 py-4 text-gray-600 dark:text-white/40 text-sm">Loading…</div>
                 ) : suggestions.length === 0 ? (
-                  <div className="px-5 py-4 text-white/40 text-sm">No results found</div>
+                  <div className="px-5 py-4 text-gray-600 dark:text-white/40 text-sm">No results found</div>
                 ) : (
                   <>
                     {/* Section header if we have ingredients */}
                     {suggestions.some(s => s.kind === 'ingredient') && (
-                      <div className="px-5 py-2 text-xs text-white/30 uppercase tracking-wider border-b border-white/5">
+                      <div className="px-5 py-2 text-xs text-gray-600 dark:text-white/30 uppercase tracking-wider border-b border-gray-200 dark:border-white/5">
                         Ingredients
                       </div>
                     )}
@@ -383,11 +389,11 @@ export function LandingPage() {
                           style={isChild ? { paddingLeft: '3rem' } : undefined}
                           className={`w-full flex items-center gap-4 px-5 py-3.5
                             text-left transition-colors
-                            ${i === activeIdx ? "bg-white/8" : "hover:bg-white/5"}
-                            border-b border-white/5`}
+                            ${i === activeIdx ? "bg-white/8" : "hover:bg-white dark:bg-white/5"}
+                            border-b border-gray-200 dark:border-white/5`}
                         >
                           {isChild && (
-                            <span className="shrink-0 text-white/20 text-xs">└</span>
+                            <span className="shrink-0 text-gray-600 dark:text-white/20 text-xs">└</span>
                           )}
                           <span className={`shrink-0 text-xs font-mono px-1.5 py-0.5 rounded border ${
                             ing.kind === 'IN'  ? 'bg-violet-500/15 text-violet-300 border-violet-500/20' :
@@ -397,11 +403,11 @@ export function LandingPage() {
                             {ing.kind}
                           </span>
                           <span className={`text-sm font-medium capitalize flex-1 ${
-                            isChild ? 'text-white/60' : 'text-white'
+                            isChild ? 'text-gray-600 dark:text-white/60' : 'text-gray-900 dark:text-white'
                           }`}>
                             {ing.name}
                           </span>
-                          <span className="text-white/20 text-xs shrink-0">
+                          <span className="text-gray-600 dark:text-white/20 text-xs shrink-0">
                             View pricing →
                           </span>
                         </button>
@@ -410,7 +416,7 @@ export function LandingPage() {
                     
                     {/* Section header if we have products */}
                     {suggestions.some(s => s.kind === 'product') && (
-                      <div className="px-5 py-2 text-xs text-white/30 uppercase tracking-wider border-b border-white/5">
+                      <div className="px-5 py-2 text-xs text-gray-600 dark:text-white/30 uppercase tracking-wider border-b border-gray-200 dark:border-white/5">
                         Products
                       </div>
                     )}
@@ -423,16 +429,16 @@ export function LandingPage() {
                           onMouseDown={() => handleSelect(result)}
                           className={`w-full flex items-center gap-4 px-5 py-3.5
                             text-left transition-colors
-                            ${actualIndex === activeIdx ? "bg-white/8" : "hover:bg-white/5"}
-                            border-b border-white/5`}
+                            ${actualIndex === activeIdx ? "bg-white/8" : "hover:bg-white dark:bg-white/5"}
+                            border-b border-gray-200 dark:border-white/5`}
                         >
                           <span className="shrink-0 text-xs font-mono px-1.5 py-0.5 rounded border bg-amber-500/15 text-amber-300 border-amber-500/20">
                             {prod.type}
                           </span>
-                          <span className="text-white text-sm font-medium capitalize flex-1">
+                          <span className="text-gray-900 dark:text-white text-sm font-medium capitalize flex-1">
                             {prod.name}
                           </span>
-                          <span className="text-white/20 text-xs shrink-0">
+                          <span className="text-gray-600 dark:text-white/20 text-xs shrink-0">
                             View product →
                           </span>
                         </button>

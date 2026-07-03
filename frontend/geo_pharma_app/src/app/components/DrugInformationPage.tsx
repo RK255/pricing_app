@@ -685,12 +685,12 @@ function PriceCard({ flag, label, countryTag, value, unit, qty, badge, accent, a
 
   return (
     <div
-      className="rounded-lg p-1.5 h-36 flex flex-col bg-[#0a0a14] border border-gray-800 transition-all duration-200 hover:border-gray-700 overflow-hidden"
+      className="rounded-2xl p-1.5 min-h-36 flex flex-col bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 shadow-lg shadow-black/10 dark:shadow-black/20 transition-all duration-200 hover:border-violet-500/30"
       style={{ borderLeft: `2px solid ${accent}` }}
     >
       {/* Header: flag + label + country dot */}
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1 text-[11px] font-medium text-gray-400 leading-tight">
+        <div className="flex items-center gap-1 text-[11px] font-medium text-gray-600 dark:text-gray-400 leading-tight">
           <span className="text-xs">{flag}</span>
           <span>{label}</span>
         </div>
@@ -704,7 +704,7 @@ function PriceCard({ flag, label, countryTag, value, unit, qty, badge, accent, a
       {value != null ? (
         <>
           {/* Total price in display currency */}
-          <div className="text-lg font-bold text-gray-100 leading-tight">
+          <div className="text-lg font-bold text-gray-900 dark:text-gray-100 leading-tight">
             {fmtPriceCurrency(displayTotal, displayCurrency)}
             <span className="text-[10px] text-gray-500 font-normal ml-1">{displayCurrency}</span>
           </div>
@@ -739,7 +739,7 @@ function PriceCard({ flag, label, countryTag, value, unit, qty, badge, accent, a
           {allPrices && allPrices.length > 1 && (
             <button
               onClick={() => setExpanded(e => !e)}
-              className="mt-0 flex items-center gap-1 text-[11px] self-start hover:opacity-80 transition-opacity text-gray-400"
+              className="mt-0 flex items-center gap-1 text-[11px] self-start hover:opacity-80 transition-opacity text-gray-600 dark:text-gray-400"
             >
               {expanded ? 'Hide' : `Compare all ${allPrices.length} sources`}
               <span className="text-[9px]">{expanded ? '▲' : '▼'}</span>
@@ -747,13 +747,13 @@ function PriceCard({ flag, label, countryTag, value, unit, qty, badge, accent, a
           )}
 
           {expanded && allPrices && (
-            <div className="mt-0.5 pt-1 space-y-0.5 border-t border-gray-800">
+            <div className="mt-0.5 pt-1 space-y-0.5 border-t border-gray-200 dark:border-gray-800">
               {allPrices.map((p, i) => {
                 const convertedTotal = convertFromCad(p.total, displayCurrency, exchangeRates);
                 const convertedUnitPrice = convertFromCad(p.unitPrice, displayCurrency, exchangeRates);
                 return (
                 <div key={p.source} className="flex justify-between items-start text-[11px]">
-                  <span className={i === 0 ? 'text-gray-300' : 'text-gray-500'}>
+                  <span className={i === 0 ? 'text-gray-700 dark:text-gray-300' : 'text-gray-500'}>
                     {p.source}
                     {i === 0 && (
                       <span
@@ -765,7 +765,7 @@ function PriceCard({ flag, label, countryTag, value, unit, qty, badge, accent, a
                     )}
                   </span>
                   <div className="text-right">
-                    <div className={i === 0 ? 'text-gray-300 font-semibold' : 'text-gray-500'}>
+                    <div className={i === 0 ? 'text-gray-700 dark:text-gray-300 font-semibold' : 'text-gray-500'}>
                       {fmtPriceCurrency(convertedTotal, displayCurrency)}
                     </div>
                     <div className="text-gray-600">{fmtPriceCurrency(convertedUnitPrice, displayCurrency)}/unit</div>
@@ -1188,20 +1188,20 @@ export default function DrugInformationPage() {
 
   // ── Render ───────────────────────────────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-[#05050f] text-gray-100">
+    <div className="min-h-screen bg-gray-50 dark:bg-[#05050f] text-gray-100">
       <Header />
 
-      <div className="max-w-[1400px] mx-auto px-2 py-4">
+      <div className="max-w-[1400px] mx-auto px-4 py-4">
         {/* Page header — matches Top 300 Coverage header style */}
         <div className="mb-6 px-6">
-          <h1 className="text-3xl font-bold text-white mb-2">Drug Information</h1>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Drug Information</h1>
         </div>
 
         {/* Unified Search Box */}
         <div className="relative mb-4" ref={unifiedDropRef}>
           <div className="relative">
-            <div className="flex items-center gap-3 px-4 py-3 rounded-xl border border-pink-500/30 bg-white/[0.03] shadow-[0_0_15px_rgba(236,72,153,0.25)] transition-all">
-              <svg className="w-5 h-5 text-white/25 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="flex items-center gap-3 px-5 py-4 rounded-2xl border border-pink-500/30 bg-white dark:bg-white/[0.03] shadow-[0_0_15px_rgba(236,72,153,0.25)] transition-all">
+              <svg className="w-5 h-5 text-gray-600 dark:text-white/25 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2}
                   d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
@@ -1212,12 +1212,12 @@ export default function DrugInformationPage() {
                 onFocus={() => setShowUnifiedDrop(true)}
                 onKeyDown={handleSearchKey}
                 placeholder={ingLoading || indexLoading ? "Loading..." : "Search drugs by name or ingredient..."}
-                className="flex-1 bg-transparent text-white placeholder:text-white/25 outline-none text-sm"
+                className="flex-1 bg-transparent text-gray-900 dark:text-white placeholder:text-gray-600 dark:text-white/25 outline-none text-sm"
               />
               {unifiedSearch && (
                 <button
                   onClick={() => { setUnifiedSearch(''); setShowUnifiedDrop(false); }}
-                  className="text-white/25 hover:text-white/60 transition-colors text-sm"
+                  className="text-gray-600 dark:text-white/25 hover:text-gray-600 dark:text-white/60 transition-colors text-sm"
                 >✕</button>
               )}
             </div>
@@ -1225,16 +1225,16 @@ export default function DrugInformationPage() {
 
           {/* Autocomplete Dropdown */}
           {showUnifiedDrop && unifiedSearch.trim() && (
-            <div className="absolute z-50 w-full mt-1 bg-[#0c0c1e] border border-white/10 rounded-xl shadow-2xl max-h-96 overflow-y-auto">
+            <div className="absolute z-50 w-full mt-1 bg-gray-100 dark:bg-[#0c0c1e] border border-gray-200 dark:border-gray-800 rounded-2xl shadow-xl shadow-black/10 dark:shadow-black/30 max-h-96 overflow-y-auto">
               {unifiedSearchResults.length === 0 ? (
-                <div className="px-5 py-4 text-white/40 text-sm">
+                <div className="px-5 py-4 text-gray-500 text-sm">
                   {ingLoading ? 'Loading ingredients...' : 'No results found'}
                 </div>
               ) : (
                 <>
                   {/* Ingredients section */}
                   {unifiedSearchResults.some(r => r.kind === 'ingredient') && (
-                    <div className="px-5 py-2 text-xs text-white/30 uppercase tracking-wider border-b border-white/5 sticky top-0 bg-[#0c0c1e]">
+                    <div className="px-5 py-2 text-xs text-gray-500 uppercase tracking-wider border-b border-gray-200 dark:border-gray-800/50 sticky top-0 bg-gray-100 dark:bg-[#0c0c1e]">
                       Ingredients
                     </div>
                   )}
@@ -1253,25 +1253,25 @@ export default function DrugInformationPage() {
                       <button
                         key={`ing-${ing.id}-${i}`}
                         onMouseDown={() => handleIngredientSelect(ing)}
-                        className={`w-full flex items-center gap-3 px-5 py-3 text-left transition-colors border-b border-white/5
-                          ${i === activeSearchIdx ? 'bg-white/8' : 'hover:bg-white/5'}`}
+                        className={`w-full flex items-center gap-3 px-5 py-3 text-left transition-colors border-b border-gray-200 dark:border-gray-800/50
+                          ${i === activeSearchIdx ? 'bg-white/8' : 'hover:bg-white dark:bg-white/5'}`}
                         style={isChild ? { paddingLeft: '3.5rem' } : undefined}
                       >
-                        {isChild && <span className="shrink-0 text-white/20 text-xs">└</span>}
+                        {isChild && <span className="shrink-0 text-gray-600 dark:text-white/20 text-xs">└</span>}
                         <span className={`shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded border ${kindBadge}`}>
                           {ing.kind}
                         </span>
-                        <span className={`text-sm font-medium capitalize flex-1 ${isChild ? 'text-white/60' : 'text-white'}`}>
+                        <span className={`text-sm font-medium capitalize flex-1 ${isChild ? 'text-gray-600 dark:text-white/60' : 'text-gray-900 dark:text-white'}`}>
                           {ing.name}
                         </span>
-                        <span className="text-white/20 text-xs shrink-0">View products →</span>
+                        <span className="text-gray-600 dark:text-white/20 text-xs shrink-0">View products →</span>
                       </button>
                     );
                   })}
 
                   {/* Products section */}
                   {unifiedSearchResults.some(r => r.kind === 'product') && (
-                    <div className="px-5 py-2 text-xs text-white/30 uppercase tracking-wider border-b border-white/5 sticky top-0 bg-[#0c0c1e]">
+                    <div className="px-5 py-2 text-xs text-gray-500 uppercase tracking-wider border-b border-gray-200 dark:border-gray-800/50 sticky top-0 bg-gray-100 dark:bg-[#0c0c1e]">
                       Products
                     </div>
                   )}
@@ -1288,16 +1288,16 @@ export default function DrugInformationPage() {
                       <button
                         key={`prod-${prod.id}-${i}`}
                         onMouseDown={() => handleProductSearchSelect(prod)}
-                        className={`w-full flex items-center gap-3 px-5 py-3 text-left transition-colors border-b border-white/5
-                          ${i === activeSearchIdx ? 'bg-white/8' : 'hover:bg-white/5'}`}
+                        className={`w-full flex items-center gap-3 px-5 py-3 text-left transition-colors border-b border-gray-200 dark:border-gray-800/50
+                          ${i === activeSearchIdx ? 'bg-white/8' : 'hover:bg-white dark:bg-white/5'}`}
                       >
                         <span className={`shrink-0 text-[10px] font-mono px-1.5 py-0.5 rounded border ${badgeClass}`}>
                           {badgeLabel}
                         </span>
-                        <span className="text-white text-sm font-medium flex-1">
+                        <span className="text-gray-900 dark:text-white text-sm font-medium flex-1">
                           {prod.name}
                         </span>
-                        <span className="text-white/20 text-xs shrink-0">View details →</span>
+                        <span className="text-gray-600 dark:text-white/20 text-xs shrink-0">View details →</span>
                       </button>
                     );
                   })}
@@ -1319,19 +1319,19 @@ export default function DrugInformationPage() {
             <span className="text-gray-600">›</span>
             <button
               onClick={handleBreadcrumbIngClick}
-              className={`transition-colors capitalize ${selProd ? 'text-violet-400 hover:text-violet-300' : 'text-white'}`}
+              className={`transition-colors capitalize ${selProd ? 'text-violet-400 hover:text-violet-300' : 'text-gray-900 dark:text-white'}`}
             >
               {selIng.name}
             </button>
             {selProd && (
               <>
                 <span className="text-gray-600">›</span>
-                <span className="text-white/80 truncate max-w-[400px]">{selProd.name}</span>
+                <span className="text-gray-600 dark:text-white/80 truncate max-w-[400px]">{selProd.name}</span>
               </>
             )}
             <button
               onClick={handleClearSelection}
-              className="ml-auto text-gray-500 hover:text-gray-300 text-xs"
+              className="ml-auto text-gray-500 hover:text-gray-700 dark:text-gray-300 text-xs"
             >
               ✕ Clear
             </button>
@@ -1347,10 +1347,10 @@ export default function DrugInformationPage() {
               </div>
             ) : filteredProducts.length > 0 ? (
               <>
-                <h2 className="text-sm font-semibold text-gray-400 uppercase mb-3">
+                <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-3">
                   Select a product ({filteredProducts.length})
                 </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {filteredProducts.map(p => {
                     const indexEntry = ndcIndex?.products[p.id];
                     const isSCD = p.type === 'SCD';
@@ -1363,10 +1363,10 @@ export default function DrugInformationPage() {
                       <button
                         key={p.id}
                         onClick={() => handleProductCardSelect(p.id)}
-                        className="text-left p-4 rounded-xl border border-gray-700/50 bg-[#0a0a14] hover:border-violet-500/40 hover:bg-violet-500/5 transition-all group"
+                        className="text-left p-4 rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-[#0a0a14] hover:border-violet-500/30 hover:bg-violet-500/5 transition-all group shadow-lg shadow-black/10 dark:shadow-black/20"
                       >
                         <div className="flex items-start justify-between gap-2 mb-2">
-                          <span className="text-sm text-white/90 font-medium leading-snug flex-1">
+                          <span className="text-sm text-gray-600 dark:text-white/90 font-medium leading-snug flex-1">
                             {p.name}
                           </span>
                         </div>
@@ -1391,7 +1391,7 @@ export default function DrugInformationPage() {
                 </div>
               </>
             ) : (
-              <div className="py-12 text-center text-gray-600 border border-dashed border-gray-700 rounded-lg">
+              <div className="py-12 text-center text-gray-600 border border-dashed border-gray-200 dark:border-gray-800 rounded-2xl">
                 <p className="text-sm">No products with NDC/DIN data found for this ingredient</p>
               </div>
             )}
@@ -1405,7 +1405,7 @@ export default function DrugInformationPage() {
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setSideDrawerOpen(!sideDrawerOpen)}
-                className="inline-flex items-center gap-2 py-1.5 px-4 text-sm font-medium text-gray-300 hover:text-white bg-transparent hover:bg-white/[0.03] border border-pink-500/20 rounded-full shadow-[0_0_15px_rgba(236,72,153,0.25)] transition-all"
+                className="inline-flex items-center gap-2 py-1.5 px-4 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white bg-transparent hover:bg-white dark:bg-white/[0.03] border border-pink-500/20 rounded-full shadow-[0_0_15px_rgba(236,72,153,0.25)] transition-all"
               >
                 <svg
                   className={`w-4 h-4 text-pink-400/80 transition-transform duration-200 ${sideDrawerOpen ? 'rotate-90' : ''}`}
@@ -1435,7 +1435,7 @@ export default function DrugInformationPage() {
                       max={1000}
                       value={qty}
                       onChange={e => setQty(Math.max(1, Math.min(1000, parseInt(e.target.value) || 1)))}
-                      className="w-20 bg-[#0a0a14] border border-gray-800 rounded-md px-2 py-1 text-sm text-white focus:border-gray-600 focus:outline-none"
+                      className="w-20 bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-lg px-2 py-1 text-sm text-gray-900 dark:text-white focus:border-gray-600 focus:outline-none"
                     />
                     <span className="text-xs text-gray-600">units · calculates total cost</span>
                   </div>
@@ -1492,118 +1492,118 @@ export default function DrugInformationPage() {
                       exchangeRates={getExchangeRates(coverageData)}
                       valueCurrency="CAD"
                     />
-                    {/* Mexico — only show if MX pricing data exists for this product */}
-                    {mxPriceData && (
-                      <PriceCard
-                        flag="🇲🇽"
-                        label="Mexico Pricing"
-                        countryTag="MX"
-                        accent="#34d399"
-                        badge={mxPriceData.source}
-                        value={mxPriceData.unitUsd * qty + DISPENSING_FEE}
-                        unit={mxPriceData.unitUsd}
-                        qty={qty}
-                        nativePrice={mxPriceData.unitMxn}
-                        nativeCurrency="MXN"
-                        nativeLabel={`MX$${mxPriceData.unitMxn.toFixed(2)}/unit native`}
-                        displayCurrency={displayCurrency}
-                        exchangeRates={getExchangeRates(coverageData)}
-                        valueCurrency="USD"
-                      />
-                    )}
+                    {/* Mexico — always show, even when no MX pricing data */}
+                    <PriceCard
+                      flag="🇲🇽"
+                      label="Mexico Pricing"
+                      countryTag="MX"
+                      accent="#34d399"
+                      badge={mxPriceData?.source}
+                      value={mxPriceData ? mxPriceData.unitUsd * qty + DISPENSING_FEE : null}
+                      unit={mxPriceData ? mxPriceData.unitUsd : null}
+                      qty={qty}
+                      nativePrice={mxPriceData?.unitMxn}
+                      nativeCurrency="MXN"
+                      nativeLabel={mxPriceData ? `MX$${mxPriceData.unitMxn.toFixed(2)}/unit native` : undefined}
+                      displayCurrency={displayCurrency}
+                      exchangeRates={getExchangeRates(coverageData)}
+                      valueCurrency="USD"
+                    />
                   </div>
 
-                  {/* NDC + DIN Tables — right block, side by side, ~2/3 width */}
-                  {(ndcs.length > 0 || dins.length > 0) && (
-                    <div className="flex gap-2 xl:flex-[2] xl:min-w-0">
-                      {/* NDC Table — half of the right block */}
-                      {ndcs.length > 0 && (
-                        <div className="bg-[#0a0a14] border border-gray-800 rounded-lg overflow-hidden flex-1 xl:min-w-0">
-                          <div className="px-2 py-1.5 border-b border-gray-800 bg-gray-900/30">
-                            <h3 className="text-[10px] font-semibold text-gray-400 uppercase">
-                              🇺🇸 NDCs ({ndcs.length})
-                            </h3>
-                          </div>
-                          <div className="max-h-48 overflow-y-auto">
-                            <table className="w-full text-xs">
-                              <thead className="bg-gray-900/20 text-gray-500">
-                                <tr>
-                                  <th className="text-left px-2 py-1">NDC</th>
-                                  <th className="text-left px-2 py-1">Mfr</th>
+                  {/* NDC + DIN Tables — right block, side by side, ~2/3 width — always show both */}
+                  <div className="flex gap-2 xl:flex-[2] xl:min-w-0">
+                    {/* NDC Table — half of the right block */}
+                    <div className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden flex-1 xl:min-w-0 max-h-56 shadow-lg shadow-black/10 dark:shadow-black/20 flex flex-col">
+                      <div className="px-2 py-1.5 border-b border-gray-200 dark:border-gray-800 bg-gray-900/30 shrink-0">
+                        <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                          🇺🇸 NDCs ({ndcs.length})
+                        </h3>
+                      </div>
+                      <div className="max-h-44 overflow-y-auto flex-1">
+                        {ndcs.length > 0 ? (
+                          <table className="w-full text-xs">
+                            <thead className="bg-gray-900/20 text-gray-500">
+                              <tr>
+                                <th className="text-left px-2 py-1">NDC</th>
+                                <th className="text-left px-2 py-1">Mfr</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-gray-800">
+                              {ndcs.map((ndc, idx) => (
+                                <tr key={ndc.id} className={idx % 2 === 0 ? 'bg-gray-50 dark:bg-[#0a0a14]' : 'bg-gray-900/10'}>
+                                  <td className="px-2 py-1.5 text-gray-700 dark:text-gray-300 font-mono text-[10px]">{ndc.name}</td>
+                                  <td className="px-2 py-1.5 text-gray-600 dark:text-gray-400 text-[10px] whitespace-normal break-words">
+                                    {ndc.manufacturer || '—'}
+                                  </td>
                                 </tr>
-                              </thead>
-                              <tbody className="divide-y divide-gray-800">
-                                {ndcs.map((ndc, idx) => (
-                                  <tr key={ndc.id} className={idx % 2 === 0 ? 'bg-[#0a0a14]' : 'bg-gray-900/10'}>
-                                    <td className="px-2 py-1.5 text-gray-300 font-mono text-[10px]">{ndc.name}</td>
-                                    <td className="px-2 py-1.5 text-gray-400 text-[10px] whitespace-normal break-words">
-                                      {ndc.manufacturer || '—'}
-                                    </td>
-                                  </tr>
-                                ))}
-                              </tbody>
-                            </table>
-                          </div>
-                        </div>
-                      )}
-
-                      {/* DIN Table — half of the right block */}
-                      {dins.length > 0 && (
-                        <div className="bg-[#0a0a14] border border-gray-800 rounded-lg overflow-hidden flex-1 xl:min-w-0">
-                          <div className="px-2 py-1.5 border-b border-gray-800 bg-gray-900/30">
-                            <h3 className="text-[10px] font-semibold text-gray-400 uppercase">
-                              🇨🇦 DINs ({dins.length})
-                            </h3>
-                          </div>
-                          <div className="max-h-48 overflow-y-auto">
-                            <table className="w-full text-xs">
-                              <thead className="bg-gray-900/20 text-gray-500">
-                                <tr>
-                                  <th className="text-left px-2 py-1">DIN</th>
-                                  <th className="text-left px-2 py-1">Mfr</th>
-                                </tr>
-                              </thead>
-                              <tbody className="divide-y divide-gray-800">
-                                {dins.map((din, idx) => (
-                                  <tr key={din.id} className={idx % 2 === 0 ? 'bg-[#0a0a14]' : 'bg-gray-900/10'}>
-                                    <td className="px-2 py-1.5 text-gray-300 font-mono text-[10px]">{din.dinNumber}</td>
-                                    <td className="px-2 py-1.5 text-gray-400 text-[10px] whitespace-normal break-words">
-                                      {din.labeler || '—'}
-                                    </td>
-                                  </tr>
-                                ))}
-                              </tbody>
-                            </table>
-                          </div>
-                        </div>
-                      )}
+                              ))}
+                            </tbody>
+                          </table>
+                        ) : (
+                          <div className="flex items-center justify-center h-full p-4 text-xs text-gray-600">No data available</div>
+                        )}
+                      </div>
                     </div>
-                  )}
+
+                    {/* DIN Table — half of the right block */}
+                    <div className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden flex-1 xl:min-w-0 max-h-56 shadow-lg shadow-black/10 dark:shadow-black/20 flex flex-col">
+                      <div className="px-2 py-1.5 border-b border-gray-200 dark:border-gray-800 bg-gray-900/30 shrink-0">
+                        <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                          🇨🇦 DINs ({dins.length})
+                        </h3>
+                      </div>
+                      <div className="max-h-44 overflow-y-auto flex-1">
+                        {dins.length > 0 ? (
+                          <table className="w-full text-xs">
+                            <thead className="bg-gray-900/20 text-gray-500">
+                              <tr>
+                                <th className="text-left px-2 py-1">DIN</th>
+                                <th className="text-left px-2 py-1">Mfr</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-gray-800">
+                              {dins.map((din, idx) => (
+                                <tr key={din.id} className={idx % 2 === 0 ? 'bg-gray-50 dark:bg-[#0a0a14]' : 'bg-gray-900/10'}>
+                                  <td className="px-2 py-1.5 text-gray-700 dark:text-gray-300 font-mono text-[10px]">{din.dinNumber}</td>
+                                  <td className="px-2 py-1.5 text-gray-600 dark:text-gray-400 text-[10px] whitespace-normal break-words">
+                                    {din.labeler || '—'}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        ) : (
+                          <div className="flex items-center justify-center h-full p-4 text-xs text-gray-600">No data available</div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
                 {/* Provenance Toggle */}
                 {bestNdc?.setId && (
                   <button
                     onClick={() => setShowProvenance(!showProvenance)}
-                    className="text-xs text-gray-500 hover:text-gray-300 transition-colors py-1"
+                    className="text-xs text-gray-500 hover:text-gray-700 dark:text-gray-300 transition-colors py-1"
                   >
                     {showProvenance ? '− Hide' : '+ Show'} Provenance & Identifiers
                   </button>
                 )}
 
                 {showProvenance && bestNdc?.setId && (
-                  <div className="bg-[#0a0a14] border border-gray-800 rounded-lg p-4 space-y-2">
+                  <div className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl p-4 space-y-2 shadow-lg shadow-black/10 dark:shadow-black/20">
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-500">Set ID</span>
-                      <span className="text-gray-300 font-mono text-xs">{bestNdc.setId}</span>
+                      <span className="text-gray-700 dark:text-gray-300 font-mono text-xs">{bestNdc.setId}</span>
                     </div>
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-500">NDC</span>
-                      <span className="text-gray-300 font-mono text-xs">{bestNdc.name}</span>
+                      <span className="text-gray-700 dark:text-gray-300 font-mono text-xs">{bestNdc.name}</span>
                     </div>
                     <div className="flex justify-between text-sm">
                       <span className="text-gray-500">Product</span>
-                      <span className="text-gray-300 text-xs text-right">{selProd.name}</span>
+                      <span className="text-gray-700 dark:text-gray-300 text-xs text-right">{selProd.name}</span>
                     </div>
                   </div>
                 )}
@@ -1613,11 +1613,11 @@ export default function DrugInformationPage() {
             {/* Package Insert */}
             <div>
               {pkgData ? (
-                <div className="bg-[#0a0a14] border border-gray-800 rounded-lg overflow-hidden h-[750px] flex">
+                <div className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden h-[750px] flex shadow-lg shadow-black/10 dark:shadow-black/20">
                   {/* Sections List */}
-                  <div className="w-1/3 border-r border-gray-800 overflow-y-auto">
-                    <div className="p-3 border-b border-gray-800 bg-gray-900/30">
-                      <h3 className="text-sm font-semibold text-gray-300">
+                  <div className="w-1/3 border-r border-gray-200 dark:border-gray-800 overflow-y-auto">
+                    <div className="p-3 border-b border-gray-200 dark:border-gray-800 bg-gray-900/30">
+                      <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300">
                         {sections.length} Sections
                       </h3>
                     </div>
@@ -1629,7 +1629,7 @@ export default function DrugInformationPage() {
                           className={`w-full text-left px-3 py-2 text-xs transition-colors ${
                             activeSection === idx
                               ? 'bg-violet-500/10 text-violet-300 border-l-2 border-violet-500'
-                              : 'text-gray-400 hover:bg-gray-800 hover:text-gray-200'
+                              : 'text-gray-600 dark:text-gray-400 hover:bg-gray-800 hover:text-gray-200'
                           }`}
                         >
                           {sec.section_title || sec.title || `Section ${idx + 1}`}
@@ -1640,13 +1640,13 @@ export default function DrugInformationPage() {
 
                   {/* Content Viewer */}
                   <div className="w-2/3 flex flex-col">
-                    <div className="p-3 border-b border-gray-800 bg-gray-900/30 flex justify-between items-center">
-                      <h3 className="text-sm font-semibold text-gray-300 truncate">
+                    <div className="p-3 border-b border-gray-200 dark:border-gray-800 bg-gray-900/30 flex justify-between items-center">
+                      <h3 className="text-sm font-semibold text-gray-700 dark:text-gray-300 truncate">
                         {curSec?.section_title || curSec?.title || 'Section Content'}
                       </h3>
                     </div>
                     <div className="flex-1 overflow-y-auto p-4">
-                      <pre className="text-xs text-gray-300 whitespace-pre-wrap font-mono leading-relaxed">
+                      <pre className="text-xs text-gray-700 dark:text-gray-300 whitespace-pre-wrap font-mono leading-relaxed">
                         {curContent || 'No content available for this section.'}
                       </pre>
                     </div>
@@ -1657,7 +1657,7 @@ export default function DrugInformationPage() {
                   <div className="animate-pulse">Loading package insert...</div>
                 </div>
               ) : (
-                <div className="h-[400px] flex flex-col items-center justify-center text-gray-600 border border-dashed border-gray-800 rounded-lg">
+                <div className="h-[400px] flex flex-col items-center justify-center text-gray-600 border border-dashed border-gray-200 dark:border-gray-800 rounded-2xl">
                   <svg
                     className="w-12 h-12 mb-3 opacity-50"
                     fill="none"

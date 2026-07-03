@@ -1,7 +1,6 @@
 import { motion } from "motion/react";
-import { ArrowLeft, ChevronDown, ChevronRight } from "lucide-react";
-import { useNavigate } from "react-router";
-import { useState } from "react";
+import { ChevronDown, ChevronRight } from "lucide-react";
+import { useState, Fragment } from "react";
 import { Header } from "./Header";
 
 interface Entity {
@@ -590,7 +589,6 @@ const layerColors: Record<number, string> = {
 };
 
 export function OntologyView() {
-  const navigate = useNavigate();
   const [expandedLayers, setExpandedLayers] = useState<Set<string>>(new Set());
   const [expandedEntities, setExpandedEntities] = useState<Set<string>>(new Set());
 
@@ -609,7 +607,7 @@ export function OntologyView() {
   };
 
   return (
-    <div className="min-h-screen bg-[#05050f] text-gray-100 relative overflow-hidden">
+    <div className="min-h-screen bg-gray-50 dark:bg-[#05050f] text-gray-100 relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/3 right-1/3 w-[600px] h-[600px] bg-cyan-500/5 rounded-full blur-3xl" />
         <div className="absolute bottom-1/3 left-1/3 w-[500px] h-[500px] bg-violet-500/5 rounded-full blur-3xl" />
@@ -618,29 +616,26 @@ export function OntologyView() {
       <Header />
 
       <div className="relative max-w-5xl mx-auto px-4 py-8">
-        <motion.button
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          onClick={() => navigate("/")}
-          className="mb-6 flex items-center gap-2 text-violet-400 hover:text-violet-300 transition-colors text-sm"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Explorer
-        </motion.button>
-
-        <div className="space-y-12">
+        <div className="space-y-8">
           {ontologySections.map((section, sectionIdx) => (
-            <motion.div
-              key={section.id}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: sectionIdx * 0.1 }}
-            >
+            <Fragment key={section.id}>
+              {/* "Expansions" group label before bounty 3 (section index 3) */}
+              {sectionIdx === 3 && (
+                <div className="pt-6">
+                  <h2 className="text-2xl font-bold text-violet-300 uppercase tracking-wider">Expansions</h2>
+                  <div className="mt-2 h-px bg-gradient-to-r from-violet-500/40 to-transparent" />
+                </div>
+              )}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: sectionIdx * 0.1 }}
+              >
               <div className="mb-6">
-                <h1 className="text-3xl font-bold text-white mb-2">{section.title}</h1>
-                <p className="text-gray-400 text-sm mb-2">{section.subtitle}</p>
+                <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">{section.title}</h1>
+                <p className="text-gray-600 dark:text-gray-400 text-sm mb-2">{section.subtitle}</p>
                 {section.attachmentPoint && (
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs font-mono">
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs font-mono">
                     <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
                     Attachment Point: {section.attachmentPoint}
                   </div>
@@ -655,20 +650,20 @@ export function OntologyView() {
                   return (
                     <div
                       key={layerKey}
-                      className={`bg-[#0a0a14] border rounded-2xl overflow-hidden ${
+                      className={`bg-gray-50 dark:bg-[#0a0a14] border rounded-2xl overflow-hidden shadow-lg shadow-black/10 dark:shadow-black/20 ${
                         layer.isAttachmentPoint
                           ? "border-pink-500/30 shadow-[0_0_15px_rgba(236,72,153,0.25)]"
                           : layer.isNew
                           ? "border-amber-500/30"
-                          : "border-gray-800"
+                          : "border-gray-200 dark:border-gray-800"
                       }`}
                     >
                       <button
                         onClick={() => toggleLayer(layerKey)}
-                        className="w-full px-6 py-4 flex items-center justify-between hover:bg-white/5 transition-colors"
+                        className="w-full px-6 py-4 flex items-center justify-between hover:bg-white dark:bg-white/5 transition-colors"
                       >
                         <div className="flex items-center gap-4">
-                          <div className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap ${
+                          <div className={`w-20 text-center px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${
                             layer.isNew
                               ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
                               : layerColors[layer.level ?? 0]
@@ -676,7 +671,7 @@ export function OntologyView() {
                             {layer.isNew ? "NEW" : `Layer ${layer.level}`}
                           </div>
                           <div className="text-left">
-                            <h3 className="font-bold text-white">{layer.title}</h3>
+                            <h3 className="text-xl font-semibold text-gray-900 dark:text-white">{layer.title}</h3>
                             <p className="text-sm text-gray-500">{layer.entityCount} entity types</p>
                           </div>
                         </div>
@@ -688,19 +683,19 @@ export function OntologyView() {
                       </button>
 
                       {isLayerExpanded && (
-                        <div className="border-t border-gray-800">
+                        <div className="border-t border-gray-200 dark:border-gray-800">
                           {layer.entities.map((entity, entityIdx) => {
                             const entityKey = `${section.id}-${layerIdx}-${entityIdx}`;
                             const isEntityExpanded = expandedEntities.has(entityKey);
 
                             return (
-                              <div key={entityKey} className="border-b border-gray-800 last:border-b-0">
+                              <div key={entityKey} className="border-b border-gray-200 dark:border-gray-800 last:border-b-0">
                                 <button
                                   onClick={() => toggleEntity(entityKey)}
-                                  className="w-full px-6 py-3 flex items-center justify-between hover:bg-white/5 transition-colors bg-[#05050f]/50"
+                                  className="w-full px-6 py-3 flex items-center justify-between hover:bg-white dark:bg-white/5 transition-colors bg-gray-50 dark:bg-[#05050f]/50"
                                 >
                                   <div className="flex items-center gap-3">
-                                    <span className="font-semibold text-white">{entity.name}</span>
+                                    <span className="font-semibold text-gray-900 dark:text-white">{entity.name}</span>
                                     <span className="text-xs text-gray-500">{entity.propertyCount} properties</span>
                                   </div>
                                   {isEntityExpanded ? (
@@ -718,7 +713,7 @@ export function OntologyView() {
                                           ? "bg-cyan-500/10 text-cyan-300 border border-cyan-500/20"
                                           : entity.note.includes("NEW")
                                           ? "bg-amber-500/10 text-amber-300 border border-amber-500/20"
-                                          : "bg-gray-800/50 text-gray-400"
+                                          : "bg-gray-800/50 text-gray-600 dark:text-gray-400"
                                       }`}>
                                         {entity.note}
                                       </div>
@@ -730,10 +725,10 @@ export function OntologyView() {
                                         return (
                                           <span
                                             key={propIdx}
-                                            className={`px-2 py-1 text-xs rounded border ${
+                                            className={`px-2 py-1 text-xs rounded-full border ${
                                               isNew
                                                 ? "bg-cyan-500/15 text-cyan-300 border-cyan-500/30 font-semibold"
-                                                : "bg-gray-800 text-gray-300 border-gray-700"
+                                                : "bg-gray-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-800"
                                             }`}
                                           >
                                             {prop}{isNew && " ✨"}
@@ -753,6 +748,7 @@ export function OntologyView() {
                 })}
               </div>
             </motion.div>
+            </Fragment>
           ))}
         </div>
       </div>

@@ -18,7 +18,7 @@ interface AppCardProps {
 export function AppCard({ children, className, hover = false, variant = "default" }: AppCardProps) {
   return (
     <div
-      className={`bg-[#0a0a14] border border-gray-800 rounded-2xl ${variantPadding[variant]} ${
+      className={`bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl ${variantPadding[variant]} ${
         hover
           ? "transition-all hover:border-violet-500/30 hover:shadow-lg hover:shadow-violet-500/5"
           : ""

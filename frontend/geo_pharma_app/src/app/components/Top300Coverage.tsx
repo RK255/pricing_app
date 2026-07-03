@@ -281,7 +281,7 @@ function ProductList({ substance, displayCurrency = "USD", exchangeRates, produc
   };
 
   return (
-    <div className="bg-[#05050f] rounded-xl p-4 border border-gray-800/50">
+    <div className="bg-gray-50 dark:bg-[#05050f] rounded-2xl p-4 border border-gray-200 dark:border-gray-800/50 shadow-lg shadow-black/10 dark:shadow-black/20">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {countries.map(({ key, label, color }) => {
           const allProducts = substance.products[key];
@@ -300,7 +300,7 @@ function ProductList({ substance, displayCurrency = "USD", exchangeRates, produc
                 </span>
               </div>
               {cov.has_data && cov.price_range_usd && (
-                <div className="text-xs text-gray-400">
+                <div className="text-xs text-gray-600 dark:text-gray-400">
                   Range: {fmtPrice(toDisplay(cov.price_range_usd[0]), displayCurrency)} – {fmtPrice(toDisplay(cov.price_range_usd[1]), displayCurrency)}
                 </div>
               )}
@@ -321,10 +321,10 @@ function ProductList({ substance, displayCurrency = "USD", exchangeRates, produc
                     return (
                     <div
                       key={`${p.rxcui}-${i}`}
-                      className="flex items-start justify-between gap-2 text-xs bg-[#0a0a14] rounded-lg px-2 py-1.5 border border-gray-800/30"
+                      className="flex items-start justify-between gap-2 text-xs bg-gray-50 dark:bg-[#0a0a14] rounded-lg px-2 py-1.5 border border-gray-200 dark:border-gray-800/30"
                     >
                       <div className="flex-1 min-w-0">
-                        <div className="text-gray-300 truncate" title={p.name}>
+                        <div className="text-gray-700 dark:text-gray-300 truncate" title={p.name}>
                           {p.name}
                         </div>
                         <div className="text-gray-600 text-[10px] mt-0.5">
@@ -357,11 +357,11 @@ function ProductList({ substance, displayCurrency = "USD", exchangeRates, produc
       </div>
 
       {/* Ingredient RxCUIs */}
-      <div className="mt-3 pt-3 border-t border-gray-800/30 flex items-center gap-2 text-xs text-gray-500">
+      <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-800/30 flex items-center gap-2 text-xs text-gray-500">
         <span>Ingredient RxCUIs:</span>
         {substance.ingredient_rxcuis.length > 0 ? (
           substance.ingredient_rxcuis.map((r, i) => (
-            <span key={i} className="font-mono text-violet-400 bg-violet-500/10 px-1.5 py-0.5 rounded">
+            <span key={i} className="font-mono text-violet-400 bg-violet-500/10 px-1.5 py-0.5 rounded-full">
               {r}
             </span>
           ))
@@ -389,9 +389,9 @@ function StatBar({ data }: { data: CoverageData }) {
   ];
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 mb-6">
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-6">
       {stats.map((stat) => (
-        <div key={stat.label} className="bg-[#0a0a14] border border-gray-800 rounded-xl p-4">
+        <div key={stat.label} className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl p-4 shadow-lg shadow-black/10 dark:shadow-black/20">
           <div className="flex items-center gap-2 mb-2">
             <span className="text-lg">{stat.flag}</span>
             <span className="text-xs text-gray-500">{stat.label}</span>
@@ -419,12 +419,12 @@ function HighlightsPanel({ data }: { data: CoverageData }) {
   const s = data.summary;
 
   return (
-    <div className="bg-[#0a0a14] border border-gray-800 rounded-2xl mb-6">
+    <div className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl mb-6 shadow-lg shadow-black/10 dark:shadow-black/20">
       <button
         onClick={() => setOpen(!open)}
         className="w-full px-6 py-4 flex items-center justify-between text-left"
       >
-        <h3 className="text-sm font-semibold text-white">📊 Coverage Highlights & Analysis</h3>
+        <h3 className="text-xl font-semibold text-gray-900 dark:text-white">📊 Coverage Highlights & Analysis</h3>
         {open ? <ChevronUp className="w-4 h-4 text-gray-500" /> : <ChevronDown className="w-4 h-4 text-gray-500" />}
       </button>
       <AnimatePresence>
@@ -444,7 +444,7 @@ function HighlightsPanel({ data }: { data: CoverageData }) {
                 <div className="space-y-1">
                   {s.top_mx_gaps.map((g) => (
                     <div key={g.rank} className="flex items-center justify-between text-xs">
-                      <span className="text-gray-300">
+                      <span className="text-gray-700 dark:text-gray-300">
                         #{g.rank} {g.name}
                       </span>
                       <span className="text-gray-500 font-mono">{fmtRxCount(g.rx_count)} Rx</span>
@@ -461,7 +461,7 @@ function HighlightsPanel({ data }: { data: CoverageData }) {
                 <div className="space-y-1">
                   {s.top_mx_cheapest.map((c) => (
                     <div key={c.rank} className="flex items-center justify-between text-xs">
-                      <span className="text-gray-300">
+                      <span className="text-gray-700 dark:text-gray-300">
                         #{c.rank} {c.name}
                       </span>
                       <span className="text-gray-500 font-mono">
@@ -481,7 +481,7 @@ function HighlightsPanel({ data }: { data: CoverageData }) {
                 <div className="space-y-1">
                   {s.top_mx_most_expensive_vs_us.map((m) => (
                     <div key={m.rank} className="flex items-center justify-between text-xs">
-                      <span className="text-gray-300">
+                      <span className="text-gray-700 dark:text-gray-300">
                         #{m.rank} {m.name}
                       </span>
                       <span className="text-gray-500 font-mono">
@@ -493,8 +493,8 @@ function HighlightsPanel({ data }: { data: CoverageData }) {
               </div>
 
               {/* Methodology */}
-              <div className="pt-4 border-t border-gray-800">
-                <h4 className="text-sm font-medium text-gray-400 mb-2">Methodology</h4>
+              <div className="pt-4 border-t border-gray-200 dark:border-gray-800">
+                <h4 className="text-sm font-medium text-gray-600 dark:text-gray-400 mb-2">Methodology</h4>
                 <div className="text-xs text-gray-500 leading-relaxed space-y-3">
                   <p>
                     The Top 300 most-prescribed substances (by US prescription volume) are filtered to
@@ -621,12 +621,12 @@ export default function Top300Coverage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#05050f]">
+      <div className="min-h-screen bg-gray-50 dark:bg-[#05050f]">
         <Header />
         <div className="max-w-6xl mx-auto px-4 py-20">
           <div className="text-center">
             <div className="inline-block w-8 h-8 border-2 border-violet-500 border-t-transparent rounded-full animate-spin mb-4" />
-            <p className="text-gray-400">Loading Top 300 coverage data...</p>
+            <p className="text-gray-600 dark:text-gray-400">Loading Top 300 coverage data...</p>
           </div>
         </div>
       </div>
@@ -635,12 +635,12 @@ export default function Top300Coverage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-[#05050f]">
+      <div className="min-h-screen bg-gray-50 dark:bg-[#05050f]">
         <Header />
         <div className="max-w-6xl mx-auto px-4 py-20">
-          <div className="bg-red-500/10 border border-red-500/30 rounded-2xl p-6">
+          <div className="bg-red-500/10 border border-red-500/30 rounded-2xl p-6 shadow-lg shadow-black/10 dark:shadow-black/20">
             <h3 className="text-red-400 font-semibold mb-2">Error loading data</h3>
-            <p className="text-gray-400 text-sm">{error}</p>
+            <p className="text-gray-600 dark:text-gray-400 text-sm">{error}</p>
             <p className="text-gray-500 text-xs mt-2">
               Make sure the coverage matrix is available at /data/top_300_coverage.json
             </p>
@@ -672,19 +672,19 @@ export default function Top300Coverage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#05050f]">
+    <div className="min-h-screen bg-gray-50 dark:bg-[#05050f]">
       <Header />
       <div className="relative max-w-7xl mx-auto px-4 py-8">
         {/* Title */}
         <div className="mb-6">
-          <h1 className="text-3xl font-bold text-white mb-2">Top 300 Substances Coverage Analysis</h1>
-          <p className="text-gray-400">
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Top 300 Substances Coverage Analysis</h1>
+          <p className="text-gray-600 dark:text-gray-400">
             A cross-border pharmaceutical price comparison tool analyzing addressable prescription drugs across US 🇺🇸, Canadian 🇨🇦, and Mexican 🇲🇽 product markets.
           </p>
         </div>
 
         {/* Tab buttons */}
-        <div className="flex gap-2 mb-6 bg-[#0a0a14] p-1 rounded-xl border border-gray-800 w-fit">
+        <div className="flex gap-2 mb-6 bg-gray-50 dark:bg-[#0a0a14] p-1 rounded-2xl border border-gray-200 dark:border-gray-800 w-fit shadow-lg shadow-black/10 dark:shadow-black/20">
           {([["coverage", "Coverage Analysis"], ["market", "Market Cross-Section"]] as const).map(([key, label]) => (
             <button
               key={key}
@@ -692,7 +692,7 @@ export default function Top300Coverage() {
               className={`px-6 py-2 rounded-lg text-sm font-medium transition-all ${
                 activeTab === key
                   ? "bg-violet-500 text-white"
-                  : "text-gray-400 hover:text-white"
+                  : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
               }`}
             >
               {label}
@@ -711,10 +711,10 @@ export default function Top300Coverage() {
         <HighlightsPanel data={data} />
 
         {/* Controls */}
-        <div className="bg-[#0a0a14] border border-gray-800 rounded-2xl p-4 mb-4">
+        <div className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl p-4 mb-4 shadow-lg shadow-black/10 dark:shadow-black/20">
           <div className="flex flex-wrap items-center gap-3 mb-3">
             {/* Filter buttons */}
-            <div className="flex gap-1 bg-[#05050f] p-1 rounded-xl border border-gray-800">
+            <div className="flex gap-1 bg-gray-50 dark:bg-[#05050f] p-1 rounded-2xl border border-gray-200 dark:border-gray-800">
               {filterButtons.map((f) => (
                 <button
                   key={f.key}
@@ -722,7 +722,7 @@ export default function Top300Coverage() {
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                     filter === f.key
                       ? "bg-violet-500 text-white"
-                      : "text-gray-400 hover:text-white"
+                      : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
                   }`}
                 >
                   {f.label} <span className="opacity-60">({f.count})</span>
@@ -733,7 +733,7 @@ export default function Top300Coverage() {
             {/* Sort buttons */}
             <div className="flex items-center gap-2">
               <ArrowUpDown className="w-3.5 h-3.5 text-gray-600" />
-              <div className="flex gap-1 bg-[#05050f] p-1 rounded-xl border border-gray-800">
+              <div className="flex gap-1 bg-gray-50 dark:bg-[#05050f] p-1 rounded-2xl border border-gray-200 dark:border-gray-800">
                 {sortButtons.map((s) => (
                   <button
                     key={s.key}
@@ -741,7 +741,7 @@ export default function Top300Coverage() {
                     className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
                       sortKey === s.key
                         ? "bg-violet-500/20 text-violet-300 border border-violet-500/30"
-                        : "text-gray-500 hover:text-white"
+                        : "text-gray-500 hover:text-gray-900 dark:hover:text-white"
                     }`}
                   >
                     {s.label}
@@ -758,7 +758,7 @@ export default function Top300Coverage() {
                 placeholder="Search substance..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full bg-[#05050f] border border-pink-500/30 rounded-lg pl-10 pr-3 py-2 text-sm text-white placeholder-gray-600 shadow-[0_0_15px_rgba(236,72,153,0.25)] focus:border-pink-500/50 focus:outline-none"
+                className="w-full bg-gray-50 dark:bg-[#05050f] border border-pink-500/30 rounded-lg pl-10 pr-3 py-2 text-sm text-gray-900 dark:text-white placeholder-gray-600 shadow-[0_0_15px_rgba(236,72,153,0.25)] focus:border-pink-500/50 focus:outline-none"
               />
             </div>
 
@@ -774,7 +774,7 @@ export default function Top300Coverage() {
               <select
                 value={productTypeFilter}
                 onChange={(e) => setProductTypeFilter(e.target.value as "all" | "SCD" | "SBD")}
-                className="bg-[#05050f] border border-gray-800 rounded-lg px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none cursor-pointer"
+                className="bg-gray-50 dark:bg-[#05050f] border border-gray-200 dark:border-gray-800 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:border-violet-500 focus:outline-none cursor-pointer"
               >
                 <option value="all">All Products</option>
                 <option value="SCD">Generic (SCD)</option>
@@ -790,11 +790,11 @@ export default function Top300Coverage() {
         </div>
 
         {/* Table */}
-        <div className="bg-[#0a0a14] border border-gray-800 rounded-2xl overflow-hidden">
+        <div className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden shadow-lg shadow-black/10 dark:shadow-black/20">
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="border-b border-gray-800 text-gray-500 text-xs uppercase tracking-wider">
+                <tr className="border-b border-gray-200 dark:border-gray-800 text-gray-500 text-xs uppercase tracking-wider">
                   <th className="px-3 py-3 text-left font-medium w-16">Rank</th>
                   <th className="px-3 py-3 text-left font-medium">Substance Name</th>
                   <th className="px-3 py-3 text-right font-medium w-28">Best Price</th>
@@ -810,16 +810,16 @@ export default function Top300Coverage() {
                     <tr
                       key={s.rank}
                       onClick={() => setExpandedRow(expandedRow === s.rank ? null : s.rank)}
-                      className={`border-b border-gray-800/50 cursor-pointer transition-colors hover:bg-violet-500/5 ${
+                      className={`border-b border-gray-200 dark:border-gray-800/50 cursor-pointer transition-colors hover:bg-violet-500/5 ${
                         expandedRow === s.rank ? "bg-violet-500/5" : ""
-                      } ${idx % 2 === 0 ? "bg-white/[0.01]" : ""}`}
+                      } ${idx % 2 === 0 ? "bg-gray-50 dark:bg-white/[0.01]" : ""}`}
                     >
                       <td className="px-3 py-2.5 text-gray-500 font-mono text-xs">{s.rank}</td>
                       <td className="px-3 py-2.5">
                         <div className="flex items-center gap-2">
-                          <span className="text-white font-medium">{s.substance_name}</span>
+                          <span className="text-gray-900 dark:text-white font-medium">{s.substance_name}</span>
                           {s.is_combination && (
-                            <span className="text-[10px] text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded">
+                            <span className="text-[10px] text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded-full">
                               combo
                             </span>
                           )}
@@ -830,7 +830,7 @@ export default function Top300Coverage() {
                           )}
                         </div>
                       </td>
-                      <td className="px-3 py-2.5 text-right text-gray-400 font-mono text-xs">
+                      <td className="px-3 py-2.5 text-right text-gray-600 dark:text-gray-400 font-mono text-xs">
                         {fmtPrice(
                           getBestPrice(s, productTypeFilter, displayCurrency, data.summary.exchange_rates),
                           displayCurrency

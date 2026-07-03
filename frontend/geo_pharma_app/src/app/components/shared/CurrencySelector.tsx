@@ -11,7 +11,7 @@ export function CurrencySelector({ value, onChange, className }: CurrencySelecto
     <select
       value={value}
       onChange={(e) => onChange(e.target.value as Currency)}
-      className={`bg-[#0a0a14] border border-gray-800 rounded-lg px-3 py-2 text-sm text-gray-300 focus:border-violet-500 focus:outline-none cursor-pointer ${className ?? ""}`}
+      className={`bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-lg px-3 py-2 text-sm text-gray-700 dark:text-gray-300 focus:border-violet-500 focus:outline-none cursor-pointer ${className ?? ""}`}
     >
       <option value="USD">USD ($)</option>
       <option value="CAD">CAD (C$)</option>

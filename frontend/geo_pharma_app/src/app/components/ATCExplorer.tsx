@@ -157,13 +157,13 @@ export function ATCExplorer() {
         <button
           onClick={() => handleSelect(node)}
           className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg border transition-all text-left
-            ${isSelected ? levelBg[node.level] : "bg-white/[0.02] border-white/5 hover:bg-white/[0.05]"}`}
+            ${isSelected ? levelBg[node.level] : "bg-white/[0.02] border-gray-200 dark:border-white/5 hover:bg-white/[0.05]"}`}
         >
           {hasChildren ? (
             <motion.span
               animate={{ rotate: isExpanded ? 90 : 0 }}
               transition={{ duration: 0.15 }}
-              className="text-white/30 text-xs shrink-0 w-4"
+              className="text-gray-600 dark:text-white/30 text-xs shrink-0 w-4"
             >
               ▶
             </motion.span>
@@ -175,11 +175,11 @@ export function ATCExplorer() {
           </span>
           <div className="flex-1 min-w-0">
             <div className="flex items-baseline gap-2">
-              <span className="text-white/90 text-sm font-medium font-mono">{node.code}</span>
-              <span className="text-white/50 text-xs truncate">{node.name}</span>
+              <span className="text-gray-600 dark:text-white/90 text-sm font-medium font-mono">{node.code}</span>
+              <span className="text-gray-600 dark:text-white/50 text-xs truncate">{node.name}</span>
             </div>
           </div>
-          <span className="text-white/30 text-xs shrink-0 font-mono">
+          <span className="text-gray-600 dark:text-white/30 text-xs shrink-0 font-mono">
             {count} {count === 1 ? "drug" : "drugs"}
           </span>
         </button>
@@ -201,8 +201,8 @@ export function ATCExplorer() {
   };
 
   return (
-    <div className="min-h-screen bg-[#05050f] text-white">
-      <div className="border-b border-white/5 px-8 py-6">
+    <div className="min-h-screen bg-gray-50 dark:bg-[#05050f] text-gray-900 dark:text-white">
+      <div className="border-b border-gray-200 dark:border-white/5 px-8 py-6">
         <div className="max-w-6xl mx-auto">
           <div className="flex items-center gap-3 mb-2">
             <span className="text-xs font-mono px-2 py-1 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/20">
@@ -210,7 +210,7 @@ export function ATCExplorer() {
             </span>
             <h1 className="text-2xl font-bold tracking-tight">ATC Classification Explorer</h1>
           </div>
-          <p className="text-white/40 text-sm">
+          <p className="text-gray-600 dark:text-white/40 text-sm">
             WHO ATC hierarchy drill-down — L1 (anatomical) → L4 (chemical substance).
             Click any node to filter ingredients. Demonstrates the value of mapping
             ATC codes to existing Pharma ingredients.
@@ -220,18 +220,18 @@ export function ATCExplorer() {
 
       <div className="max-w-6xl mx-auto px-8 py-8 flex gap-8">
         <div className="w-1/2 space-y-2">
-          <div className="text-xs text-white/30 uppercase tracking-wider mb-4">
+          <div className="text-xs text-gray-600 dark:text-white/30 uppercase tracking-wider mb-4">
             ATC Hierarchy
           </div>
           {ATC_TREE.map(node => renderNode(node, 0))}
         </div>
 
         <div className="w-1/2">
-          <div className="text-xs text-white/30 uppercase tracking-wider mb-4">
+          <div className="text-xs text-gray-600 dark:text-white/30 uppercase tracking-wider mb-4">
             {selected ? (
               <span>
-                Ingredients in <span className="text-white/60 font-mono">{selected.code}</span> —{" "}
-                <span className="text-white/60">{selected.name}</span>
+                Ingredients in <span className="text-gray-600 dark:text-white/60 font-mono">{selected.code}</span> —{" "}
+                <span className="text-gray-600 dark:text-white/60">{selected.name}</span>
               </span>
             ) : (
               "Select an ATC node to see ingredients"
@@ -249,7 +249,7 @@ export function ATCExplorer() {
                 className="space-y-2"
               >
                 {activeIngredients.length === 0 ? (
-                  <div className="text-white/30 text-sm py-8 text-center">
+                  <div className="text-gray-600 dark:text-white/30 text-sm py-8 text-center">
                     No ingredients mapped to this node
                   </div>
                 ) : (
@@ -259,15 +259,15 @@ export function ATCExplorer() {
                       initial={{ opacity: 0, x: -8 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: i * 0.05 }}
-                      className="flex items-center gap-3 px-4 py-3 rounded-lg bg-white/[0.03] border border-white/5 hover:bg-white/[0.06] transition-colors"
+                      className="flex items-center gap-3 px-4 py-3 rounded-lg bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-white/5 hover:bg-white/[0.06] transition-colors"
                     >
                       <span className="text-xs font-mono px-1.5 py-0.5 rounded border bg-cyan-500/15 text-cyan-300 border-cyan-500/20 shrink-0">
                         IN
                       </span>
-                      <span className="text-white/90 text-sm font-medium capitalize flex-1">
+                      <span className="text-gray-600 dark:text-white/90 text-sm font-medium capitalize flex-1">
                         {name}
                       </span>
-                      <span className="text-white/20 text-xs">
+                      <span className="text-gray-600 dark:text-white/20 text-xs">
                         → View in Geo
                       </span>
                     </motion.div>
@@ -275,7 +275,7 @@ export function ATCExplorer() {
                 )}
               </motion.div>
             ) : (
-              <div className="text-white/30 text-sm py-8 text-center">
+              <div className="text-gray-600 dark:text-white/30 text-sm py-8 text-center">
                 Click any ATC node on the left to see filtered ingredients
               </div>
             )}

@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 type Country = "US" | "CA" | "MX";
 
 const countryStyles: Record<Country, string> = {
-  US: "bg-cyan-500/10 border-cyan-500/30 text-cyan-400",
-  CA: "bg-rose-500/10 border-rose-500/30 text-rose-400",
-  MX: "bg-amber-500/10 border-amber-500/30 text-amber-400",
+  US: "bg-cyan-50 dark:bg-cyan-500/10 border-cyan-300 dark:border-cyan-500/30 text-cyan-700 dark:text-cyan-400",
+  CA: "bg-rose-50 dark:bg-rose-500/10 border-rose-300 dark:border-rose-500/30 text-rose-700 dark:text-rose-400",
+  MX: "bg-amber-50 dark:bg-amber-500/10 border-amber-300 dark:border-amber-500/30 text-amber-700 dark:text-amber-400",
 };
 
 const countryFlags: Record<Country, string> = {

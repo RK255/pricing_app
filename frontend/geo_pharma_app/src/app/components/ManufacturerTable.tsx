@@ -162,26 +162,26 @@ export function ManufacturerTable({ ndcs, dins }: Props) {
   return (
     <div className="mt-6">
       <div className="flex items-center gap-2 mb-3">
-        <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider">
+        <h3 className="text-sm font-semibold text-gray-600 dark:text-slate-400 uppercase tracking-wider">
           Manufacturers
         </h3>
-        <span className="text-xs text-slate-600 font-mono">via Geo Network</span>
+        <span className="text-xs text-gray-500 dark:text-slate-600 font-mono">via Geo Network</span>
         {loading && (
-          <span className="text-xs text-blue-400 animate-pulse ml-1">fetching…</span>
+          <span className="text-xs text-blue-600 dark:text-blue-400 animate-pulse ml-1">fetching…</span>
         )}
       </div>
 
       {error && (
-        <div className="text-sm text-red-400 bg-red-950/30 border border-red-800/40 rounded px-3 py-2">
+        <div className="text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/30 border border-red-300 dark:border-red-800/40 rounded px-3 py-2">
           {error}
         </div>
       )}
 
       {!loading && !error && rows.length > 0 && (
-        <div className="overflow-x-auto rounded-lg border border-slate-700/60">
+        <div className="overflow-x-auto rounded-lg border border-gray-200 dark:border-slate-700/60">
           <table className="w-full text-sm">
             <thead>
-              <tr className="bg-slate-800/60 text-left text-slate-400 text-xs uppercase tracking-wide">
+              <tr className="bg-gray-100 dark:bg-slate-800/60 text-left text-gray-600 dark:text-slate-400 text-xs uppercase tracking-wide">
                 <th className="px-4 py-2.5 font-medium">Manufacturer</th>
                 <th className="px-4 py-2.5 font-medium">NDC Codes</th>
                 <th className="px-4 py-2.5 font-medium">DIN Codes</th>
@@ -194,11 +194,11 @@ export function ManufacturerTable({ ndcs, dins }: Props) {
                 return (
                   <tr
                     key={i}
-                    className="border-t border-slate-700/40 hover:bg-slate-800/30 transition-colors"
+                    className="border-t border-gray-200 dark:border-slate-700/40 hover:bg-gray-50 dark:hover:bg-slate-800/30 transition-colors"
                   >
-                    <td className="px-4 py-3 font-medium text-slate-200">
+                    <td className="px-4 py-3 font-medium text-gray-900 dark:text-slate-200">
                       {mfr === '__unknown__'
-                        ? <span className="text-slate-600 italic text-xs">not in Geo index</span>
+                        ? <span className="text-gray-400 dark:text-slate-600 italic text-xs">not in Geo index</span>
                         : mfr
                       }
                     </td>
@@ -206,24 +206,24 @@ export function ManufacturerTable({ ndcs, dins }: Props) {
                       {ndcEntry
                         ? <div className="flex flex-wrap gap-1">
                             {ndcEntry.codes.map(c => (
-                              <span key={c} className="font-mono text-xs bg-blue-900/40 text-blue-300 px-1.5 py-0.5 rounded border border-blue-800/30">
+                              <span key={c} className="font-mono text-xs bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300 px-1.5 py-0.5 rounded border border-blue-200 dark:border-blue-800/30">
                                 {c}
                               </span>
                             ))}
                           </div>
-                        : <span className="text-slate-700">—</span>
+                        : <span className="text-gray-300 dark:text-slate-700">—</span>
                       }
                     </td>
                     <td className="px-4 py-3">
                       {dinEntry
                         ? <div className="flex flex-wrap gap-1">
                             {dinEntry.codes.map(c => (
-                              <span key={c} className="font-mono text-xs bg-red-900/40 text-red-300 px-1.5 py-0.5 rounded border border-red-800/30">
+                              <span key={c} className="font-mono text-xs bg-rose-50 text-rose-700 dark:bg-red-900/40 dark:text-red-300 px-1.5 py-0.5 rounded border border-rose-200 dark:border-red-800/30">
                                 {c}
                               </span>
                             ))}
                           </div>
-                        : <span className="text-slate-700">—</span>
+                        : <span className="text-gray-300 dark:text-slate-700">—</span>
                       }
                     </td>
                   </tr>
@@ -235,7 +235,7 @@ export function ManufacturerTable({ ndcs, dins }: Props) {
       )}
 
       {!loading && !error && rows.length === 0 && (
-        <div className="text-sm text-slate-600 italic">No manufacturer data available.</div>
+        <div className="text-sm text-gray-400 dark:text-slate-600 italic">No manufacturer data available.</div>
       )}
     </div>
   );

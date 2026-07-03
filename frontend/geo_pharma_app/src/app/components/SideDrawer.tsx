@@ -35,7 +35,7 @@ export function SideDrawer({ open, onClose }: SideDrawerProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
+            className="fixed inset-0 z-40 bg-gray-300 dark:bg-black/50 backdrop-blur-sm"
             onClick={onClose}
           />
           {/* Drawer panel */}
@@ -46,13 +46,13 @@ export function SideDrawer({ open, onClose }: SideDrawerProps) {
             animate={{ x: 0 }}
             exit={{ x: "-100%" }}
             transition={{ type: "spring", damping: 30, stiffness: 300 }}
-            className="fixed top-0 left-0 h-full w-60 z-50 flex flex-col pt-8 px-6 bg-[#0c0c1e] backdrop-blur-sm border-r border-white/5"
+            className="fixed top-0 left-0 h-full w-60 z-50 flex flex-col pt-8 px-6 bg-gray-100 dark:bg-[#0c0c1e] backdrop-blur-sm border-r border-gray-200 dark:border-white/5"
           >
             {/* Close button */}
             <button
               onClick={onClose}
               aria-label="Close menu"
-              className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-white/10 text-white/50 hover:text-white/80 transition-colors"
+              className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-lg hover:bg-gray-100 dark:hover:bg-white/10 text-gray-600 dark:text-white/50 hover:text-gray-900 dark:hover:text-white/80 transition-colors"
             >
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -64,8 +64,7 @@ export function SideDrawer({ open, onClose }: SideDrawerProps) {
               <button
                 key={path}
                 onClick={() => { navigate(path); onClose(); }}
-                className="text-left text-white/45 hover:text-white transition-colors py-4 text-sm font-medium hover:bg-pink-500/5"
-                style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }}
+                className="text-left text-gray-600 dark:text-white/45 hover:text-gray-900 dark:hover:text-white transition-colors py-4 text-sm font-medium hover:bg-pink-500/5 border-b border-gray-100 dark:border-white/[0.04]"
               >
                 {label}
               </button>
@@ -74,8 +73,7 @@ export function SideDrawer({ open, onClose }: SideDrawerProps) {
               href={EXTERNAL_LINK.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-left text-white/45 hover:text-white transition-colors py-4 text-sm font-medium hover:bg-pink-500/5"
-              style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }}
+              className="text-left text-gray-600 dark:text-white/45 hover:text-gray-900 dark:hover:text-white transition-colors py-4 text-sm font-medium hover:bg-pink-500/5 border-b border-gray-100 dark:border-white/[0.04]"
             >
               {EXTERNAL_LINK.label}
             </a>

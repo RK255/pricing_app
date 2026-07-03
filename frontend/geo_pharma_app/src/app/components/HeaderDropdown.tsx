@@ -55,23 +55,18 @@ export function HeaderDropdown({ open, onClose }: HeaderDropdownProps) {
           animate={{ opacity: 1, y: 0, height: "auto" }}
           exit={{ opacity: 0, y: -8, height: 0 }}
           transition={{ duration: 0.25, ease: "easeOut" }}
-          className="absolute left-8 top-full z-50 overflow-hidden"
-          style={{
-            background: "rgba(8, 8, 20, 0.96)",
-            backdropFilter: "blur(12px)",
-            border: "1px solid rgba(236, 72, 153, 0.15)",
-            borderRadius: "0 0 12px 12px",
-            boxShadow: "0 8px 32px rgba(0, 0, 0, 0.6), 0 0 20px rgba(236, 72, 153, 0.08)",
-            minWidth: 220,
-          }}
+          className="absolute left-8 top-full z-50 overflow-hidden
+            bg-white/95 dark:bg-[#080820]/96 backdrop-blur-md
+            border border-pink-500/15 rounded-b-xl
+            shadow-xl shadow-black/20 dark:shadow-[0_8px_32px_rgba(0,0,0,0.6),0_0_20px_rgba(236,72,153,0.08)]
+            min-w-[220px]"
         >
           <nav className="flex flex-col py-2">
             {NAV_LINKS.map(({ label, path, icon }) => (
               <button
                 key={path}
                 onClick={() => handleNavClick(path)}
-                className="group flex items-center gap-3 px-5 py-3 text-left text-sm font-medium text-white/45 hover:text-white transition-all duration-200 hover:bg-pink-500/5"
-                style={{ borderBottom: "1px solid rgba(255,255,255,0.03)" }}
+                className="group flex items-center gap-3 px-5 py-3 text-left text-sm font-medium text-gray-600 dark:text-white/45 hover:text-gray-900 dark:hover:text-white transition-all duration-200 hover:bg-pink-500/5 border-b border-gray-100 dark:border-white/[0.03]"
               >
                 <span className="text-base opacity-60 group-hover:opacity-100 transition-opacity">{icon}</span>
                 <span className="group-hover:translate-x-0.5 transition-transform duration-200">{label}</span>
@@ -88,7 +83,7 @@ export function HeaderDropdown({ open, onClose }: HeaderDropdownProps) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={onClose}
-              className="group flex items-center gap-3 px-5 py-3 text-left text-sm font-medium text-white/45 hover:text-white transition-all duration-200 hover:bg-pink-500/5"
+              className="group flex items-center gap-3 px-5 py-3 text-left text-sm font-medium text-gray-600 dark:text-white/45 hover:text-gray-900 dark:hover:text-white transition-all duration-200 hover:bg-pink-500/5"
             >
               <span className="text-base opacity-60 group-hover:opacity-100 transition-opacity">{EXTERNAL_LINK.icon}</span>
               <span className="group-hover:translate-x-0.5 transition-transform duration-200">{EXTERNAL_LINK.label}</span>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { ThemeToggle } from "./shared/ThemeToggle";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface Drug {
@@ -212,7 +213,7 @@ function DrugTable({ drugs, onSelect }: DrugTableProps) {
           placeholder="Search drug name…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="flex-1 min-w-[200px] px-3 py-2 rounded-xl text-sm text-white bg-white/10 border border-pink-500/30 shadow-[0_0_15px_rgba(236,72,153,0.25)] placeholder-white/40 focus:outline-none focus:border-pink-500/50"
+          className="flex-1 min-w-[200px] px-3 py-2 rounded-lg text-sm text-gray-900 dark:text-white bg-white dark:bg-white/[0.03] border border-pink-500/30 shadow-[0_0_15px_rgba(236,72,153,0.25)] placeholder:text-gray-500 focus:outline-none focus:border-pink-500/50"
         />
 
         <select
@@ -221,7 +222,7 @@ function DrugTable({ drugs, onSelect }: DrugTableProps) {
             setTtyFilter(e.target.value as "SBD" | "SCD" | "all");
             setPage(0);
           }}
-          className="px-3 py-2 rounded-xl text-sm text-white bg-white/10 border border-white/20 focus:outline-none focus:border-cyan-400 cursor-pointer"
+          className="px-3 py-2 rounded-lg text-sm text-gray-900 dark:text-white bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-gray-800 focus:outline-none focus:border-violet-500/30 cursor-pointer"
         >
           <option value="all">All Types</option>
           <option value="SBD">Brand (SBD)</option>
@@ -234,32 +235,32 @@ function DrugTable({ drugs, onSelect }: DrugTableProps) {
             setCheaperFilter(e.target.value as "all" | "ca" | "us");
             setPage(0);
           }}
-          className="px-3 py-2 rounded-xl text-sm text-white bg-white/10 border border-white/20 focus:outline-none focus:border-cyan-400 cursor-pointer"
+          className="px-3 py-2 rounded-lg text-sm text-gray-900 dark:text-white bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-gray-800 focus:outline-none focus:border-violet-500/30 cursor-pointer"
         >
           <option value="all">All Countries</option>
           <option value="ca">Canada Cheaper</option>
           <option value="us">US Cheaper</option>
         </select>
 
-        <span className="text-white/40 text-xs ml-auto">
+        <span className="text-gray-500 dark:text-gray-500 text-xs ml-auto">
           {filtered.length} of {drugs.length} drugs
         </span>
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto rounded-2xl border border-white/10">
+      <div className="overflow-x-auto rounded-2xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-[#0a0a14] shadow-lg shadow-black/10 dark:shadow-black/20">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-white/5 border-b border-white/10">
+            <tr className="bg-white/[0.02] border-b border-gray-200 dark:border-gray-800">
               {COLUMNS.map((col) => (
                 <th
                   key={col.key}
                   onClick={() => handleSort(col.key)}
-                  className="px-4 py-3 text-left font-medium text-white/50 select-none whitespace-nowrap transition-colors cursor-pointer hover:text-white/80"
+                  className="px-4 py-3 text-left font-medium text-gray-500 select-none whitespace-nowrap transition-colors cursor-pointer hover:text-gray-600 dark:text-white/80"
                 >
                   {col.label}
                   {sortKey === col.key && (
-                    <span className="ml-1 text-cyan-400">
+                    <span className="ml-1 text-cyan-600 dark:text-cyan-400">
                       {sortDir === "asc" ? "↑" : "↓"}
                     </span>
                   )}
@@ -275,30 +276,30 @@ function DrugTable({ drugs, onSelect }: DrugTableProps) {
                 <tr
                   key={`${drug.rxcui ?? drug.drug_name}-${i}`}
                   onClick={() => onSelect(drug)}
-                  className="border-b border-white/5 hover:bg-white/[0.06] cursor-pointer transition-colors group"
+                  className="border-b border-gray-200 dark:border-gray-800/50 hover:bg-white/[0.06] cursor-pointer transition-colors group"
                 >
-                  <td className="px-4 py-3 text-white font-medium group-hover:text-cyan-300 transition-colors">
+                  <td className="px-4 py-3 text-gray-900 dark:text-white font-medium group-hover:text-cyan-300 transition-colors">
                     {drug.drug_name}
                   </td>
                   <td className="px-4 py-3">
                     <span
-                      className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold ${
+                      className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${
                         drug.tty === "SBD"
-                          ? "bg-pink-500/20 text-pink-300"
-                          : "bg-cyan-500/20 text-cyan-300"
+                          ? "bg-pink-500/20 text-pink-600 dark:text-pink-300"
+                          : "bg-cyan-500/20 text-cyan-600 dark:text-cyan-300"
                       }`}
                     >
                       {drug.tty === "SBD" ? "Brand" : "Generic"}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-white/80 font-mono text-xs">
+                  <td className="px-4 py-3 text-gray-700 dark:text-gray-300 font-mono text-xs">
                     {drug.us_price != null ? `$${drug.us_price.toFixed(4)}` : "—"}
                   </td>
-                  <td className="px-4 py-3 text-white/80 font-mono text-xs">
+                  <td className="px-4 py-3 text-gray-700 dark:text-gray-300 font-mono text-xs">
                     {drug.ca_price != null ? `$${drug.ca_price.toFixed(4)}` : "—"}
                   </td>
                   <td className="px-4 py-3">
-                    <span className={`font-semibold ${pos ? "text-cyan-400" : "text-pink-400"}`}>
+                    <span className={`font-semibold ${pos ? "text-cyan-600 dark:text-cyan-400" : "text-pink-600 dark:text-pink-400"}`}>
                       {pos ? "+" : ""}
                       {spread.toFixed(1)}%
                     </span>
@@ -308,7 +309,7 @@ function DrugTable({ drugs, onSelect }: DrugTableProps) {
             })}
             {paginated.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-4 py-12 text-center text-white/30 italic">
+                <td colSpan={5} className="px-4 py-12 text-center text-gray-500 dark:text-gray-500 italic">
                   No drugs match your filters.
                 </td>
               </tr>
@@ -323,17 +324,17 @@ function DrugTable({ drugs, onSelect }: DrugTableProps) {
           <button
             onClick={() => setPage((p) => Math.max(0, p - 1))}
             disabled={page === 0}
-            className="px-4 py-1.5 rounded-lg text-sm border border-white/20 text-white/60 hover:text-white hover:border-cyan-400/50 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+            className="px-4 py-1.5 rounded-lg text-sm border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:border-violet-500/30 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
           >
             ← Prev
           </button>
-          <span className="text-white/40 text-sm">
+          <span className="text-gray-500 dark:text-gray-500 text-sm">
             Page {page + 1} of {totalPages}
           </span>
           <button
             onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
             disabled={page === totalPages - 1}
-            className="px-4 py-1.5 rounded-lg text-sm border border-white/20 text-white/60 hover:text-white hover:border-cyan-400/50 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+            className="px-4 py-1.5 rounded-lg text-sm border border-gray-200 dark:border-gray-800 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:border-violet-500/30 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
           >
             Next →
           </button>
@@ -360,44 +361,44 @@ function SpreadAnalysis({ drugs }: { drugs: Drug[] }) {
         {cards.map((c) => {
           const pos = c.med >= 0;
           return (
-            <div key={c.label} className="bg-white/5 rounded-2xl p-5 border border-white/10">
-              <div className="text-white/40 text-xs uppercase tracking-wider mb-2">{c.label}</div>
-              <div className="text-3xl font-bold text-white mb-1">{c.n}</div>
+            <div key={c.label} className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl p-4 shadow-lg shadow-black/10 dark:shadow-black/20">
+              <div className="text-gray-500 dark:text-gray-500 text-xs uppercase tracking-wider mb-2">{c.label}</div>
+              <div className="text-3xl font-bold text-gray-900 dark:text-white mb-1">{c.n}</div>
               <div className="flex items-baseline gap-1 mb-1">
-                <span className="text-white/40 text-xs">Median spread</span>
-                <span className={`text-sm font-bold ${pos ? "text-cyan-400" : "text-pink-400"}`}>
+                <span className="text-gray-500 dark:text-gray-500 text-xs">Median spread</span>
+                <span className={`text-sm font-bold ${pos ? "text-cyan-600 dark:text-cyan-400" : "text-pink-600 dark:text-pink-400"}`}>
                   {pos ? "+" : ""}
                   {c.med.toFixed(1)}%
                 </span>
               </div>
-              <div className="text-white/30 text-xs">{c.note}</div>
+              <div className="text-gray-500 text-xs">{c.note}</div>
             </div>
           );
         })}
       </div>
 
-      <div className="bg-white/5 rounded-2xl p-6 border border-white/10">
-        <h3 className="text-white font-semibold mb-1">Spread Distribution</h3>
-        <p className="text-white/40 text-xs mb-4">
+      <div className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-lg shadow-black/10 dark:shadow-black/20">
+        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-1">Spread Distribution</h3>
+        <p className="text-gray-500 dark:text-gray-500 text-xs mb-4">
           Positive = US more expensive than Canada
         </p>
         <SpreadHistogram drugs={drugs} />
       </div>
 
-      <div className="bg-white/5 rounded-2xl p-6 border border-white/10">
-        <h3 className="text-white font-semibold mb-5">Data Sources</h3>
-        <div className="space-y-3 text-sm text-white/60 leading-relaxed">
+      <div className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-lg shadow-black/10 dark:shadow-black/20">
+        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-5">Data Sources</h3>
+        <div className="space-y-3 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
           <p>
-            <span className="text-cyan-300 font-medium">US prices</span> — NADAC (National Average Drug Acquisition Cost), published weekly by CMS.
+            <span className="text-cyan-600 dark:text-cyan-300 font-medium">US prices</span> — NADAC (National Average Drug Acquisition Cost), published weekly by CMS.
           </p>
           <p>
-            <span className="text-pink-300 font-medium">Canadian prices</span> — Provincial public drug program formulary prices (Ontario ODB / BC PharmaCare / Alberta).
+            <span className="text-pink-600 dark:text-pink-300 font-medium">Canadian prices</span> — Provincial public drug program formulary prices (Ontario ODB / BC PharmaCare / Alberta).
           </p>
           <p>
-            <span className="text-white/50 font-medium">Matching</span> — {drugs.length} drug pairs matched on ATC 5th level (same active ingredient, strength, and form).
+            <span className="text-gray-600 dark:text-gray-400 font-medium">Matching</span> — {drugs.length} drug pairs matched on ATC 5th level (same active ingredient, strength, and form).
           </p>
           <p>
-            <span className="text-white/50 font-medium">Spread formula</span> — spread % = (US − CA) / CA × 100. Positive = US more expensive.
+            <span className="text-gray-600 dark:text-gray-400 font-medium">Spread formula</span> — spread % = (US − CA) / CA × 100. Positive = US more expensive.
           </p>
         </div>
       </div>
@@ -473,11 +474,11 @@ function DrugDetail({ drug }: { drug: Drug | null }) {
 
   if (!drug) {
     return (
-      <div className="flex flex-col items-center justify-center py-24 text-white/30 gap-3">
+      <div className="flex flex-col items-center justify-center py-24 text-gray-500 gap-3">
         <div className="text-5xl">🔬</div>
         <p className="text-sm">
           Select a drug from the{" "}
-          <span className="text-cyan-400">Drug Table</span> tab to view details.
+          <span className="text-cyan-600 dark:text-cyan-400">Drug Table</span> tab to view details.
         </p>
       </div>
     );
@@ -498,44 +499,44 @@ function DrugDetail({ drug }: { drug: Drug | null }) {
     <div className="space-y-6">
 
       {/* Header card */}
-      <div className="bg-white/5 rounded-2xl p-6 border border-white/10">
+      <div className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-lg shadow-black/10 dark:shadow-black/20">
         <div className="flex flex-wrap items-start gap-4 mb-5">
           <div className="flex-1 min-w-0">
-            <h2 className="text-2xl font-bold text-white leading-tight">{drug.drug_name}</h2>
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white leading-tight">{drug.drug_name}</h2>
             {drug.ingredient_name && (
-              <p className="text-white/50 text-sm mt-0.5">
-                Active ingredient: <span className="text-white/70">{drug.ingredient_name}</span>
+              <p className="text-gray-600 dark:text-gray-400 text-sm mt-0.5">
+                Active ingredient: <span className="text-gray-600 dark:text-white/70">{drug.ingredient_name}</span>
               </p>
             )}
-            <p className="text-white/40 text-sm mt-1 font-mono">
+            <p className="text-gray-500 text-sm mt-1 font-mono">
               {drug.atc_code && <span className="mr-4">{drug.atc_code}</span>}
               {drug.rxcui   && <span className="text-xs">RxCUI {drug.rxcui}</span>}
             </p>
           </div>
           <span className={`shrink-0 px-3 py-1.5 rounded-full text-sm font-semibold border ${
             drug.tty === "SBD"
-              ? "bg-pink-500/20 text-pink-300 border-pink-500/30"
-              : "bg-cyan-500/20 text-cyan-300 border-cyan-500/30"
+              ? "bg-pink-500/20 text-pink-600 dark:text-pink-300 border-pink-500/30"
+              : "bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 border-cyan-500/30"
           }`}>
             {drug.tty === "SBD" ? "Brand Name" : "Generic"}
           </span>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           <div>
-            <div className="text-white/40 text-xs mb-1">Spread</div>
-            <div className={`text-2xl font-bold ${pos ? "text-cyan-400" : "text-pink-400"}`}>
+            <div className="text-gray-500 text-xs mb-1">Spread</div>
+            <div className={`text-2xl font-bold ${pos ? "text-cyan-600 dark:text-cyan-400" : "text-pink-600 dark:text-pink-400"}`}>
               {pos ? "+" : ""}{spread.toFixed(2)}%
             </div>
           </div>
           <div>
-            <div className="text-white/40 text-xs mb-1">Cheaper In</div>
-            <div className="text-white font-semibold">
+            <div className="text-gray-500 text-xs mb-1">Cheaper In</div>
+            <div className="text-gray-900 dark:text-white font-semibold">
               {drug.ca_cheaper ? "🍁 Canada" : "🇺🇸 United States"}
             </div>
           </div>
           <div>
-            <div className="text-white/40 text-xs mb-1">Best CA Price</div>
-            <div className="text-white font-semibold">
+            <div className="text-gray-500 text-xs mb-1">Best CA Price</div>
+            <div className="text-gray-900 dark:text-white font-semibold">
               {drug.ca_price != null ? `$${drug.ca_price.toFixed(4)} CAD` : "—"}
             </div>
           </div>
@@ -543,105 +544,105 @@ function DrugDetail({ drug }: { drug: Drug | null }) {
       </div>
 
       {/* Per-unit prices */}
-      <div className="bg-white/5 rounded-2xl p-6 border border-white/10">
-        <h3 className="text-white font-semibold mb-5">Per-Unit Prices — All Sources</h3>
+      <div className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl p-6 shadow-lg shadow-black/10 dark:shadow-black/20">
+        <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-5">Per-Unit Prices — All Sources</h3>
         <div className="space-y-4">
           <div className="flex items-center gap-4">
             <div className="w-40 shrink-0">
-              <div className="text-white/70 text-sm font-medium">🇺🇸 US NADAC</div>
-              <div className="text-white/30 text-xs">Acquisition cost · USD</div>
+              <div className="text-gray-600 dark:text-white/70 text-sm font-medium">🇺🇸 US NADAC</div>
+              <div className="text-gray-500 text-xs">Acquisition cost · USD</div>
             </div>
-            <div className="flex-1 bg-white/10 rounded-full h-2.5">
+            <div className="flex-1 bg-gray-100 dark:bg-white/10 rounded-full h-2.5">
               <div className="h-2.5 rounded-full bg-cyan-400 transition-all duration-700"
                 style={{ width: `${drug.us_price != null ? (drug.us_price / maxPrice) * 100 : 0}%` }} />
             </div>
-            <div className="text-cyan-400 font-mono text-sm w-24 text-right font-semibold">
+            <div className="text-cyan-600 dark:text-cyan-400 font-mono text-sm w-24 text-right font-semibold">
               {drug.us_price != null ? `$${drug.us_price.toFixed(4)}` : "—"}
             </div>
           </div>
-          <div className="border-t border-white/10" />
+          <div className="border-t border-gray-200 dark:border-gray-800/50" />
           {caRows.map(({ label, sublabel, price }) => (
             <div key={label} className="flex items-center gap-4">
               <div className="w-40 shrink-0">
-                <div className="text-white/70 text-sm font-medium">🍁 {label}</div>
-                <div className="text-white/30 text-xs">{sublabel} · CAD</div>
+                <div className="text-gray-600 dark:text-white/70 text-sm font-medium">🍁 {label}</div>
+                <div className="text-gray-500 text-xs">{sublabel} · CAD</div>
               </div>
-              <div className="flex-1 bg-white/10 rounded-full h-2.5">
+              <div className="flex-1 bg-gray-100 dark:bg-white/10 rounded-full h-2.5">
                 <div className="h-2.5 rounded-full bg-pink-400 transition-all duration-700"
                   style={{ width: `${price != null ? (price / maxPrice) * 100 : 0}%` }} />
               </div>
-              <div className="text-pink-400 font-mono text-sm w-24 text-right font-semibold">
-                {price != null ? `$${price.toFixed(4)}` : <span className="text-white/25">—</span>}
+              <div className="text-pink-600 dark:text-pink-400 font-mono text-sm w-24 text-right font-semibold">
+                {price != null ? `$${price.toFixed(4)}` : <span className="text-gray-500">—</span>}
               </div>
             </div>
           ))}
         </div>
-        <p className="text-white/25 text-xs mt-4">
+        <p className="text-gray-500 text-xs mt-4">
           US price in USD · Canadian prices in CAD · Bars proportional within each row.
         </p>
       </div>
 
       {/* NDC + DIN with inline manufacturer */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-white/5 rounded-2xl p-5 border border-white/10">
-          <h3 className="text-white font-semibold mb-1">NDC Codes</h3>
-          <p className="text-white/30 text-xs mb-3">National Drug Code · United States</p>
+        <div className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl p-5 shadow-lg shadow-black/10 dark:shadow-black/20">
+          <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-1">NDC Codes</h3>
+          <p className="text-gray-500 text-xs mb-3">National Drug Code · United States</p>
           {drug.us_product_name && (
-            <p className="text-white/40 text-xs mb-3 italic">{drug.us_product_name}</p>
+            <p className="text-gray-600 dark:text-gray-400 text-xs mb-3 italic">{drug.us_product_name}</p>
           )}
           {drug.ndcs.length > 0 ? (
-            <div className="divide-y divide-white/5">
+            <div className="divide-y divide-gray-800/50">
               {drug.ndcs.map(ndc => (
                 <div key={ndc} className="flex items-center gap-3 py-1.5">
-                  <span className="font-mono text-xs text-cyan-300 bg-cyan-400/10 border border-cyan-400/20 px-2 py-0.5 rounded-lg w-28 shrink-0 text-center">
+                  <span className="font-mono text-xs text-cyan-600 dark:text-cyan-300 bg-cyan-400/10 border border-cyan-400/20 px-2 py-0.5 rounded-lg w-28 shrink-0 text-center">
                     {ndc}
                   </span>
-                  <span className="text-white/50 text-xs truncate">
+                  <span className="text-gray-600 dark:text-gray-400 text-xs truncate">
                     {mfrLoading
-                      ? <span className="text-white/20 animate-pulse">loading…</span>
-                      : (mfrMap.get(ndc) ?? <span className="text-white/20 italic">—</span>)
+                      ? <span className="text-gray-600 animate-pulse">loading…</span>
+                      : (mfrMap.get(ndc) ?? <span className="text-gray-600 italic">—</span>)
                     }
                   </span>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="text-white/25 text-sm italic">No NDCs available</p>
+            <p className="text-gray-500 text-sm italic">No NDCs available</p>
           )}
         </div>
 
-        <div className="bg-white/5 rounded-2xl p-5 border border-white/10">
-          <h3 className="text-white font-semibold mb-1">DIN Codes</h3>
-          <p className="text-white/30 text-xs mb-3">Drug Identification Number · Canada</p>
+        <div className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl p-5 shadow-lg shadow-black/10 dark:shadow-black/20">
+          <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-1">DIN Codes</h3>
+          <p className="text-gray-500 text-xs mb-3">Drug Identification Number · Canada</p>
           {drug.ca_product_name && (
-            <p className="text-white/40 text-xs mb-3 italic">{drug.ca_product_name}</p>
+            <p className="text-gray-600 dark:text-gray-400 text-xs mb-3 italic">{drug.ca_product_name}</p>
           )}
           {drug.dins.length > 0 ? (
-            <div className="divide-y divide-white/5">
+            <div className="divide-y divide-gray-800/50">
               {drug.dins.map(din => (
                 <div key={din} className="flex items-center gap-3 py-1.5">
-                  <span className="font-mono text-xs text-pink-300 bg-pink-400/10 border border-pink-400/20 px-2 py-0.5 rounded-lg w-24 shrink-0 text-center">
+                  <span className="font-mono text-xs text-pink-600 dark:text-pink-300 bg-pink-400/10 border border-pink-400/20 px-2 py-0.5 rounded-lg w-24 shrink-0 text-center">
                     {din}
                   </span>
-                  <span className="text-white/50 text-xs truncate">
+                  <span className="text-gray-600 dark:text-gray-400 text-xs truncate">
                     {mfrLoading
-                      ? <span className="text-white/20 animate-pulse">loading…</span>
-                      : (mfrMap.get(din) ?? <span className="text-white/20 italic">—</span>)
+                      ? <span className="text-gray-600 animate-pulse">loading…</span>
+                      : (mfrMap.get(din) ?? <span className="text-gray-600 italic">—</span>)
                     }
                   </span>
                 </div>
               ))}
             </div>
           ) : (
-            <p className="text-white/25 text-sm italic">No DINs available</p>
+            <p className="text-gray-500 text-sm italic">No DINs available</p>
           )}
         </div>
       </div>
 
       {/* Interpretation note */}
-      <div className="bg-amber-500/10 rounded-2xl p-5 border border-amber-500/20">
+      <div className="bg-amber-500/10 rounded-2xl p-5 border border-amber-500/20 shadow-lg shadow-black/10 dark:shadow-black/20">
         <h4 className="text-amber-300 font-semibold text-sm mb-2">⚠ Interpretation Note</h4>
-        <p className="text-white/60 text-sm leading-relaxed">
+        <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed">
           {drug.tty === "SBD"
             ? "Brand drug comparisons may be affected by generic availability. If a lower-cost generic exists in Canada, the provincial program often reimburses only the generic price."
             : "Generic price comparisons reflect pharmacy acquisition costs (NADAC) vs. provincial formulary prices. These closely approximate patient-level costs in public drug programs."}
@@ -706,7 +707,8 @@ export default function Methodology({ drugs: propDrugs }: { drugs?: Drug[] }) {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
-        <div className="flex items-center gap-3 text-white/50">
+        <ThemeToggle className="fixed top-4 right-4 z-50" />
+        <div className="flex items-center gap-3 text-gray-600 dark:text-gray-400">
           <div className="w-5 h-5 rounded-full border-2 border-cyan-400 border-t-transparent animate-spin" />
           Loading drug data…
         </div>
@@ -716,15 +718,16 @@ export default function Methodology({ drugs: propDrugs }: { drugs?: Drug[] }) {
 
   return (
     <div className="space-y-6">
-      <div className="flex gap-1 bg-white/5 rounded-2xl p-1 border border-white/10 w-fit">
+      <ThemeToggle className="fixed top-4 right-4 z-50" />
+      <div className="flex gap-1 bg-gray-50 dark:bg-[#0a0a14] rounded-2xl p-1 border border-gray-200 dark:border-gray-800 w-fit shadow-lg shadow-black/10 dark:shadow-black/20">
         {tabs.map((t) => (
           <button
             key={t.key}
             onClick={() => setActiveTab(t.key)}
-            className={`px-5 py-2 rounded-xl text-sm font-medium transition-all ${
+            className={`px-5 py-2 rounded-lg text-sm font-medium transition-all ${
               activeTab === t.key
-                ? "bg-cyan-400/20 text-cyan-300 border border-cyan-400/30"
-                : "text-white/40 hover:text-white/70"
+                ? "bg-cyan-400/20 text-cyan-700 dark:text-cyan-300 border border-cyan-400/30"
+                : "text-gray-600 hover:text-gray-900 dark:text-white/70"
             }`}
           >
             {t.label}
@@ -734,17 +737,17 @@ export default function Methodology({ drugs: propDrugs }: { drugs?: Drug[] }) {
 
       {activeTab !== "detail" && (
         <div className="flex flex-wrap gap-5 text-sm">
-          <span className="text-white/40">
-            <span className="text-white/80 font-semibold">{drugs.length}</span> matched drugs
+          <span className="text-gray-500 dark:text-gray-500">
+            <span className="text-gray-900 dark:text-white font-semibold">{drugs.length}</span> matched drugs
           </span>
-          <span className="text-white/40">
-            <span className="text-pink-300 font-semibold">{drugs.filter((d) => d.tty === "SBD").length}</span> brand
+          <span className="text-gray-500 dark:text-gray-500">
+            <span className="text-pink-600 dark:text-pink-300 font-semibold">{drugs.filter((d) => d.tty === "SBD").length}</span> brand
           </span>
-          <span className="text-white/40">
-            <span className="text-cyan-300 font-semibold">{drugs.filter((d) => d.tty === "SCD").length}</span> generic
+          <span className="text-gray-500 dark:text-gray-500">
+            <span className="text-cyan-600 dark:text-cyan-300 font-semibold">{drugs.filter((d) => d.tty === "SCD").length}</span> generic
           </span>
-          <span className="text-white/40">
-            <span className="text-white/70 font-semibold">{drugs.filter((d) => d.ca_cheaper).length}</span> CA cheaper
+          <span className="text-gray-500 dark:text-gray-500">
+            <span className="text-gray-900 dark:text-white font-semibold">{drugs.filter((d) => d.ca_cheaper).length}</span> CA cheaper
           </span>
         </div>
       )}

@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "motion/react";
 import { useState } from "react";
-import { ArrowLeft, CheckSquare, AlertTriangle, Factory, Pill, Dna, Bug, FlaskConical, Target, TestTube, X, ChevronRight } from "lucide-react";
+import { CheckSquare, AlertTriangle, Factory, Pill, Dna, Bug, FlaskConical, Target, TestTube, X, ChevronRight } from "lucide-react";
 import { useNavigate, useLocation } from "react-router";
 import { Header } from "./Header";
 
@@ -130,7 +130,7 @@ export function BountyCards() {
   );
 
   return (
-    <div className="min-h-screen bg-[#05050f] text-gray-100 relative overflow-hidden">
+    <div className="min-h-screen bg-gray-50 dark:bg-[#05050f] text-gray-100 relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-violet-500/5 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-cyan-500/5 rounded-full blur-3xl" />
@@ -139,26 +139,16 @@ export function BountyCards() {
       <Header />
 
       <div className="relative max-w-6xl mx-auto px-4 py-8">
-        <motion.button
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          onClick={() => navigate("/")}
-          className="mb-6 flex items-center gap-2 text-violet-400 hover:text-violet-300 transition-colors text-sm"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          Back to Explorer
-        </motion.button>
-
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           className="mb-10"
         >
-          <h1 className="text-4xl font-bold text-white mb-2">Community Bounties</h1>
-          <p className="text-gray-400">Contribute to the Pharma Space ecosystem and earn rewards</p>
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Community Bounties</h1>
+          <p className="text-sm text-gray-600 dark:text-gray-400">Contribute to the Pharma Space ecosystem and earn rewards</p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {bounties.map((bounty, i) => (
             <motion.div
               key={bounty.id}
@@ -166,40 +156,40 @@ export function BountyCards() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: i * 0.05 }}
               onClick={() => bounty.bountyPage ? setExpandedId(expandedId === bounty.id ? null : bounty.id) : null}
-              className={`bg-[#0a0a14] border rounded-2xl p-6 transition-all ${
+              className={`bg-gray-50 dark:bg-[#0a0a14] border rounded-2xl p-6 transition-all shadow-lg shadow-black/10 dark:shadow-black/20 ${
                 bounty.bountyPage
-                  ? "cursor-pointer hover:border-pink-500/30 hover:shadow-lg hover:shadow-[0_0_15px_rgba(236,72,153,0.15)]"
+                  ? "cursor-pointer hover:border-pink-500/30 hover:shadow-xl hover:shadow-black/10 dark:shadow-black/30"
                   : "cursor-not-allowed opacity-40 grayscale"
               } ${
-                bounty.highPriority ? "border-l-4 border-l-pink-500 border-gray-800" : "border-gray-800"
+                bounty.highPriority ? "border-l-4 border-l-pink-500 border-gray-200 dark:border-gray-800" : "border-gray-200 dark:border-gray-800"
               }`}
             >
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
                   <div className="bg-gradient-to-br from-violet-500 to-pink-500 rounded-xl p-3 shadow-lg shadow-violet-500/10">
-                    <bounty.icon className="w-5 h-5 text-white" />
+                    <bounty.icon className="w-5 h-5 text-gray-900 dark:text-white" />
                   </div>
-                  <h3 className="font-bold text-white leading-tight text-sm">{bounty.title}</h3>
+                  <h3 className="font-semibold text-gray-900 dark:text-white leading-tight text-xl">{bounty.title}</h3>
                 </div>
                 {bounty.id === 2 && (
-                  <span className="px-2 py-1 bg-cyan-500/20 text-cyan-300 text-[10px] font-bold rounded-full uppercase">
+                  <span className="px-2 py-1 bg-cyan-500/20 text-cyan-300 text-xs font-medium rounded-full uppercase">
                     Allocated
                   </span>
                 )}
                 {bounty.highPriority && bounty.bountyPage && bounty.id !== 2 && (
-                  <span className="px-2 py-1 bg-pink-500/20 text-pink-300 text-[10px] font-bold rounded-full uppercase">
+                  <span className="px-2 py-1 bg-pink-500/20 text-pink-300 text-xs font-medium rounded-full uppercase">
                     Priority
                   </span>
                 )}
                 {!bounty.bountyPage && (
-                  <span className="px-2 py-1 bg-gray-500/20 text-gray-400 text-[10px] font-bold rounded-full uppercase whitespace-nowrap">
+                  <span className="px-2 py-1 bg-gray-500/20 text-gray-600 dark:text-gray-400 text-xs font-medium rounded-full uppercase whitespace-nowrap">
                     Coming Soon
                   </span>
                 )}
               </div>
 
 
-              <p className="text-sm text-gray-400 mb-4 line-clamp-3">{bounty.description}</p>
+              <p className="text-sm text-gray-700 dark:text-gray-300 mb-4 line-clamp-3">{bounty.description}</p>
 
               <div className="flex items-center text-xs font-medium">
                 {bounty.bountyPage ? (
@@ -229,21 +219,21 @@ export function BountyCards() {
                 initial={{ opacity: 0, scale: 0.95, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                className="fixed inset-4 md:inset-20 lg:inset-32 bg-[#0a0a14] border border-gray-700 rounded-2xl z-50 overflow-hidden flex flex-col shadow-2xl shadow-violet-500/10"
+                className="fixed inset-4 md:inset-20 lg:inset-32 bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl z-50 overflow-hidden flex flex-col shadow-xl shadow-black/10 dark:shadow-black/30"
               >
                 {(() => {
                   const bounty = bounties.find(b => b.id === expandedId)!;
                   return (
                     <>
-                      <div className="p-6 border-b border-gray-800 flex items-start justify-between bg-gradient-to-r from-violet-500/5 to-transparent">
+                      <div className="p-6 border-b border-gray-200 dark:border-gray-800 flex items-start justify-between bg-gradient-to-r from-violet-500/5 to-transparent">
                         <div className="flex items-center gap-4">
                           <div className="bg-gradient-to-br from-violet-500 to-pink-500 rounded-xl p-3 shadow-lg">
-                            <bounty.icon className="w-6 h-6 text-white" />
+                            <bounty.icon className="w-6 h-6 text-gray-900 dark:text-white" />
                           </div>
                           <div>
-                            <h2 className="text-2xl font-bold text-white">{bounty.title}</h2>
+                            <h2 className="text-2xl font-semibold text-gray-900 dark:text-white">{bounty.title}</h2>
                             {bounty.highPriority && (
-                              <span className="inline-block mt-1 px-2 py-0.5 bg-pink-500/20 text-pink-300 text-xs font-bold rounded-full uppercase">
+                              <span className="inline-block mt-1 px-2 py-0.5 bg-pink-500/20 text-pink-300 text-xs font-medium rounded-full uppercase">
                                 High Priority Bounty
                               </span>
                             )}
@@ -251,9 +241,9 @@ export function BountyCards() {
                         </div>
                         <button
                           onClick={() => setExpandedId(null)}
-                          className="p-2 hover:bg-gray-800 rounded-lg transition-colors"
+                          className="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors"
                         >
-                          <X className="w-5 h-5 text-gray-400" />
+                          <X className="w-5 h-5 text-gray-600 dark:text-gray-400" />
                         </button>
                       </div>
                       
@@ -263,11 +253,11 @@ export function BountyCards() {
                         <Section title="What To Do" content={bounty.whatToDo} />
                         <Section title="Deliverables" content={bounty.deliverables} />
                         
-                        <div className="pt-4 border-t border-gray-800 space-y-3">
+                        <div className="pt-4 border-t border-gray-200 dark:border-gray-800 space-y-3">
                           {bounty.bountyPage && (
                             <button
                               onClick={() => navigate(bounty.bountyPage!, { state: { expandedBountyId: bounty.id } })}
-                              className="w-full py-3 bg-gradient-to-r from-cyan-500 to-violet-500 hover:from-cyan-400 hover:to-violet-400 text-white rounded-xl font-medium transition-colors flex items-center justify-center gap-2"
+                              className="w-full py-3 bg-gradient-to-r from-cyan-500 to-violet-500 hover:from-cyan-400 hover:to-violet-400 text-white rounded-lg font-medium transition-colors flex items-center justify-center gap-2"
                             >
                               View Bounty Page
                               <ChevronRight className="w-4 h-4" />
@@ -278,14 +268,14 @@ export function BountyCards() {
                               href={bounty.bountyUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="w-full py-3 bg-violet-500 hover:bg-violet-600 text-white rounded-xl font-medium transition-colors text-center block"
+                              className="w-full py-3 bg-violet-500 hover:bg-violet-600 text-white rounded-lg font-medium transition-colors text-center block"
                             >
                               Claim This Bounty
                             </a>
                           ) : (
                             <button
                               disabled
-                              className="w-full py-3 bg-gray-700 text-gray-400 rounded-xl font-medium cursor-not-allowed opacity-50"
+                              className="w-full py-3 bg-gray-700 text-gray-600 dark:text-gray-400 rounded-lg font-medium cursor-not-allowed opacity-50"
                             >
                               Claim This Bounty (Not Yet Live)
                             </button>
@@ -307,8 +297,8 @@ export function BountyCards() {
 function Section({ title, content }: { title: string; content: string }) {
   return (
     <div className="border-l-2 border-violet-500/30 pl-4">
-      <h4 className="text-xs font-bold text-violet-400 uppercase tracking-wider mb-2">{title}</h4>
-      <p className="text-sm text-gray-300 leading-relaxed">{content}</p>
+      <h4 className="text-xs font-semibold text-violet-400 uppercase tracking-wider mb-2">{title}</h4>
+      <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{content}</p>
     </div>
   );
 }

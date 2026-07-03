@@ -118,7 +118,7 @@ function SpreadChart({ drugs, onSelect }: DrugTableProps) {
   return (
     <div
       ref={containerRef}
-      className="bg-[#0a0a14] border border-gray-800 rounded-2xl p-4 relative overflow-x-auto"
+      className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl p-4 relative overflow-x-auto shadow-lg shadow-black/10 dark:shadow-black/20"
     >
       <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
         <p className="text-xs text-gray-500">
@@ -127,7 +127,7 @@ function SpreadChart({ drugs, onSelect }: DrugTableProps) {
         <select
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value as any)}
-          className="bg-[#05050f] border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white focus:border-violet-500 focus:outline-none"
+          className="bg-gray-50 dark:bg-[#05050f] border border-gray-200 dark:border-gray-800 rounded-lg px-3 py-1.5 text-xs text-gray-900 dark:text-white focus:border-violet-500 focus:outline-none"
         >
           <option value="ALL">All Drugs ({valid.length})</option>
           <option value="SBD">Brand only ({valid.filter((d) => d.tty === "SBD").length})</option>
@@ -261,7 +261,7 @@ function SpreadChart({ drugs, onSelect }: DrugTableProps) {
 
       {tooltip && (
         <div
-          className="absolute z-20 pointer-events-none bg-[#0c0c1e] border border-gray-700 rounded-xl p-3 shadow-2xl text-xs"
+          className="absolute z-20 pointer-events-none bg-gray-100 dark:bg-[#0c0c1e] border border-gray-200 dark:border-gray-800 rounded-2xl p-3 shadow-xl shadow-black/10 dark:shadow-black/30 text-xs"
           style={{
             left: tooltip.x + 14,
             top:  tooltip.y - 10,
@@ -269,21 +269,21 @@ function SpreadChart({ drugs, onSelect }: DrugTableProps) {
             transform: tooltip.x > 620 ? "translateX(-110%)" : undefined,
           }}
         >
-          <div className="font-semibold text-white text-sm mb-2 leading-tight">
+          <div className="font-semibold text-gray-900 dark:text-white text-sm mb-2 leading-tight">
             {tooltip.drug.drug_name}
           </div>
-          <div className="flex justify-between gap-4 text-gray-400 mb-1">
+          <div className="flex justify-between gap-4 text-gray-600 dark:text-gray-400 mb-1">
             <span>🇺🇸 US (NADAC)</span>
-            <span className="text-white font-mono">${tooltip.drug.us_price?.toFixed(4)}</span>
+            <span className="text-gray-900 dark:text-white font-mono">${tooltip.drug.us_price?.toFixed(4)}</span>
           </div>
-          <div className="flex justify-between gap-4 text-gray-400 mb-1">
+          <div className="flex justify-between gap-4 text-gray-600 dark:text-gray-400 mb-1">
             <span>🇨🇦 CA Best</span>
-            <span className="text-white font-mono">${tooltip.drug.ca_price?.toFixed(4)}</span>
+            <span className="text-gray-900 dark:text-white font-mono">${tooltip.drug.ca_price?.toFixed(4)}</span>
           </div>
           {tooltip.drug.mx_cheapest_price !== null && (
-            <div className="flex justify-between gap-4 text-gray-400 mb-2">
+            <div className="flex justify-between gap-4 text-gray-600 dark:text-gray-400 mb-2">
               <span>🇲🇽 MX Best ({tooltip.drug.mx_cheapest_source})</span>
-              <span className="text-white font-mono">${tooltip.drug.mx_cheapest_price?.toFixed(4)}</span>
+              <span className="text-gray-900 dark:text-white font-mono">${tooltip.drug.mx_cheapest_price?.toFixed(4)}</span>
             </div>
           )}
           <div className={`font-bold text-sm ${countryTextColor(tooltip.drug)}`}>
@@ -292,7 +292,7 @@ function SpreadChart({ drugs, onSelect }: DrugTableProps) {
               ({countryLabel(tooltip.drug)})
             </span>
           </div>
-          <div className="flex items-center gap-1.5 mt-2 pt-2 border-t border-gray-800">
+          <div className="flex items-center gap-1.5 mt-2 pt-2 border-t border-gray-200 dark:border-gray-800">
             <span className={`text-xs px-1.5 py-0.5 rounded-full ${
               tooltip.drug.tty === "SBD"
                 ? "bg-pink-500/20 text-pink-300"
@@ -371,19 +371,19 @@ function DrugTable({ drugs, onSelect }: DrugTableProps) {
     sortKey === key ? (sortDir === "asc" ? " ↑" : " ↓") : "";
 
   return (
-    <div className="bg-[#0a0a14] border border-gray-800 rounded-2xl overflow-hidden">
-      <div className="p-4 border-b border-gray-800 flex flex-wrap gap-4 items-center">
+    <div className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden shadow-lg shadow-black/10 dark:shadow-black/20">
+      <div className="p-4 border-b border-gray-200 dark:border-gray-800 flex flex-wrap gap-4 items-center">
         <input
           type="text"
           placeholder="Search drug name…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="bg-[#05050f] border border-pink-500/30 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 shadow-[0_0_15px_rgba(236,72,153,0.25)] focus:border-pink-500/50 focus:outline-none flex-1 min-w-[200px]"
+          className="bg-gray-50 dark:bg-[#05050f] border border-pink-500/30 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white placeholder-gray-600 shadow-[0_0_15px_rgba(236,72,153,0.25)] focus:border-pink-500/50 focus:outline-none flex-1 min-w-[200px]"
         />
         <select
           value={ttyFilter}
           onChange={(e) => setTtyFilter(e.target.value as any)}
-          className="bg-[#05050f] border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:border-violet-500 focus:outline-none"
+          className="bg-gray-50 dark:bg-[#05050f] border border-gray-200 dark:border-gray-800 rounded-lg px-3 py-2 text-sm text-gray-900 dark:text-white focus:border-violet-500 focus:outline-none"
         >
           <option value="ALL">All Types</option>
           <option value="SBD">Brand (SBD)</option>
@@ -397,35 +397,35 @@ function DrugTable({ drugs, onSelect }: DrugTableProps) {
       <div className="overflow-x-auto">
         <div className="max-h-[560px] overflow-y-auto">
           <table className="w-full text-sm">
-            <thead className="sticky top-0 z-10 bg-[#05050f] text-gray-400">
+            <thead className="sticky top-0 z-10 bg-gray-50 dark:bg-[#05050f] text-xs uppercase tracking-wider text-gray-500">
               <tr>
                 <th
-                  className="text-left p-3 font-medium cursor-pointer hover:text-white select-none"
+                  className="text-left p-3 font-medium cursor-pointer hover:text-gray-900 dark:hover:text-white select-none"
                   onClick={() => toggleSort("name")}
                 >
                   Drug{arrow("name")}
                 </th>
                 <th className="text-left p-3 font-medium">Type</th>
                 <th
-                  className="text-right p-3 font-medium cursor-pointer hover:text-white select-none"
+                  className="text-right p-3 font-medium cursor-pointer hover:text-gray-900 dark:hover:text-white select-none"
                   onClick={() => toggleSort("us_price")}
                 >
                   US Price{arrow("us_price")}
                 </th>
                 <th
-                  className="text-right p-3 font-medium cursor-pointer hover:text-white select-none"
+                  className="text-right p-3 font-medium cursor-pointer hover:text-gray-900 dark:hover:text-white select-none"
                   onClick={() => toggleSort("ca_price")}
                 >
                   CA Price{arrow("ca_price")}
                 </th>
                 <th
-                  className="text-right p-3 font-medium cursor-pointer hover:text-white select-none"
+                  className="text-right p-3 font-medium cursor-pointer hover:text-gray-900 dark:hover:text-white select-none"
                   onClick={() => toggleSort("mx_price")}
                 >
                   MX Price{arrow("mx_price")}
                 </th>
                 <th
-                  className="text-right p-3 font-medium cursor-pointer hover:text-white select-none"
+                  className="text-right p-3 font-medium cursor-pointer hover:text-gray-900 dark:hover:text-white select-none"
                   onClick={() => toggleSort("spread")}
                 >
                   Spread{arrow("spread")}
@@ -436,10 +436,10 @@ function DrugTable({ drugs, onSelect }: DrugTableProps) {
               {filtered.map((d, i) => (
                 <tr
                   key={i}
-                  className="hover:bg-white/5 transition-colors cursor-pointer"
+                  className="hover:bg-white dark:bg-white/5 transition-colors cursor-pointer"
                   onClick={() => onSelect(d)}
                 >
-                  <td className="p-3 text-white">{d.drug_name}</td>
+                  <td className="p-3 text-gray-900 dark:text-white">{d.drug_name}</td>
                   <td className="p-3">
                     <span
                       className={`text-xs px-2 py-0.5 rounded-full ${
@@ -451,13 +451,13 @@ function DrugTable({ drugs, onSelect }: DrugTableProps) {
                       {d.tty}
                     </span>
                   </td>
-                  <td className="p-3 text-right text-gray-300 font-mono text-xs">
+                  <td className="p-3 text-right text-gray-700 dark:text-gray-300 font-mono text-xs">
                     {d.us_price ? `$${d.us_price.toFixed(4)}` : "—"}
                   </td>
-                  <td className="p-3 text-right text-gray-300 font-mono text-xs">
+                  <td className="p-3 text-right text-gray-700 dark:text-gray-300 font-mono text-xs">
                     {d.ca_price ? `$${d.ca_price.toFixed(4)}` : "—"}
                   </td>
-                  <td className="p-3 text-right text-gray-300 font-mono text-xs">
+                  <td className="p-3 text-right text-gray-700 dark:text-gray-300 font-mono text-xs">
                     {d.mx_cheapest_price ? `$${d.mx_cheapest_price.toFixed(4)}` : "—"}
                   </td>
                   <td className="p-3 text-right">
@@ -481,8 +481,8 @@ function DrugTable({ drugs, onSelect }: DrugTableProps) {
 // ─── DrugDetail ───────────────────────────────────────────────────────────────
 function DrugDetail({ drug, onBack }: { drug: Drug; onBack: () => void }) {
   return (
-    <div className="bg-[#0a0a14] border border-gray-800 rounded-2xl overflow-hidden">
-      <div className="p-6 border-b border-gray-800 flex items-center gap-4">
+    <div className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden shadow-lg shadow-black/10 dark:shadow-black/20">
+      <div className="p-6 border-b border-gray-200 dark:border-gray-800 flex items-center gap-4">
         <button
           onClick={onBack}
           className="flex items-center gap-2 text-violet-400 hover:text-violet-300 transition-colors"
@@ -494,7 +494,7 @@ function DrugDetail({ drug, onBack }: { drug: Drug; onBack: () => void }) {
 
       <div className="p-6 space-y-6">
         <div>
-          <h2 className="text-2xl font-bold text-white mb-2">{drug.drug_name}</h2>
+          <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-2">{drug.drug_name}</h2>
           <span
             className={`text-xs px-2 py-0.5 rounded-full ${
               drug.tty === "SBD"
@@ -507,21 +507,21 @@ function DrugDetail({ drug, onBack }: { drug: Drug; onBack: () => void }) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-[#05050f] rounded-xl p-4 border border-gray-800">
+          <div className="bg-gray-50 dark:bg-[#05050f] rounded-2xl p-4 border border-gray-200 dark:border-gray-800">
             <div className="text-sm text-gray-500 mb-1">🇺🇸 US Price (NADAC)</div>
-            <div className="text-2xl font-bold text-white font-mono">
+            <div className="text-2xl font-bold text-gray-900 dark:text-white font-mono">
               {drug.us_price ? `$${drug.us_price.toFixed(4)}` : "N/A"}
             </div>
           </div>
-          <div className="bg-[#05050f] rounded-xl p-4 border border-gray-800">
+          <div className="bg-gray-50 dark:bg-[#05050f] rounded-2xl p-4 border border-gray-200 dark:border-gray-800">
             <div className="text-sm text-gray-500 mb-1">🇨🇦 CA Price (Best USD)</div>
-            <div className="text-2xl font-bold text-white font-mono">
+            <div className="text-2xl font-bold text-gray-900 dark:text-white font-mono">
               {drug.ca_price ? `$${drug.ca_price.toFixed(4)}` : "N/A"}
             </div>
           </div>
-          <div className="bg-[#05050f] rounded-xl p-4 border border-gray-800">
+          <div className="bg-gray-50 dark:bg-[#05050f] rounded-2xl p-4 border border-gray-200 dark:border-gray-800">
             <div className="text-sm text-gray-500 mb-1">🇲🇽 MX Price (Cheapest USD)</div>
-            <div className="text-2xl font-bold text-white font-mono">
+            <div className="text-2xl font-bold text-gray-900 dark:text-white font-mono">
               {drug.mx_cheapest_price ? `$${drug.mx_cheapest_price.toFixed(4)}` : "N/A"}
             </div>
             {drug.mx_cheapest_source && (
@@ -544,9 +544,9 @@ function DrugDetail({ drug, onBack }: { drug: Drug; onBack: () => void }) {
                 { label: "Nova Scotia",   value: drug.ns_price },
                 { label: "Ontario ODB",   value: drug.odb_price },
               ].map(({ label, value }) => (
-                <div key={label} className="bg-[#05050f] rounded-xl p-3 border border-gray-800">
+                <div key={label} className="bg-gray-50 dark:bg-[#05050f] rounded-2xl p-3 border border-gray-200 dark:border-gray-800">
                   <div className="text-xs text-gray-500 mb-1">{label}</div>
-                  <div className="text-lg font-semibold text-white font-mono">
+                  <div className="text-lg font-semibold text-gray-900 dark:text-white font-mono">
                     {value ? `$${value.toFixed(4)}` : "—"}
                   </div>
                 </div>
@@ -564,9 +564,9 @@ function DrugDetail({ drug, onBack }: { drug: Drug; onBack: () => void }) {
                 { label: "SEMAR (Military)",           value: drug.mx_semar_price,   type: "Institutional" },
                 { label: "INPRFM (Psychiatric Inst.)", value: drug.mx_inprfm_price,  type: "Institutional" },
               ].map(({ label, value, type }) => (
-                <div key={label} className="bg-[#05050f] rounded-xl p-3 border border-gray-800">
+                <div key={label} className="bg-gray-50 dark:bg-[#05050f] rounded-2xl p-3 border border-gray-200 dark:border-gray-800">
                   <div className="text-xs text-gray-500 mb-1">{label}</div>
-                  <div className="text-lg font-semibold text-white font-mono">
+                  <div className="text-lg font-semibold text-gray-900 dark:text-white font-mono">
                     {value ? `$${value.toFixed(4)}` : "—"}
                   </div>
                   <div className="text-[10px] text-gray-600 mt-0.5">{type}</div>
@@ -577,8 +577,8 @@ function DrugDetail({ drug, onBack }: { drug: Drug; onBack: () => void }) {
         )}
 
         {drug.spread_percent !== null && (
-          <div className={`p-4 rounded-xl border ${countryBgColor(drug)}`}>
-            <div className="text-sm text-gray-400 mb-1">Price Spread (US vs Cheapest Non-US)</div>
+          <div className={`p-4 rounded-2xl border ${countryBgColor(drug)}`}>
+            <div className="text-sm text-gray-700 dark:text-gray-300 mb-1">Price Spread (US vs Cheapest Non-US)</div>
             <div className={`text-3xl font-bold font-mono ${countryTextColor(drug)}`}>
               {drug.spread_percent > 0 ? "+" : ""}{drug.spread_percent.toFixed(1)}%
             </div>
@@ -621,13 +621,13 @@ function DrugDetail({ drug, onBack }: { drug: Drug; onBack: () => void }) {
             {drug.us_product_name && (
               <div className="text-sm">
                 <span className="text-gray-500">US Product: </span>
-                <span className="text-gray-300">{drug.us_product_name}</span>
+                <span className="text-gray-700 dark:text-gray-300">{drug.us_product_name}</span>
               </div>
             )}
             {drug.ca_product_name && (
               <div className="text-sm">
                 <span className="text-gray-500">CA Product: </span>
-                <span className="text-gray-300">{drug.ca_product_name}</span>
+                <span className="text-gray-700 dark:text-gray-300">{drug.ca_product_name}</span>
               </div>
             )}
           </div>
@@ -639,7 +639,7 @@ function DrugDetail({ drug, onBack }: { drug: Drug; onBack: () => void }) {
               <div className="text-sm text-gray-500 mb-1">NDC Codes ({drug.ndcs.length})</div>
               <div className="flex flex-wrap gap-1">
                 {drug.ndcs.slice(0, 8).map((ndc, i) => (
-                  <span key={i} className="text-xs px-2 py-1 bg-gray-800 text-gray-300 rounded font-mono">
+                  <span key={i} className="text-xs px-2 py-1 bg-gray-800 text-gray-700 dark:text-gray-300 rounded font-mono">
                     {ndc}
                   </span>
                 ))}
@@ -654,7 +654,7 @@ function DrugDetail({ drug, onBack }: { drug: Drug; onBack: () => void }) {
               <div className="text-sm text-gray-500 mb-1">DIN Codes ({drug.dins.length})</div>
               <div className="flex flex-wrap gap-1">
                 {drug.dins.slice(0, 8).map((din, i) => (
-                  <span key={i} className="text-xs px-2 py-1 bg-gray-800 text-gray-300 rounded font-mono">
+                  <span key={i} className="text-xs px-2 py-1 bg-gray-800 text-gray-700 dark:text-gray-300 rounded font-mono">
                     {din}
                   </span>
                 ))}
@@ -669,7 +669,7 @@ function DrugDetail({ drug, onBack }: { drug: Drug; onBack: () => void }) {
         {drug.atc_code && (
           <div className="text-sm">
             <span className="text-gray-500">ATC Code: </span>
-            <span className="text-gray-300 font-mono">{drug.atc_code}</span>
+            <span className="text-gray-700 dark:text-gray-300 font-mono">{drug.atc_code}</span>
           </div>
         )}
       </div>
@@ -741,7 +741,7 @@ export function MarketCrossSectionContent() {
   if (loading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="flex items-center gap-3 text-white/50">
+        <div className="flex items-center gap-3 text-gray-600 dark:text-white/50">
           <div className="w-5 h-5 rounded-full border-2 border-violet-500 border-t-transparent animate-spin" />
           Loading market data…
         </div>
@@ -753,10 +753,10 @@ export function MarketCrossSectionContent() {
   const spreadColor = (v: number) => (v < 0 ? "text-rose-400" : "text-cyan-400");
 
   return (
-    <div className="text-gray-100 relative">
+    <div className="text-gray-900 dark:text-gray-100 relative">
       <div className="relative max-w-6xl mx-auto px-0 py-0">
-        <h2 className="text-2xl font-bold text-white mb-2">Market Index</h2>
-        <p className="text-gray-400 mb-6">Cross-border pharmaceutical pricing analysis — US 🇺🇸 · Canada 🇨🇦 · Mexico 🇲🇽</p>
+        <h2 className="text-2xl font-semibold text-gray-900 dark:text-white mb-2">Market Index</h2>
+        <p className="text-sm text-gray-600 dark:text-gray-400 mb-6">Cross-border pharmaceutical pricing analysis — US 🇺🇸 · Canada 🇨🇦 · Mexico 🇲🇽</p>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
           <StatCard label="Brand (SBD)"         value={stats.brand}      color="text-pink-400"  />
@@ -786,7 +786,7 @@ export function MarketCrossSectionContent() {
                         className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all ${
                           view === v
                             ? "bg-violet-500/20 text-violet-300 border border-violet-500/30"
-                            : "text-gray-500 hover:text-white"
+                            : "text-gray-500 hover:text-gray-900 dark:hover:text-white"
                         }`}
                       >
                         {v === "chart" ? "📊 Chart" : "📋 Table"}
@@ -795,7 +795,7 @@ export function MarketCrossSectionContent() {
                   </div>
 
                   {/* Color Legend */}
-                  <div className="bg-[#0a0a14] border border-gray-800 rounded-xl p-3 flex items-center gap-4 text-xs text-gray-400 flex-wrap">
+                  <div className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl p-3 flex items-center gap-4 text-xs text-gray-600 dark:text-gray-400 flex-wrap shadow-lg shadow-black/10 dark:shadow-black/20">
                     <span className="text-gray-500 font-medium">Color Legend:</span>
                     <span className="flex items-center gap-1.5">
                       <span className="w-3 h-3 rounded-full bg-rose-500 inline-block" />
@@ -830,7 +830,7 @@ export function MarketCrossSectionContent() {
 // Full-page wrapper for standalone /explorer route (backward compatibility)
 export default function MarketCrossSection() {
   return (
-    <div className="min-h-screen bg-[#05050f] text-gray-100 relative overflow-hidden">
+    <div className="min-h-screen bg-gray-50 dark:bg-[#05050f] text-gray-100 relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-violet-500/5 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-cyan-500/5 rounded-full blur-3xl" />
@@ -846,14 +846,14 @@ export default function MarketCrossSection() {
 function StatCard({
   label,
   value,
-  color = "text-white",
+  color = "text-gray-900 dark:text-white",
 }: {
   label: string;
   value: number | string;
   color?: string;
 }) {
   return (
-    <div className="bg-[#0a0a14] border border-gray-800 rounded-2xl p-4">
+    <div className="bg-gray-50 dark:bg-[#0a0a14] border border-gray-200 dark:border-gray-800 rounded-2xl p-4 shadow-lg shadow-black/10 dark:shadow-black/20">
       <div className={`text-2xl font-bold truncate ${color}`}>{value}</div>
       <div className="text-sm text-gray-500 mt-1 leading-tight">{label}</div>
     </div>

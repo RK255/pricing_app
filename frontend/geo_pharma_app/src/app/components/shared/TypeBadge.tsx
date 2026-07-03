@@ -2,9 +2,9 @@ type ProductType = "SCD" | "SBD";
 
 const typeStyles: Record<ProductType, string> = {
   // SCD (generic) = cyan
-  SCD: "bg-cyan-500/15 text-cyan-300 border-cyan-500/20",
+  SCD: "bg-cyan-50 dark:bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-300 dark:border-cyan-500/20",
   // SBD (brand) = amber
-  SBD: "bg-amber-500/15 text-amber-300 border-amber-500/20",
+  SBD: "bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-500/20",
 };
 
 const typeLabels: Record<ProductType, string> = {

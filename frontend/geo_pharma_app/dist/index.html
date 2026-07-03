@@ -9,9 +9,23 @@
       <meta name="description" content="Streamline your project management with intuitive task tracking and collaboration tools designed to boost team productivity and organization." />
       <meta name="robots" content="noindex, nofollow" />
       <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>
-      
-      <script type="module" crossorigin src="/assets/index-D5aMhXiJ.js"></script>
-      <link rel="stylesheet" crossorigin href="/assets/index-CMkQ59X1.css">
+      <!-- Apply saved theme before paint to prevent flash of wrong theme -->
+      <script>
+        (function () {
+          try {
+            var t = localStorage.getItem('geo-pharma-theme');
+            if (t === 'light') {
+              document.documentElement.classList.remove('dark');
+            } else {
+              document.documentElement.classList.add('dark');
+            }
+          } catch (e) {
+            document.documentElement.classList.add('dark');
+          }
+        })();
+      </script>
+      <script type="module" crossorigin src="/assets/index-BG5H0jUW.js"></script>
+      <link rel="stylesheet" crossorigin href="/assets/index-CFoOCSoa.css">
     </head>
 
     <body>

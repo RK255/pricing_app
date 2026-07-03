@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router";
 import { HeaderDropdown } from "./HeaderDropdown";
+import { ThemeToggle } from "./shared/ThemeToggle";
 
 const geoLogo = new URL("../../imports/geo_logo.svg", import.meta.url).href;
 
@@ -23,8 +24,7 @@ export function Header() {
 
   return (
     <div className="relative">
-      <header className="w-full flex items-center gap-3 px-8 py-4 border-b border-white/5"
-        style={{ background: "#05050f" }}>
+      <header className="w-full flex items-center gap-3 px-8 py-4 border-b border-gray-200 dark:border-white/5 bg-white dark:bg-[#05050f]">
         <img
           src={geoLogo}
           alt="Geo"
@@ -32,11 +32,14 @@ export function Header() {
           onClick={handleLogoClick}
         />
         <span
-          className="text-white/30 text-sm font-light tracking-widest uppercase select-none cursor-pointer hover:text-white/50 transition-colors"
+          className="text-gray-500 dark:text-white/30 text-sm font-light tracking-widest uppercase select-none cursor-pointer hover:text-gray-700 dark:hover:text-white/50 transition-colors"
           onClick={handleLogoClick}
         >
           Pharma Space Explorer
         </span>
+        <div className="ml-auto">
+          <ThemeToggle />
+        </div>
       </header>
       <HeaderDropdown open={dropdownOpen} onClose={closeDropdown} />
     </div>

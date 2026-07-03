@@ -17,7 +17,7 @@ export function BackButton({ to, onClick, label, className }: BackButtonProps) {
   return (
     <button
       onClick={onClick}
-      className={`mb-6 flex items-center gap-2 text-violet-400 hover:text-violet-300 transition-colors text-sm ${className ?? ""}`}
+      className={`mb-6 flex items-center gap-2 text-violet-600 dark:text-violet-400 hover:text-violet-500 dark:hover:text-violet-300 transition-colors text-sm ${className ?? ""}`}
     >
       <ArrowLeft className="w-4 h-4" />
       {label}

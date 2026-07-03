@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { useNavigate } from "react-router";
+import { ThemeToggle } from "./shared/ThemeToggle";
 
 const amoxicillinImg = "https://pubchem.ncbi.nlm.nih.gov/image/imagefly.cgi?cid=33613&width=245&height=170";
 const augmentinImg = "https://pubchem.ncbi.nlm.nih.gov/image/imagefly.cgi?cid=23695837&width=245&height=170";
@@ -51,13 +52,14 @@ export function BetaLactamStory() {
   ];
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-8" style={{ background: "#0a1628" }}>
+    <div className="min-h-screen flex items-center justify-center p-8 bg-gray-50 dark:bg-[#0a1628]">
+      <ThemeToggle className="fixed top-4 right-4 z-50" />
       <div className="max-w-7xl w-full">
         <motion.button
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           onClick={() => navigate("/")}
-          className="mb-8 flex items-center gap-2 text-cyan-400 hover:text-cyan-300 transition-colors"
+          className="mb-8 flex items-center gap-2 text-cyan-600 dark:text-cyan-400 hover:text-cyan-500 dark:hover:text-cyan-300 transition-colors"
         >
           <ArrowLeft className="w-5 h-5" />
           Back to Pillars
@@ -68,7 +70,7 @@ export function BetaLactamStory() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-12"
         >
-          <h1 className="text-4xl font-bold text-white mb-4">The Beta-Lactam Story</h1>
+          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">The Beta-Lactam Story</h1>
           <p className="text-xl text-cyan-400">How Augmentin Overcomes Bacterial Resistance</p>
         </motion.div>
 
@@ -91,7 +93,7 @@ export function BetaLactamStory() {
               </div>
 
               {/* Image container */}
-              <div className="relative flex items-center justify-center p-4 bg-white/10">
+              <div className="relative flex items-center justify-center p-4 bg-gray-100 dark:bg-white/10">
                 <img
                   src={panel.image}
                   alt={panel.title}
@@ -143,15 +145,15 @@ export function BetaLactamStory() {
 
               {/* Content */}
               <div className="p-6">
-                <h3 className="text-lg font-semibold text-white mb-3">{panel.title}</h3>
-                <p className="text-sm text-gray-400 leading-relaxed">{panel.description}</p>
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">{panel.title}</h3>
+                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{panel.description}</p>
               </div>
 
               {/* Row transition arrow */}
               {index === 2 && (
                 <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 z-20">
                   <div className="bg-red-500 rounded-full p-2">
-                    <X className="w-6 h-6 text-white" />
+                    <X className="w-6 h-6 text-gray-900 dark:text-white" />
                   </div>
                 </div>
               )}
@@ -168,15 +170,15 @@ export function BetaLactamStory() {
         >
           <div className="flex items-center gap-2">
             <div className="w-4 h-4 rounded-full bg-cyan-400 shadow-lg shadow-cyan-400/50" />
-            <span className="text-sm text-gray-400">Amoxicillin β-lactam ring</span>
+            <span className="text-sm text-gray-600 dark:text-gray-400">Amoxicillin β-lactam ring</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-4 h-4 rounded-full bg-pink-500 shadow-lg shadow-pink-500/50" />
-            <span className="text-sm text-gray-400">Clavulanate ring</span>
+            <span className="text-sm text-gray-600 dark:text-gray-400">Clavulanate ring</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-4 h-4 rounded-full bg-orange-500" />
-            <span className="text-sm text-gray-400">β-lactamase enzyme</span>
+            <span className="text-sm text-gray-600 dark:text-gray-400">β-lactamase enzyme</span>
           </div>
         </motion.div>
       </div>
