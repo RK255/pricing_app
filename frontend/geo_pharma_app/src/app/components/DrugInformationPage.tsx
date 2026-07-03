@@ -151,12 +151,19 @@ interface DinRow {
   };
 }
 
-interface PkgSection { 
-  section_title?: string; 
-  title?: string; 
-  section_content?: string; 
-  content?: string; 
-  section_index?: number; 
+interface PkgSubsection {
+  number: string;
+  title: string;
+  anchor: string;
+}
+
+interface PkgSection {
+  section_title?: string;
+  title?: string;
+  section_content?: string;
+  content?: string;
+  section_index?: number;
+  subsections?: PkgSubsection[];
 }
 
 interface NDCIndexEntry {
@@ -1622,17 +1629,39 @@ export default function DrugInformationPage() {
                     </div>
                     <div className="divide-y divide-gray-800">
                       {sections.map((sec: PkgSection, idx: number) => (
-                        <button
-                          key={idx}
-                          onClick={() => setActiveSection(idx)}
-                          className={`w-full text-left px-3 py-2 text-xs transition-colors ${
-                            activeSection === idx
-                              ? 'bg-violet-500/10 text-violet-300 border-l-2 border-violet-500'
-                              : 'text-gray-600 dark:text-gray-400 hover:bg-gray-800 hover:text-gray-200'
-                          }`}
-                        >
-                          {sec.section_title || sec.title || `Section ${idx + 1}`}
-                        </button>
+                        <div key={idx}>
+                          <button
+                            onClick={() => setActiveSection(idx)}
+                            className={`w-full text-left px-3 py-2 text-xs transition-colors ${
+                              activeSection === idx
+                                ? 'bg-violet-500/10 text-violet-300 border-l-2 border-violet-500'
+                                : 'text-gray-600 dark:text-gray-400 hover:bg-gray-800 hover:text-gray-200'
+                            }`}
+                          >
+                            {sec.section_title || sec.title || `Section ${idx + 1}`}
+                          </button>
+                          {sec.subsections && sec.subsections.length > 0 && (
+                            <div className="ml-3 border-l border-gray-700 dark:border-gray-700">
+                              {sec.subsections.map((sub: PkgSubsection, subIdx: number) => (
+                                <button
+                                  key={subIdx}
+                                  onClick={() => {
+                                    setActiveSection(idx);
+                                    setTimeout(() => {
+                                      const el = document.getElementById(sub.anchor);
+                                      if (el) {
+                                        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                      }
+                                    }, 150);
+                                  }}
+                                  className="w-full text-left px-2 py-1.5 text-xs text-gray-500 dark:text-gray-500 hover:bg-gray-800 hover:text-gray-300 transition-colors"
+                                >
+                                  {sub.number} {sub.title}
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
                       ))}
                     </div>
                   </div>
