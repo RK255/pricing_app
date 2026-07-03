@@ -1,3 +1,101 @@
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+
+/* ── SPL Package Insert Content ─────────────────────────────────────────────── */
+/* Styles for sanitized HTML package-insert content rendered via dangerouslySetInnerHTML.
+   Works in both light and dark themes (dark mode uses .dark ancestor selector
+   matching the @custom-variant dark in theme.css). */
+.spl-content {
+  font-size: 0.875rem;          /* text-sm */
+  line-height: 1.625;
+}
+.spl-content p {
+  margin-bottom: 0.75rem;
+}
+.spl-content strong {
+  font-weight: 600;
+}
+.spl-content em {
+  font-style: italic;
+}
+.spl-content u {
+  text-decoration: underline;
+}
+.spl-content sup,
+.spl-content sub {
+  font-size: 0.75em;
+  line-height: 0;
+}
+.spl-content sup {
+  vertical-align: super;
+}
+.spl-content sub {
+  vertical-align: sub;
+}
+.spl-content h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #7c3aed;              /* violet-600 */
+}
+.dark .spl-content h4 {
+  color: #c4b5fd;              /* violet-300 */
+}
+.spl-content h5 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  margin-bottom: 0.25rem;
+}
+.spl-content ul,
+.spl-content ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+.spl-content ul {
+  list-style: disc;
+}
+.spl-content ol {
+  list-style: decimal;
+}
+.spl-content li {
+  margin-bottom: 0.25rem;
+}
+.spl-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0;
+  font-size: 0.875rem;
+}
+.spl-content th,
+.spl-content td {
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  padding: 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+.spl-content th {
+  font-weight: 600;
+  background: #f3f4f6;          /* gray-100 */
+}
+.dark .spl-content th,
+.dark .spl-content td {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+.dark .spl-content th {
+  background: rgba(255, 255, 255, 0.08);
+}
+.spl-content thead {
+  border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+}
+.dark .spl-content thead {
+  border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+.spl-content tbody tr:nth-child(even) {
+  background: rgba(0, 0, 0, 0.025);
+}
+.dark .spl-content tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.03);
+}

@@ -4,11 +4,12 @@ import { Header } from './Header';
 import { buildIngredientTree } from '../lib/ingredients';
 import type { IngredientNode } from '../lib/ingredients';
 import { CurrencySelector } from './shared/CurrencySelector';
+import DOMPurify from 'dompurify';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 const SPACE_ID       = 'e8173628fb65f0957475a58933040614';
 const GEO_API        = 'https://testnet-api.geobrowser.io/graphql';
-const PKG_API = 'https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug';
+const PKG_API = import.meta.env.VITE_PKG_API || 'https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug';
 const DISPENSING_FEE = 5.00;
 
 // ── Currency conversion (matches Top300Coverage.tsx exactly) ─────────────────
@@ -1178,9 +1179,7 @@ export default function DrugInformationPage() {
 
   const sections = useMemo(() => {
     if (!pkgData?.sections) return [];
-    return [...pkgData.sections].sort((a: PkgSection, b: PkgSection) => 
-      (a.section_index ?? 999) - (b.section_index ?? 999)
-    );
+    return pkgData.sections;
   }, [pkgData]);
 
   const curSec = sections[activeSection];
@@ -1646,9 +1645,15 @@ export default function DrugInformationPage() {
                       </h3>
                     </div>
                     <div className="flex-1 overflow-y-auto p-4">
-                      <pre className="text-xs text-gray-700 dark:text-gray-300 whitespace-pre-wrap font-mono leading-relaxed">
-                        {curContent || 'No content available for this section.'}
-                      </pre>
+                      <div className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed spl-content">
+                        {curContent
+                          ? <div
+                              dangerouslySetInnerHTML={{
+                                __html: DOMPurify.sanitize(curContent)
+                              }}
+                            />
+                          : <p className="text-gray-500 dark:text-gray-400">No content available for this section.</p>}
+                      </div>
                     </div>
                   </div>
                 </div>
