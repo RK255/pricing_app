@@ -13,7 +13,8 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Drug Information", path: "/drug-info",         icon: "💊" },
   { label: "Top 300 Coverage", path: "/top-300-coverage",  icon: "📊" },
   { label: "Bounties",         path: "/bounties",          icon: "🏆" },
-  { label: "Ontology",         path: "/ontology",          icon: "🧬" },
+  { label: "Ontology",         path: "/ontology",         icon: "🧬" },
+  { label: "Admin",            path: "/admin",            icon: "🔧" },
 ];
 
 export const EXTERNAL_LINK = {

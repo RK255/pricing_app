@@ -9,6 +9,11 @@ const SPACE_ID  = 'e8173628fb65f0957475a58933040614';
 const GEO_API   = 'https://testnet-api.geobrowser.io/graphql';
 const PAGE_SIZE = 100;
 
+// Path to canadian_enriched.csv (relative to repo root: pricing/data/Canada/)
+const CANADIAN_ENRICHED_CSV = path.join(__scriptDir, '..', '..', '..', 'data', 'Canada', 'canadian_enriched.csv');
+// Path to matches_v13.2.csv (DIN -> rxcui linkage)
+const CANADIAN_MATCHES_CSV  = path.join(__scriptDir, '..', '..', '..', 'data', 'Canada', 'matches_v13.2.csv');
+
 // Type IDs
 const TYPE_IDS = {
   SCD: 'a844e0f3a48d4e82b234da893aee4291',
@@ -38,6 +43,13 @@ interface ProductEntry {
   type: 'SCD' | 'SBD' | 'CGD' | 'CBD';
   rxcui?: string;
   relatedRxcui?: string;
+  dins?: string[];  // DIN numbers (for Canadian products)
+}
+
+interface CanadianDinEntry {
+  name: string;
+  type: 'CGD' | 'CBD';
+  relatedRxcui?: string;
 }
 
 interface NDCIndex {
@@ -51,7 +63,7 @@ interface NDCIndex {
   ingredientBlacklist: string[];
   usRxcuiToCanadian: Record<string, { cgdIds: string[]; cbdIds: string[] }>;
   canadianProducts: Record<string, ProductEntry>;
-  canadianDins: Record<string, any[]>;
+  canadianDins: Record<string, CanadianDinEntry>;
 }
 
 async function gql(query: string): Promise<any> {
@@ -77,6 +89,94 @@ function loadBlacklist(): Set<string> {
     console.warn('No blacklist found, proceeding without');
     return new Set();
   }
+}
+
+// Parse CSV row handling quoted fields with commas
+function parseCsvLine(line: string): string[] {
+  const fields: string[] = [];
+  let current = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (line[i + 1] === '"') { current += '"'; i++; }
+        else inQuotes = false;
+      } else {
+        current += ch;
+      }
+    } else {
+      if (ch === '"') inQuotes = true;
+      else if (ch === ',') { fields.push(current); current = ''; }
+      else current += ch;
+    }
+  }
+  fields.push(current);
+  return fields;
+}
+
+// Load canadian_enriched.csv → Map<din, {name, type, relatedRxcui?}>
+// Also loads matches_v13.2.csv to build rxcui→[dins] mapping
+function loadCanadianDinsFromCsv(): {
+  enriched: Map<string, { name: string; type: string; brand?: string }>;
+  rxcuiToDins: Map<string, string[]>;
+} {
+  const enriched = new Map<string, { name: string; type: string; brand?: string }>();
+  const rxcuiToDins = new Map<string, string[]>();
+
+  // 1. Load canadian_enriched.csv
+  try {
+    const content = fs.readFileSync(CANADIAN_ENRICHED_CSV, 'utf-8');
+    const lines = content.split('\n').filter(l => l.trim());
+    if (lines.length < 2) throw new Error('CSV has no data rows');
+    const headers = parseCsvLine(lines[0]);
+    const dinIdx = headers.indexOf('din');
+    const typeIdx = headers.indexOf('type');
+    const canonicalIdx = headers.indexOf('canonical');
+    const brandIdx = headers.indexOf('brand_name');
+
+    if (dinIdx === -1) throw new Error('canadian_enriched.csv missing "din" column');
+
+    for (let i = 1; i < lines.length; i++) {
+      const cols = parseCsvLine(lines[i]);
+      const din = (cols[dinIdx] || '').trim();
+      if (!din) continue;
+      enriched.set(din, {
+        name: (cols[canonicalIdx] || '').trim(),
+        type: (cols[typeIdx] || '').trim(),
+        brand: (cols[brandIdx] || '').trim() || undefined,
+      });
+    }
+    console.log(`  Loaded ${enriched.size} DINs from canadian_enriched.csv`);
+  } catch (e: any) {
+    console.warn(`  Could not load canadian_enriched.csv: ${e.message}`);
+  }
+
+  // 2. Load matches_v13.2.csv for rxcui→[dins] mapping
+  try {
+    const content = fs.readFileSync(CANADIAN_MATCHES_CSV, 'utf-8');
+    const lines = content.split('\n').filter(l => l.trim());
+    if (lines.length < 2) throw new Error('matches CSV has no data rows');
+    const headers = parseCsvLine(lines[0]);
+    const dinIdx = headers.indexOf('din');
+    const rxcuiIdx = headers.indexOf('rxcui');
+
+    if (dinIdx === -1 || rxcuiIdx === -1) throw new Error('matches CSV missing din/rxcui columns');
+
+    for (let i = 1; i < lines.length; i++) {
+      const cols = parseCsvLine(lines[i]);
+      const din = (cols[dinIdx] || '').trim();
+      const rxcui = (cols[rxcuiIdx] || '').trim();
+      if (!din || !rxcui) continue;
+      if (!rxcuiToDins.has(rxcui)) rxcuiToDins.set(rxcui, []);
+      rxcuiToDins.get(rxcui)!.push(din);
+    }
+    console.log(`  Loaded ${rxcuiToDins.size} rxcui→DIN mappings from matches_v13.2.csv`);
+  } catch (e: any) {
+    console.warn(`  Could not load matches_v13.2.csv: ${e.message}`);
+  }
+
+  return { enriched, rxcuiToDins };
 }
 
 // Scan US products with Set IDs and RXCUI
@@ -175,8 +275,13 @@ async function scanCanadianProducts(
             relatedRxcui: values(first:1, filter:{propertyId:{in:["${PROP_IDS.RELATED_RXCUI}"]}}) {
               nodes { text }
             }
-            dins: relations(filter:{typeId:{in:["${RELATION_IDS.DINS}"]}}, first:10) {
-              nodes { toEntity { id } }
+            dins: relations(filter:{typeId:{in:["${RELATION_IDS.DINS}"]}}, first:50) {
+              nodes {
+                toEntity {
+                  id
+                  name
+                }
+              }
             }
           }
         }
@@ -191,7 +296,13 @@ async function scanCanadianProducts(
       const productId = edge.node.id;
       const productName = edge.node.name;
       const relatedRxcui = edge.node.relatedRxcui?.nodes?.[0]?.text;
-      const hasDIN = (edge.node.dins?.nodes || []).length > 0;
+      const dinNodes = edge.node.dins?.nodes || [];
+      const hasDIN = dinNodes.length > 0;
+
+      // Extract actual DIN numbers — DIN entity name IS the DIN number string
+      const dinNumbers = dinNodes
+        .map((n: any) => n.toEntity?.name)
+        .filter((name: any) => name && String(name).trim() !== '');
 
       results.set(productId, {
         name: productName.charAt(0).toUpperCase() + productName.slice(1),
@@ -200,7 +311,8 @@ async function scanCanadianProducts(
         hasDIN,
         type: productType,
         relatedRxcui,
-      });
+        dins: dinNumbers,
+      } as any);
     }
 
     page++;
@@ -281,7 +393,7 @@ async function main() {
   
   for (const [id, entry] of canadianProducts) {
     const rxcui = entry.relatedRxcui;
-    if (!rxcui) continue;
+    if (!rxcui || rxcui === 'null') continue;
     
     if (!usRxcuiToCanadian[rxcui]) {
       usRxcuiToCanadian[rxcui] = { cgdIds: [], cbdIds: [] };
@@ -294,6 +406,68 @@ async function main() {
     }
   }
 
+  // ── Build canadianDins from GraphQL DIN entity names + CSV fallback ──────
+  // The canadianDins field maps DIN number → {name, type, relatedRxcui}
+  console.log('\nLoading Canadian DIN data from CSV...');
+  const { enriched, rxcuiToDins } = loadCanadianDinsFromCsv();
+
+  const canadianDins: Record<string, CanadianDinEntry> = {};
+  let dinFromGql = 0, dinFromCsv = 0;
+
+  // 1. Extract DINs directly from GraphQL response (DIN entity names)
+  for (const [, entry] of canadianProducts) {
+    const dinNumbers = (entry as any).dins as string[] | undefined;
+    if (!dinNumbers || dinNumbers.length === 0) continue;
+    for (const din of dinNumbers) {
+      const dinStr = String(din).trim();
+      if (!dinStr) continue;
+      if (!canadianDins[dinStr]) {
+        canadianDins[dinStr] = {
+          name: entry.name,
+          type: entry.type as 'CGD' | 'CBD',
+          relatedRxcui: entry.relatedRxcui && entry.relatedRxcui !== 'null' ? entry.relatedRxcui : undefined,
+        };
+        dinFromGql++;
+      }
+    }
+  }
+
+  // 2. Fallback: use CSV linkage for products where GraphQL didn't return DIN names
+  //    Chain: canadianProduct.relatedRxcui → matches_v13.2.csv → din → canadian_enriched.csv
+  for (const [, entry] of canadianProducts) {
+    const rxcui = entry.relatedRxcui;
+    if (!rxcui || rxcui === 'null') continue;
+    const csvDins = rxcuiToDins.get(rxcui);
+    if (!csvDins) continue;
+    for (const din of csvDins) {
+      if (canadianDins[din]) continue;  // already populated from GraphQL
+      const enrichedEntry = enriched.get(din);
+      canadianDins[din] = {
+        name: enrichedEntry?.name || entry.name,
+        type: entry.type as 'CGD' | 'CBD',
+        relatedRxcui: rxcui,
+      };
+      dinFromCsv++;
+    }
+  }
+
+  // 3. Also add DINs from canadian_enriched.csv that have no GraphQL product
+  //    but DO have a match in matches_v13.2.csv (ensures full DIN coverage)
+  for (const [rxcui, dins] of rxcuiToDins) {
+    for (const din of dins) {
+      if (canadianDins[din]) continue;
+      const enrichedEntry = enriched.get(din);
+      if (!enrichedEntry) continue;
+      canadianDins[din] = {
+        name: enrichedEntry.name,
+        type: enrichedEntry.type.startsWith('cSBD') ? 'CBD' : 'CGD',
+        relatedRxcui: rxcui,
+      };
+    }
+  }
+
+  console.log(`  canadianDins populated: ${Object.keys(canadianDins).length} total (${dinFromGql} from GraphQL, ${dinFromCsv} from CSV fallback)`);
+
   const index: NDCIndex = {
     generatedAt: new Date().toISOString(),
     totalProducts: totalScanned,
@@ -305,7 +479,7 @@ async function main() {
     ingredientBlacklist: Array.from(blacklist),
     usRxcuiToCanadian,
     canadianProducts: canadianProductsRecord,
-    canadianDins: {},
+    canadianDins,
   };
 
   fs.mkdirSync(path.dirname(path.resolve(outputPath)), { recursive: true });
@@ -319,6 +493,7 @@ async function main() {
   console.log(`    Canadian products:     ${canadianProducts.size.toLocaleString()}`);
   console.log(`    With DIN:            ${withDIN.toLocaleString()}`);
   console.log(`    RXCUI mappings:      ${Object.keys(usRxcuiToCanadian).length}`);
+  console.log(`    Canadian DINs:      ${Object.keys(canadianDins).length}`);
   console.log(`    Blacklist:           ${blacklist.size} ingredients`);
   console.log(`    File size:           ${kb} KB`);
 }

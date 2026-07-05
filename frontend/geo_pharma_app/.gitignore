@@ -21,6 +21,12 @@ dist-ssr
 .env.*
 !.env.example
 
+# Amplify local sandbox env & build artifacts (secrets live here)
+amplify/.env
+amplify/.env.*
+amplify/functions/*/dist
+amplify/.amplify
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
