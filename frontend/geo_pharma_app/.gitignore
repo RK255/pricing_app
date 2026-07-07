@@ -51,3 +51,4 @@ coverage
 .temp
 .tmp
 amplify/
+src/app/components/figma/
