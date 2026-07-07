@@ -35,7 +35,7 @@ export function SideDrawer({ open, onClose }: SideDrawerProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 bg-gray-300 dark:bg-black/50 backdrop-blur-sm"
+            className="fixed inset-0 z-40 bg-gray-300/50 dark:bg-black/50 backdrop-blur-sm"
             onClick={onClose}
           />
           {/* Drawer panel */}
@@ -46,7 +46,7 @@ export function SideDrawer({ open, onClose }: SideDrawerProps) {
             animate={{ x: 0 }}
             exit={{ x: "-100%" }}
             transition={{ type: "spring", damping: 30, stiffness: 300 }}
-            className="fixed top-0 left-0 h-full w-60 z-50 flex flex-col pt-8 px-6 bg-gray-100 dark:bg-[#0c0c1e] backdrop-blur-sm border-r border-gray-200 dark:border-white/5"
+            className="fixed top-0 left-0 h-full w-60 z-50 flex flex-col pt-8 px-6 pb-6 bg-gray-100 dark:bg-[#0c0c1e] backdrop-blur-sm border-r border-gray-200 dark:border-white/5"
           >
             {/* Close button */}
             <button
@@ -77,6 +77,16 @@ export function SideDrawer({ open, onClose }: SideDrawerProps) {
             >
               {EXTERNAL_LINK.label}
             </a>
+            {/* Footer Resume link — pinned to bottom, subtle magenta text glow */}
+            <button
+              onClick={() => { navigate("/resume"); onClose(); }}
+              className="mt-auto mb-2 text-left text-gray-600 dark:text-white/45 hover:text-gray-900 dark:hover:text-white transition-colors py-4 text-sm font-medium hover:bg-pink-500/5 border-t border-gray-200/60 dark:border-white/[0.04] [text-shadow:0_0_8px_rgba(236,72,153,0.35)]"
+            >
+              Built by:{" "}
+              <span className="text-pink-500 dark:text-pink-400 [text-shadow:0_0_8px_rgba(236,72,153,0.35)]">
+                @kgrph25509
+              </span>
+            </button>
           </motion.nav>
         </>
       )}

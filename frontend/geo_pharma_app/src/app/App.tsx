@@ -12,6 +12,7 @@ import Top300Coverage      from './components/Top300Coverage';
 import AdminPanel          from './components/AdminPanel';
 import { ProtectedAdmin }  from './components/ProtectedAdmin';
 import { AdminLogin }      from './components/AdminLogin';
+import ResumePage          from './components/ResumePage';
 
 // New bounty 1-pagers (IDs 3-9)
 import { Bounty3AdverseEvents }      from "./components/Bounty3AdverseEvents";
@@ -48,6 +49,7 @@ export default function App() {
           <Route path="/antibiogram-bounty"       element={<Bounty7Antibiogram />} />
           <Route path="/drug-pipeline-bounty"      element={<Bounty8DrugPipeline />} />
           <Route path="/clinical-trials-bounty"   element={<Bounty9ClinicalTrials />} />
+          <Route path="/resume" element={<ResumePage />} />
         </Routes>
       </div>
     </BrowserRouter>
