@@ -232,12 +232,12 @@ export default function ResumePage() {
             <AppCard>
               <p className="text-base text-gray-700 dark:text-gray-300 leading-relaxed">
                 Clinical Pharmacist (PharmD, MBA) and Pharmaceutical Data Engineer with
-                10+ years in clinical pharmacy and managed care. Self-taught technical
+                10+ years in clinical pharmacy and managed care. My self-taught technical
                 portfolio includes a production pharmaceutical knowledge graph platform
                 (RxNorm/DailyMed/NDC ingestion, 3-country cross-border pricing, entity
                 resolution at scale), a RAG memory system with vector search, and
-                multi-agent AI orchestration for autonomous software development.
-                Bridging clinical expertise with AI infrastructure, data engineering, and
+                multi-agent AI orchestration for autonomous software development. My work
+                bridges clinical expertise with AI infrastructure, data engineering, and
                 product development.
               </p>
             </AppCard>
