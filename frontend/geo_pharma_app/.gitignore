@@ -52,3 +52,5 @@ coverage
 .tmp
 amplify/
 src/app/components/figma/
+pnpm-lock.yaml
+pnpm-workspace.yaml
