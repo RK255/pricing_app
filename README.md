@@ -43,17 +43,3 @@ Geo Pharma ingests, normalizes, and connects pharmaceutical data from multiple s
 
 - Node.js 18+
 - npm
-
-pricing/
-├── amplify.yml                    # AWS Amplify build spec
-├── frontend/
-│   └── geo_pharma_app/           # React/Vite application
-│       ├── src/
-│       │   ├── app/components/    # Page components
-│       │   ├── context/          # React context providers
-│       │   ├── hooks/            # Custom hooks
-│       │   ├── lib/              # Utilities and API clients
-│       │   └── styles/           # Global styles
-│       ├── public/data/          # Static data files
-│       └── package.json
-└── docs/                         # Documentation
