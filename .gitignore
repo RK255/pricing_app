@@ -1,48 +1,84 @@
+# Whole directories excluded from public repo
+/data/
+/backend/
+/scripts/
+
 # Dependencies
 node_modules/
 **/node_modules/
 
-# Build output
+# Build output / artifacts
 dist/
 build/
 **/dist/
 **/build/
-
-# Vite cache
 .vite/
 **/.vite/
 
-# Environment files
+# AWS / Amplify local artifacts
+.amplify/
+**/.amplify/
+aws/
+**/aws/
+awscliv2.zip
+amplify/.env
+amplify/.env.*
+amplify/functions/*/dist
+
+# Environment and secrets
 .env
 .env.local
 .env.*.local
+**/.env
+**/.env.local
+**/.env.*.local
+/mnt/fast_raid/server_projects/Geo/graph_workshop/scripts/production/pricing/RELEASE_AUDIT.md*/.env.example
 
-# OS files
+# Python caches and compiled
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Backups / temp / debug
+*.bak
+*.bak.*
+*.tmp
+*.temp
+*.log
+npm-debug.log*
+
+# Archives / design exports
+*.zip
+*.tar.gz
+*.rar
+
+# OS / IDE
 .DS_Store
 Thumbs.db
-
-# IDE files
 .vscode/
 .idea/
 *.swp
 *.swo
 
-# Logs
-*.log
-npm-debug.log*
+# Dev-only audit / research notes
+**/SECURITY_AUDIT.md
+**/DESIGN_AUDIT.md
+**/RESEARCH_BRIEF_*.md
+**/RESUMEPAGE_SPEC.md
+**/RELEASE_AUDIT.md
 
-# Large raw data files (keep scripts, ignore bulky JSON data)
-data/Mexico/profeco/
-data/Mexico/**/*.json
-!data/Mexico/mexican_rxcui_matches.json
-!data/Mexico/mexico_data_summary.json
-!data/Mexico/mexico_matching_summary.json
-!data/Mexico/scd_sbd_cache.json
-!data/Mexico/spanish_english_ingredient_map.json
+# Frontend dev scratch
+**/disconnected-ingredients.json
+**/filters/
 
-# Dev artifacts
-frontend/geo_pharma_app/disconnected-ingredients.json
-frontend/geo_pharma_app/filters/
-
-# Audit reports (local only)
-frontend/geo_pharma_app/SECURITY_AUDIT.md
+# Legacy streamlit/standalone files in frontend root (untracked for public release)
+/frontend/atc_dashboard_v6_clean.py
+/frontend/build_exact_rxcui_index.py
+/frontend/build_pricing_index.py
+/frontend/pricing-calculator.html
+/frontend/pricing_dashboard_v3.py
+/frontend/pricing_index.json
+/frontend/run_streamlit.sh
+/frontend/index.html
+/frontend/geo_logo.svg
