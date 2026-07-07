@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { motion } from "motion/react";
-import { Mail, Code2, Briefcase, GraduationCap, FolderGit2, ArrowLeft, Twitter, Linkedin, Award } from "lucide-react";
+import { Mail, Code2, Briefcase, GraduationCap, FolderGit2, ArrowLeft, Twitter, Linkedin, Github, Award } from "lucide-react";
 import { Header } from "./Header";
 import { AppCard } from "./shared";
 
@@ -218,6 +218,16 @@ export default function ResumePage() {
             >
               <Linkedin className="w-3.5 h-3.5" />
               LinkedIn
+            </a>
+            <a
+              href="https://github.com/RK255"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              className="inline-flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
+            >
+              <Github className="w-3.5 h-3.5" />
+              @RK255
             </a>
           </div>
         </motion.div>
