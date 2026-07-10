@@ -9,7 +9,7 @@ import DOMPurify from 'dompurify';
 // ── Constants ─────────────────────────────────────────────────────────────────
 const SPACE_ID       = 'e8173628fb65f0957475a58933040614';
 const GEO_API        = 'https://testnet-api.geobrowser.io/graphql';
-const PKG_API = import.meta.env.VITE_PKG_API || 'https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug';
+const PKG_API = import.meta.env.VITE_PKG_API || 'https://geopharma-data-west.s3.us-west-2.amazonaws.com/inserts';
 const DISPENSING_FEE = 5.00;
 
 // ── Currency conversion (matches Top300Coverage.tsx exactly) ─────────────────
@@ -561,7 +561,7 @@ async function loadDins(productId: string): Promise<DinData[]> {
 
 async function loadPackage(setId: string): Promise<any | null> {
   try {
-    const r = await fetch(`${PKG_API}/${setId}`);
+    const r = await fetch(`${PKG_API}/${setId}.json`);
     if (r.ok) return r.json();
   } catch (e) {
     console.warn('Failed to load package:', e);
