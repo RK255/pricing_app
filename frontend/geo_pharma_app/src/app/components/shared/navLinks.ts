@@ -14,6 +14,8 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Top 300 Coverage", path: "/top-300-coverage",  icon: "📊" },
   { label: "Bounties",         path: "/bounties",          icon: "🏆" },
   { label: "Ontology",         path: "/ontology",         icon: "🧬" },
+  // Downloads page offline — component retained, link removed from nav
+  // { label: "Downloads",        path: "/downloads",        icon: "⬇️" },
   { label: "Admin",            path: "/admin",            icon: "🔧" },
 ];
 

@@ -13,15 +13,16 @@ import AdminPanel          from './components/AdminPanel';
 import { ProtectedAdmin }  from './components/ProtectedAdmin';
 import { AdminLogin }      from './components/AdminLogin';
 import ResumePage          from './components/ResumePage';
+import DownloadsPage       from './components/DownloadsPage';
 
 // New bounty 1-pagers (IDs 3-9)
 import { Bounty3AdverseEvents }      from "./components/Bounty3AdverseEvents";
 import { Bounty4SupplyChain }        from "./components/Bounty4SupplyChain";
 import { Bounty5OncologyRegimens }  from "./components/Bounty5OncologyRegimens";
 import { Bounty6Biosimilars }       from "./components/Bounty6Biosimilars";
-import { Bounty7Antibiogram }       from "./components/Bounty7Antibiogram";
 import { Bounty8DrugPipeline }       from "./components/Bounty8DrugPipeline";
 import { Bounty9ClinicalTrials }    from "./components/Bounty9ClinicalTrials";
+import { PathogenBountyPage }      from "./components/PathogenBountyPage";
 
 export default function App() {
   return (
@@ -46,10 +47,11 @@ export default function App() {
           <Route path="/supply-chain-bounty"      element={<Bounty4SupplyChain />} />
           <Route path="/oncology-regimens-bounty" element={<Bounty5OncologyRegimens />} />
           <Route path="/biosimilar-bounty"        element={<Bounty6Biosimilars />} />
-          <Route path="/antibiogram-bounty"       element={<Bounty7Antibiogram />} />
+          <Route path="/antibiogram-bounty"       element={<PathogenBountyPage />} />
           <Route path="/drug-pipeline-bounty"      element={<Bounty8DrugPipeline />} />
           <Route path="/clinical-trials-bounty"   element={<Bounty9ClinicalTrials />} />
           <Route path="/resume" element={<ResumePage />} />
+          <Route path="/downloads" element={<DownloadsPage />} />
         </Routes>
       </div>
     </BrowserRouter>

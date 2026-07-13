@@ -223,7 +223,7 @@ const ontologySections: OntologySection[] = [
   },
   {
     id: "adverse-events",
-    title: "Adverse Event Ontology",
+    title: "Adverse Event Ontology Expansion",
     subtitle: "Adding adverse event profiles to drugs at both ingredient and product levels. New 'Adverse Events' property attaches to SBD and SCD entities, linking to AdverseEvent and OrganSystem entities with severity, frequency, MedDRA classification, and FAERS traceability.",
     attachmentPoint: "Layer 1 — Semantic Branded Drug (SBD) & Semantic Clinical Drug (SCD)",
     layers: [
@@ -287,7 +287,7 @@ const ontologySections: OntologySection[] = [
   },
   {
     id: "supply-chain",
-    title: "Supply Chain Ontology",
+    title: "Supply Chain Ontology Expansion",
     subtitle: "Mapping manufacturer → brand → product → ingredient relationships across the US pharmaceutical supply chain. New 'Manufacturer' property on NDC entities, with Manufacturer and Establishment entities linking to existing BN, SBD, and NDC entities via MANUFACTURED_BY, OWNS_BRAND, OPERATES_FACILITY, and PRODUCES_AT relations.",
     attachmentPoint: "Layer 2 — NDC",
     layers: [
@@ -329,7 +329,7 @@ const ontologySections: OntologySection[] = [
   },
   {
     id: "oncology-regimens",
-    title: "Oncology Treatment Regimens",
+    title: "Oncology Treatment Regimens Expansion",
     subtitle: "Grouping oncology drugs into multi-agent treatment protocols. New 'Part of Regimen' property attaches to IN entities, linking to TreatmentRegimen, RegimenComponent, and IndicationContext entities with dosing schedules, sequencing, and NCCN guideline categories.",
     attachmentPoint: "Layer 0 — Ingredient (IN)",
     layers: [
@@ -377,7 +377,7 @@ const ontologySections: OntologySection[] = [
   },
   {
     id: "biosimilars",
-    title: "Biosimilar Reference Product Mapping",
+    title: "Biosimilar Reference Product Mapping Expansion",
     subtitle: "Mapping FDA-approved biosimilars to their reference products with interchangeability status. New 'Biosimilar To' property attaches to SBD entities, linking to existing Precise Ingredient (PIN) entities extended with Purple Book metadata including approval dates, interchangeability status, and BLA pathway classification.",
     attachmentPoint: "Layer 1 — Semantic Branded Drug (SBD)",
     layers: [
@@ -413,9 +413,9 @@ const ontologySections: OntologySection[] = [
     ]
   },
   {
-    id: "antibiogram-resistance",
-    title: "Antibiogram Resistance Patterns",
-    subtitle: "Mapping bacterial pathogens to their resistance profiles against antibiotic classes using CDC antibiogram data. New 'Resistance Profiles' property attaches to IN entities, linking to Pathogen, ResistanceProfile, AntibiogramReport, AntibioticClass, BreakpointStandard, and Geography entities with susceptibility percentages and CLSI breakpoints.",
+    id: "pathogen-coverage",
+    title: "Pathogen Coverage Mapping Expansion",
+    subtitle: "Adding Pathogen entities and linking them to Ingredients via the Treats relational property. New 'Treats' property attaches to IN entities, linking to Pathogen entities with Name, Alias, Resistance Mechanism, and WHO BPPL Priority properties.",
     attachmentPoint: "Layer 0 — Ingredient (IN)",
     layers: [
       {
@@ -427,52 +427,22 @@ const ontologySections: OntologySection[] = [
           {
             name: "Ingredient (IN)",
             propertyCount: 18,
-            properties: ["Semantic clinical drugs", "SMILES", "Pmid", "Multiple ingredients", "Canadian Branded Drugs", "RxCUI", "Semantic branded drugs", "Inchikey", "Tags", "Topics", "Canadian Generic Drugs", "Precise ingredients", "Dose forms", "Brand names", "Brand packs", "NDCs", "Generic packs", "Resistance Profiles"],
-            newProperties: ["Resistance Profiles"],
-            note: "ATTACHMENT POINT — New 'Resistance Profiles' property added. Antibiotic IN entities link to AntibioticClass via BELONGS_TO_CLASS and are tested via ResistanceProfile's TESTED_AGAINST relation."
+            properties: ["Semantic clinical drugs", "SMILES", "Pmid", "Multiple ingredients", "Canadian Branded Drugs", "RxCUI", "Semantic branded drugs", "Inchikey", "Tags", "Topics", "Canadian Generic Drugs", "Precise ingredients", "Dose forms", "Brand names", "Brand packs", "NDCs", "Generic packs", "Treats"],
+            newProperties: ["Treats"],
+            note: "ATTACHMENT POINT — New 'Treats' relational property added. One-to-many: an Ingredient may Treat multiple Pathogen entities. Source attribution required (DailyMed set ID)."
           }
         ]
       },
       {
-        title: "Pathogens, Resistance Profiles & Standards",
-        entityCount: 6,
+        title: "Pathogen",
+        entityCount: 1,
         isNew: true,
         entities: [
           {
             name: "Pathogen",
-            propertyCount: 5,
-            properties: ["Name", "NCBI Taxonomy ID", "Pathogen Phenotype", "Mechanism of Resistance", "CDC AR Threat Level"],
-            note: "NEW ENTITY — Bacterial species/phenotype (e.g., MRSA, CRE, VRE). Links to ResistanceProfile via HAS_RESISTANCE_PROFILE."
-          },
-          {
-            name: "ResistanceProfile",
-            propertyCount: 8,
-            properties: ["Name", "Susceptibility Percent", "Resistance Percent", "Intermediate Percent", "Sample Size", "Report Year", "Isolate Source", "Data Source"],
-            note: "NEW ENTITY — Single susceptibility data point: one pathogen + one antibiotic + one geography + one time period. Links to IN via TESTED_AGAINST, to Geography via REPORTED_IN_GEOGRAPHY, and to AntibiogramReport via PART_OF_REPORT."
-          },
-          {
-            name: "AntibiogramReport",
             propertyCount: 4,
-            properties: ["Name", "Report Year", "Data Source", "Source URL"],
-            note: "NEW ENTITY — Container for a set of resistance profiles from a single source/report period (e.g., CDC NHSN AR Report 2022)."
-          },
-          {
-            name: "AntibioticClass",
-            propertyCount: 1,
-            properties: ["Name"],
-            note: "NEW ENTITY — Class-level grouping for antibiotics (e.g., Glycopeptides, Carbapenems). Maps to ATC J01 hierarchy. Links to BreakpointStandard via HAS_BREAKPOINT."
-          },
-          {
-            name: "BreakpointStandard",
-            propertyCount: 7,
-            properties: ["Name", "Organization", "Breakpoint Version", "S Breakpoint MIC", "I Breakpoint MIC", "R Breakpoint MIC", "Breakpoint Type"],
-            note: "NEW ENTITY — CLSI or EUCAST interpretive criteria (e.g., CLSI M100 32nd Edition). Defines S/I/R thresholds for antibiotic-pathogen pairs."
-          },
-          {
-            name: "Geography",
-            propertyCount: 4,
-            properties: ["Name", "Facility Type", "Geographic Level", "State Code"],
-            note: "NEW ENTITY — Geographic context entity (national, state, facility-level). Enables spatial stratification of resistance data."
+            properties: ["Name", "Alias", "Resistance Mechanism", "WHO BPPL Priority"],
+            note: "NEW ENTITY — Microbial species or resistant variant linked from Ingredient via the Treats relational property. Name: full formal clinical term from NCBI Taxonomy. Alias: clinical shorthand (MRSA, VRE, CRE). Resistance Mechanism: molecular mechanism from CARD or CDC. WHO BPPL Priority: enum Critical, High, Medium (WHO BPPL 2024)."
           }
         ]
       }
@@ -480,7 +450,7 @@ const ontologySections: OntologySection[] = [
   },
   {
     id: "drug-pipeline",
-    title: "Drug Development Pipeline",
+    title: "Drug Development Pipeline Expansion",
     subtitle: "Creating entities for drugs in clinical development. New 'Pipeline Status' property attaches to IN entities via GRADUATES_TO, linking to InvestigationalDrug, ClinicalTrial, DrugTarget, and Sponsor entities with trial metadata, molecular targets, and mechanism of action from ClinicalTrials.gov.",
     attachmentPoint: "Layer 0 — Ingredient (IN)",
     layers: [
@@ -534,8 +504,8 @@ const ontologySections: OntologySection[] = [
   },
   {
     id: "trial-outcomes",
-    title: "Clinical Trial Outcomes Data",
-    subtitle: "Structured storage for clinical trial results. New 'Trial Outcomes' property attaches to SBD entities, linking to TrialOutcome, Endpoint, and StatisticalResult entities with p-values, hazard ratios, confidence intervals, and sample sizes from published landmark trials.",
+    title: "Clinical Trial Outcomes Data Expansion",
+    subtitle: "Adding structured clinical trial results to drugs at the product level. New 'Trial Outcomes' property attaches to SBD entities, linking to TrialOutcome, Endpoint, and StatisticalResult entities with p-values, hazard ratios, confidence intervals, and sample sizes from published landmark trials.",
     attachmentPoint: "Layer 1 — Semantic Branded Drug (SBD)",
     layers: [
       {
@@ -747,6 +717,7 @@ export function OntologyView() {
                   );
                 })}
               </div>
+
             </motion.div>
             </Fragment>
           ))}

@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "motion/react";
 import { useState } from "react";
-import { CheckSquare, AlertTriangle, Factory, Pill, Dna, Bug, FlaskConical, Target, TestTube, X, ChevronRight } from "lucide-react";
+import { CheckSquare, AlertTriangle, Factory, Pill, Dna, Activity, FlaskConical, Target, TestTube, X, ChevronRight } from "lucide-react";
 import { useNavigate, useLocation } from "react-router";
 import { Header } from "./Header";
 
@@ -10,13 +10,15 @@ interface Bounty {
   icon: typeof CheckSquare;
   description: string;
   whyItMatters: string;
-  whatToDo: string;
-  deliverables: string;
+  whatToDo: string[];
+  deliverables: string[];
   highPriority?: boolean;
+  allocated?: boolean;
   bountyPage?: string;
   bountyUrl?: string;
 }
 
+// Cards are ordered to group live (allocated) bounties first, then priority, then planned.
 const bounties: Bounty[] = [
   {
     id: 1,
@@ -24,9 +26,19 @@ const bounties: Bounty[] = [
     icon: CheckSquare,
     description: 'Build the schema for linking drugs to what they treat. Create the "Indicated For" relationship structure at both ingredient and product levels, then populate it for 10 high-volume drugs to prove the pattern.',
     whyItMatters: 'Without indication data, the 16,000 products in the space are just shells. Users cannot answer "What treats hypertension?" or traverse from disease to therapy options. This bridges the Pharma and Disease States pillars.',
-    whatToDo: "Design the ontology (entity types, relationships, properties), identify authoritative data sources, map indications for the top 10 prescribed drugs, and document the pattern for scaling.",
-    deliverables: "Formal schema document, 10 fully-populated drug examples with source attribution, and a contributor guide for extending to the full dataset.",
+    whatToDo: [
+      "Design the ontology: entity types, relationships, and properties for Indicated For",
+      "Identify authoritative data sources for FDA-approved indications",
+      "Map indications for the top 10 prescribed drugs using the Indicated For relationship",
+      "Document the pattern for scaling to the full dataset",
+    ],
+    deliverables: [
+      "Formal schema document for the Indicated For relationship",
+      "10 fully-populated drug examples with source attribution",
+      "Contributor guide for extending to the full dataset",
+    ],
     highPriority: true,
+    allocated: true,
     bountyPage: "/fda-indications-bounty",
     bountyUrl: "https://curator.geobrowser.io/bounty/19f11bc6f1a62ac434936af814d1f8b5/e4f219c39b2d4fb8a7ec74f2fa283639?spaces=19f11bc6f1a62ac434936af814d1f8b5",
   },
@@ -36,20 +48,68 @@ const bounties: Bounty[] = [
     icon: Target,
     description: "Map WHO ATC classification codes to existing Pharma ingredients to enable hierarchical drug class queries and cross-walks to international datasets. Assign all 5 ATC levels to the top 10 ingredients.",
     whyItMatters: "ATC is the global standard for drug categorization. It enables cross-walking to international datasets and querying by mechanism rather than just ingredient name. Currently the space lacks this hierarchical classification.",
-    whatToDo: "Identify ATC codes for top 10 ingredients from WHOCC, create all 5 level entities, establish 'Classified As' relationships, and validate hierarchy queries like 'Show all ACE inhibitors'.",
-    deliverables: "Complete ATC hierarchy for 10 high-volume drugs with all 5 levels populated, relationship schema, and pattern for scaling.",
+    whatToDo: [
+      "Identify ATC codes for the top 10 ingredients from WHOCC",
+      "Create all 5 ATC level entities (Anatomical through Substance)",
+      "Establish Classified As relationships linking ingredients to ATC entities",
+      "Validate hierarchy queries like 'Show all ACE inhibitors'",
+    ],
+    deliverables: [
+      "Complete ATC hierarchy for 10 high-volume drugs with all 5 levels populated",
+      "Classified As relationship schema documented",
+      "Pattern guide for scaling to additional ingredients",
+    ],
     highPriority: true,
+    allocated: true,
     bountyPage: "/atc-bounty",
     bountyUrl: "https://curator.geobrowser.io/bounty/19f11bc6f1a62ac434936af814d1f8b5/3a5443a2d62f4b09918ff06f0013dc0f?spaces=19f11bc6f1a62ac434936af814d1f8b5",
+  },
+  {
+    id: 7,
+    title: "Pathogen Coverage Mapping",
+    icon: Activity,
+    description: "Create Pathogen entities and link them to Ingredients via a Treats relational property. Map 5 antibiotics to the bugs they treat, with resistant variants as separate entities.",
+    whyItMatters: "The Pharma space has 16,000+ drug products but no microbiological context. Users can see amoxicillin exists but cannot query which bacteria it kills. This bounty bridges Ingredients to the microbial world.",
+    whatToDo: [
+      "Create Pathogen entity type with 4 properties: Name, Alias, Resistance Mechanism, WHO BPPL Priority",
+      "Add Treats relational property on Ingredients pointing to Pathogen entities",
+      "Map 5 oral antibiotics to their pathogen coverage per FDA package insert labels",
+      "Create all 14 WHO BPPL 2024 priority pathogens as standalone entities using full formal clinical names from NCBI Taxonomy",
+      "Add Description to each Pathogen entity sourced from authoritative reference (CDC, WHO, NCBI) with URL cited",
+      "Document ontology expansion in Pharma and produce one-page guide",
+    ],
+    deliverables: [
+      "Pathogen entities (all 14 WHO BPPL 2024 priority pathogens + base species)",
+      "5 Ingredients with Treats relationships to covered Pathogens",
+      "Source attribution on each Treats edge citing DailyMed set ID",
+      "Description sourcing methodology documented",
+      "Contributor guide",
+    ],
+    highPriority: true,
+    allocated: true,
+    bountyPage: "/antibiogram-bounty",
+    bountyUrl: "https://curator.geobrowser.io/bounty/19f11bc6f1a62ac434936af814d1f8b5/7fce355f7c0d4a8589f135bc150c7f90",
   },
   {
     id: 3,
     title: "Adverse Event Ontology",
     icon: AlertTriangle,
-    description: "Build the schema for capturing drug side effects. Define how adverse events attach to drugs, express severity and frequency, and link to affected organ systems. Populate a representative sample from FDA FAERS data.",
+    description: "Build the schema for capturing drug side effects. Define AdverseEvent entities linked via Has Adverse Event relationships, express severity and frequency, and link to OrganSystem entities. Populate a representative sample from FDA FAERS data.",
     whyItMatters: 'Every drug has risks. Currently there is no systematic way to query safety profiles or compare adverse events across drug classes. This enables questions like "Which statins have the lowest muscle pain rates?"',
-    whatToDo: "Design AE entities and relationships (drug → AE → severity → organ system), identify FAERS extraction methodology, create a sample set of ~20 adverse events across 5 drugs, and validate query patterns.",
-    deliverables: "AE ontology schema, sample dataset demonstrating all relationship types, data source documentation, and validation that the structure supports meaningful safety queries.",
+    whatToDo: [
+      "Design AdverseEvent entities with severity, frequency, and MedDRA classification",
+      "Define Has Adverse Event relationships from drugs to AdverseEvent entities",
+      "Link AdverseEvent entities to OrganSystem entities via Affects Organ System",
+      "Identify FAERS extraction methodology for adverse event data",
+      "Create a sample set of ~20 adverse events across 5 drugs",
+      "Validate query patterns for safety profile comparisons",
+    ],
+    deliverables: [
+      "AdverseEvent ontology schema with all relationship types",
+      "Sample dataset of ~20 adverse events across 5 drugs",
+      "Data source documentation for FAERS extraction",
+      "Validation that the structure supports meaningful safety queries",
+    ],
     highPriority: true,
     bountyPage: "/adverse-events-bounty",
     bountyUrl: "",
@@ -58,10 +118,23 @@ const bounties: Bounty[] = [
     id: 4,
     title: "Supply Chain Ontology",
     icon: Factory,
-    description: "Build the schema for mapping manufacturer → brand → product → ingredient relationships. Construct complete subgraphs for the top 3 US manufacturers by revenue to establish the pattern.",
+    description: "Build the schema for mapping manufacturer → brand → product → ingredient relationships. Create Manufactured By, Owns Brand, and Produces At relationships linking NDC, Manufacturer, and Establishment entities. Construct complete subgraphs for the top 3 US manufacturers by revenue.",
     whyItMatters: "Drugs do not appear from nowhere. Supply chain visibility enables shortage tracking, recall management, and market analysis. Currently the 16,000 products exist as disconnected entities with no manufacturer context.",
-    whatToDo: "Define the supply chain hierarchy, identify top 3 manufacturers, build complete relationship chains for each, validate against FDA establishment data, and document the extension pattern.",
-    deliverables: "Supply chain ontology schema, three complete manufacturer subgraphs with full relationship chains, source documentation, and pattern guide for additional manufacturers.",
+    whatToDo: [
+      "Define the supply chain hierarchy with Manufacturer and Establishment entity types",
+      "Create Manufactured By, Owns Brand, and Produces At relationships",
+      "Identify the top 3 US manufacturers by revenue",
+      "Build complete relationship chains for each manufacturer",
+      "Validate against FDA establishment registration data",
+      "Document the extension pattern for additional manufacturers",
+    ],
+    deliverables: [
+      "Supply chain ontology schema with all relationship types",
+      "Three complete manufacturer subgraphs with full relationship chains",
+      "Source documentation from FDA establishment data",
+      "Pattern guide for adding additional manufacturers",
+    ],
+    highPriority: true,
     bountyPage: "/supply-chain-bounty",
     bountyUrl: "",
   },
@@ -71,8 +144,18 @@ const bounties: Bounty[] = [
     icon: Pill,
     description: "Group oncology drugs into multi-agent treatment protocols. Map 10 widely-used regimens (e.g., R-CHOP, FOLFOX, AC-T) with their component products, dosing sequences, and line-of-therapy indications using NCCN guidelines and published protocols.",
     whyItMatters: "Oncology treats with combinations, not single drugs. The space currently has individual agents but no visibility into how they combine into curative regimens. This connects products into clinically meaningful treatment patterns.",
-    whatToDo: "Identify 10 standard regimens from authoritative guidelines, map each component product already in the space, create 'Part of Regimen' relationships, and document dosing schedules and indication context.",
-    deliverables: "10 complete regimen subgraphs showing component products and their relationships, guideline source documentation, and schema for additional regimen mapping.",
+    whatToDo: [
+      "Identify 10 standard regimens from authoritative NCCN guidelines",
+      "Map each component product already in the space to its regimen",
+      "Create Part of Regimen relationships linking Ingredients to TreatmentRegimen entities",
+      "Document dosing schedules and indication context for each regimen",
+      "Define RegimenComponent and IndicationContext entity types",
+    ],
+    deliverables: [
+      "10 complete regimen subgraphs showing component products and relationships",
+      "Guideline source documentation for each regimen",
+      "Schema for additional regimen mapping",
+    ],
     bountyPage: "/oncology-regimens-bounty",
     bountyUrl: "",
   },
@@ -80,32 +163,44 @@ const bounties: Bounty[] = [
     id: 6,
     title: "Biosimilar Reference Product Mapping",
     icon: Dna,
-    description: "Group all FDA-approved biosimilars by their reference product. For each biosimilar, capture inactive ingredients, interchangeability status, and approved indications. Build the substitution and equivalence relationships in the graph.",
+    description: "Group all FDA-approved biosimilars by their reference product. For each biosimilar, capture inactive ingredients, interchangeability status, and approved indications. Build the Biosimilar To relationships in the graph using Purple Book data.",
     whyItMatters: "Biosimilars are interchangeable but not identical. Pharmacists need to know substitution eligibility. Clinicians need to see which reference products have biosimilar competition. Currently the space treats biosimilars as unrelated products.",
-    whatToDo: "Identify all FDA-listed biosimilars, map to reference products using Purple Book data, extract inactive ingredients from labels, flag interchangeability status, and create 'Biosimilar To' relationships.",
-    deliverables: "Complete biosimilar-reference product mappings for all US-approved biosimilars, interchangeability flags, inactive ingredient lists, and relationship schema for future biosimilar approvals.",
+    whatToDo: [
+      "Identify all FDA-listed biosimilars from the Purple Book",
+      "Map each biosimilar to its reference product using Biosimilar To relationships",
+      "Extract inactive ingredients from FDA package insert labels",
+      "Flag interchangeability status for each biosimilar",
+      "Create Biosimilar To relationships linking SBD entities to reference products",
+    ],
+    deliverables: [
+      "Complete biosimilar-reference product mappings for all US-approved biosimilars",
+      "Interchangeability flags for each biosimilar",
+      "Inactive ingredient lists extracted from labels",
+      "Relationship schema for future biosimilar approvals",
+    ],
     bountyPage: "/biosimilar-bounty",
-    bountyUrl: "",
-  },
-  {
-    id: 7,
-    title: "Antibiogram Resistance Patterns",
-    icon: Bug,
-    description: "Develop an ontology for antimicrobial resistance data. Map bacterial pathogens to their resistance profiles against antibiotic classes using CDC antibiogram data, creating queryable patterns of which drugs work against which bugs in which contexts.",
-    whyItMatters: "Prescribing antibiotics blindly drives resistance. Local antibiograms guide empiric therapy, but this data is trapped in hospital reports or not aggregated. The space needs bug-drug-resistance relationships to support intelligent prescribing.",
-    whatToDo: "Design the resistance ontology (bug → drug → susceptibility/resistance → geography/time), identify CDC NHSN antibiogram data sources, map top 10 resistant pathogens (MRSA, CRE, VRE) against relevant antibiotic classes, and validate geographic stratification.",
-    deliverables: "Resistance ontology schema, susceptibility/resistance mappings for priority pathogens, CDC data integration pattern, and queryable geographic resistance profiles.",
-    bountyPage: "/antibiogram-bounty",
     bountyUrl: "",
   },
   {
     id: 8,
     title: "Drug Development Pipeline",
     icon: FlaskConical,
-    description: "Create entities for drugs in clinical development. Map Phase 1-3 candidates from ClinicalTrials.gov and company pipelines, linking investigational agents to their targets, indications being pursued, and trial status.",
+    description: "Create entities for drugs in clinical development. Map Phase 1-3 candidates from ClinicalTrials.gov and company pipelines, linking investigational agents to their targets, indications being pursued, and trial status. Define Graduates To relationships for agents that later receive approval.",
     whyItMatters: "The space captures approved drugs but misses what's coming. Pipeline visibility enables forecasting, competitive intelligence, and early awareness of mechanism classes. Today's Phase 3 is tomorrow's approved product.",
-    whatToDo: "Design pipeline entity schema (phase, sponsor, target, indication), extract Phase 2-3 candidates from ClinicalTrials.gov and FDA pipelines, create relationships to targets and disease states, and establish update cadence for status changes.",
-    deliverables: "Pipeline ontology schema, 50+ investigational drug entries with trial status, ClinicalTrials.gov integration pattern, and documentation for maintaining currency as trials progress or fail.",
+    whatToDo: [
+      "Design pipeline entity schema with Phase, Sponsor, Target, and Indication properties",
+      "Extract Phase 2-3 candidates from ClinicalTrials.gov and FDA pipelines",
+      "Create InvestigationalDrug, ClinicalTrial, DrugTarget, and Sponsor entities",
+      "Link investigational agents to targets and disease states",
+      "Define Graduates To relationships for agents that receive approval",
+      "Establish update cadence for status changes as trials progress",
+    ],
+    deliverables: [
+      "Pipeline ontology schema with all entity types",
+      "50+ investigational drug entries with trial status",
+      "ClinicalTrials.gov integration pattern documented",
+      "Documentation for maintaining currency as trials progress or fail",
+    ],
     bountyPage: "/drug-pipeline-bounty",
     bountyUrl: "",
   },
@@ -113,10 +208,21 @@ const bounties: Bounty[] = [
     id: 9,
     title: "Clinical Trial Outcomes Data",
     icon: TestTube,
-    description: "Design storage for structured clinical trial results. Capture endpoints, p-values, confidence intervals, hazard ratios, and sample sizes from published trials, linking outcomes to specific drugs and indications.",
-    whyItMatters: 'Trial registration data (ClinicalTrials.gov) is just metadata. The actual evidence—did the drug work, how well, in how many patients—lives in publications. Without structured outcome data, the space cannot answer "What is the NNT for atorvastatin in primary prevention?" or compare efficacy across drugs.',
-    whatToDo: "Design outcomes ontology (trial → drug → endpoint → result → metric), identify extraction methodology from PubMed and FDA reviews, populate 10 landmark trials with full result sets including primary/secondary endpoints and safety data, and validate query patterns for comparative effectiveness questions.",
-    deliverables: "Trial outcomes ontology schema, 10 complete trial result sets with quantitative outcomes, extraction methodology documentation, and demonstrated queryability for evidence-based comparisons.",
+    description: "Design storage for structured clinical trial results. Capture endpoints, p-values, confidence intervals, hazard ratios, and sample sizes from published trials, linking outcomes to specific drugs and indications via Has Outcome relationships.",
+    whyItMatters: "Trial registration data is just metadata. The actual evidence — did the drug work, how well, in how many patients — lives in publications. Without structured outcome data, the space cannot support comparative effectiveness queries across drugs.",
+    whatToDo: [
+      "Design outcomes ontology with TrialOutcome, Endpoint, and StatisticalResult entities",
+      "Define Has Outcome relationships linking drugs to TrialOutcome entities",
+      "Identify extraction methodology from PubMed and FDA reviews",
+      "Populate 10 landmark trials with full result sets including primary and secondary endpoints",
+      "Validate query patterns for comparative effectiveness questions",
+    ],
+    deliverables: [
+      "Trial outcomes ontology schema with all entity types",
+      "10 complete trial result sets with quantitative outcomes",
+      "Extraction methodology documentation",
+      "Demonstrated queryability for evidence-based comparisons",
+    ],
     bountyPage: "/clinical-trials-bounty",
     bountyUrl: "",
   },
@@ -171,12 +277,12 @@ export function BountyCards() {
                   </div>
                   <h3 className="font-semibold text-gray-900 dark:text-white leading-tight text-xl">{bounty.title}</h3>
                 </div>
-                {bounty.id === 2 && (
+                {bounty.allocated && (
                   <span className="px-2 py-1 bg-cyan-500/20 text-cyan-300 text-xs font-medium rounded-full uppercase">
                     Allocated
                   </span>
                 )}
-                {bounty.highPriority && bounty.bountyPage && bounty.id !== 2 && (
+                {!bounty.allocated && bounty.highPriority && bounty.bountyPage && (
                   <span className="px-2 py-1 bg-pink-500/20 text-pink-300 text-xs font-medium rounded-full uppercase">
                     Priority
                   </span>
@@ -250,8 +356,8 @@ export function BountyCards() {
                       <div className="flex-1 overflow-y-auto p-6 space-y-6">
                         <Section title="Description" content={bounty.description} />
                         <Section title="Why It Matters" content={bounty.whyItMatters} />
-                        <Section title="What To Do" content={bounty.whatToDo} />
-                        <Section title="Deliverables" content={bounty.deliverables} />
+                        <Section title="What To Do" list={bounty.whatToDo} />
+                        <Section title="Deliverables" list={bounty.deliverables} />
                         
                         <div className="pt-4 border-t border-gray-200 dark:border-gray-800 space-y-3">
                           {bounty.bountyPage && (
@@ -294,11 +400,22 @@ export function BountyCards() {
   );
 }
 
-function Section({ title, content }: { title: string; content: string }) {
+function Section({ title, content, list }: { title: string; content?: string; list?: string[] }) {
   return (
     <div className="border-l-2 border-violet-500/30 pl-4">
       <h4 className="text-xs font-semibold text-violet-400 uppercase tracking-wider mb-2">{title}</h4>
-      <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{content}</p>
+      {list ? (
+        <ul className="space-y-2">
+          {list.map((item, idx) => (
+            <li key={idx} className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed flex items-start gap-2">
+              <span className="text-violet-400 mt-0.5 flex-shrink-0">▸</span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">{content}</p>
+      )}
     </div>
   );
 }
