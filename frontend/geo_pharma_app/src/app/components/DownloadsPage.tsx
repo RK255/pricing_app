@@ -1,20 +1,19 @@
+import { useState } from "react";
 import { Link } from "react-router";
 import { motion } from "motion/react";
 import {
   ArrowLeft,
   Monitor,
-  Apple,
-  Terminal,
   Download,
   ExternalLink,
   Package,
-  CheckCircle2,
-  Github,
   ShieldCheck,
   FileText,
   Lock,
   EyeOff,
   WifiOff,
+  Copy,
+  Check,
 } from "lucide-react";
 import { Header } from "./Header";
 import { AppCard } from "./shared";
@@ -23,11 +22,14 @@ import { AppCard } from "./shared";
 
 const APP_VERSION = "v1.0.0";
 
-// GitHub Releases — latest release redirect
-const GITHUB_RELEASES_URL = "https://github.com/RK255/csv-to-sdk/releases/latest";
+// S3 download bucket (us-east-1) — platform binaries are served from here
+const S3_BASE = "https://geopharma-data-bucket.s3.us-east-1.amazonaws.com/downloads";
 
 // GitHub source links for documentation
 const DOCS_BASE = "https://github.com/RK255/csv-to-sdk/blob/main";
+
+// SHA256 checksum for geo-dedup.exe
+const SHA256_CHECKSUM = "89b7d88daff250cd45adadf3c071bfd911c8b112dc14f043ff88e58d175f7543";
 
 interface DocLink {
   title: string;
@@ -63,55 +65,29 @@ const DOCUMENT_LINKS: DocLink[] = [
   },
 ];
 
-interface PlatformInfo {
-  name: string;
-  binaryName: string;
-  icon: typeof Monitor;
-  iconColor: string;
-  instructions: string[];
-}
-
-const PLATFORMS: PlatformInfo[] = [
-  {
-    name: "Windows",
-    binaryName: "geo-dedup.exe",
-    icon: Monitor,
-    iconColor: "text-cyan-400",
-    instructions: [
-      "Download geo-dedup.exe",
-      "Double-click to run, or open Command Prompt and type geo-dedup.exe",
-      "Your browser opens automatically to the web UI",
-    ],
-  },
-  {
-    name: "Linux",
-    binaryName: "geo-dedup-linux",
-    icon: Terminal,
-    iconColor: "text-amber-400",
-    instructions: [
-      "Download geo-dedup-linux",
-      "Make it executable: chmod +x geo-dedup-linux",
-      "Run: ./geo-dedup-linux",
-      "Your browser opens automatically to the web UI",
-    ],
-  },
-  {
-    name: "macOS",
-    binaryName: "geo-dedup-macos",
-    icon: Apple,
-    iconColor: "text-violet-400",
-    instructions: [
-      "Download geo-dedup-macos",
-      "Make it executable: chmod +x geo-dedup-macos",
-      "Run: ./geo-dedup-macos",
-      "Your browser opens automatically to the web UI",
-    ],
-  },
-];
-
 // ── Component ────────────────────────────────────────────────────────────────
 
 export default function DownloadsPage() {
+  const [copied, setCopied] = useState(false);
+
+  const copyChecksum = async () => {
+    try {
+      await navigator.clipboard.writeText(SHA256_CHECKSUM);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback for older browsers
+      const textarea = document.createElement("textarea");
+      textarea.value = SHA256_CHECKSUM;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-[#05050f] text-gray-900 dark:text-white relative overflow-hidden">
       {/* Ambient glow */}
@@ -150,16 +126,6 @@ export default function DownloadsPage() {
               <Package className="w-4 h-4" />
               {APP_VERSION}
             </span>
-            <a
-              href={GITHUB_RELEASES_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors"
-            >
-              <Github className="w-3.5 h-3.5" />
-              GitHub Releases
-              <ExternalLink className="w-3 h-3" />
-            </a>
           </div>
           <p className="text-sm text-gray-600 dark:text-gray-400 mt-3 max-w-2xl leading-relaxed">
             CSV Dedup for Geo — a standalone binary that queries your live Geo
@@ -169,61 +135,96 @@ export default function DownloadsPage() {
           </p>
         </motion.div>
 
-        {/* Platform cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-          {PLATFORMS.map((platform, i) => {
-            const Icon = platform.icon;
-            return (
-              <motion.div
-                key={platform.name}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: 0.05 + i * 0.05 }}
-              >
-                <AppCard hover>
-                  {/* Icon + platform name */}
-                  <div className="flex items-center gap-3 mb-4">
-                    <Icon className={`w-7 h-7 ${platform.iconColor}`} />
-                    <div>
-                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-                        {platform.name}
-                      </h3>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 font-mono">
-                        {platform.binaryName}
-                      </p>
-                    </div>
-                  </div>
+        {/* Windows download card */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.1 }}
+          className="mb-8"
+        >
+          <AppCard hover>
+            {/* Icon + platform name */}
+            <div className="flex items-center gap-3 mb-4">
+              <Monitor className="w-7 h-7 text-cyan-400" />
+              <div>
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
+                  Windows
+                </h3>
+                <p className="text-xs text-gray-500 dark:text-gray-400 font-mono">
+                  geo-dedup.exe
+                </p>
+              </div>
+            </div>
 
-                  {/* Instructions */}
-                  <ul className="space-y-2 mb-4">
-                    {platform.instructions.map((step, j) => (
-                      <li
-                        key={j}
-                        className="text-xs text-gray-700 dark:text-gray-300 flex items-start gap-2 leading-relaxed"
-                      >
-                        <span className="text-violet-500 dark:text-violet-400 mt-0.5 shrink-0">
-                          {j + 1}.
-                        </span>
-                        <span>{step}</span>
-                      </li>
-                    ))}
-                  </ul>
+            {/* Instructions */}
+            <ul className="space-y-2 mb-4">
+              {[
+                "Download geo-dedup.exe",
+                "Double-click to run, or open Command Prompt and type geo-dedup.exe",
+                "Your browser opens automatically to the web UI",
+              ].map((step, j) => (
+                <li
+                  key={j}
+                  className="text-xs text-gray-700 dark:text-gray-300 flex items-start gap-2 leading-relaxed"
+                >
+                  <span className="text-violet-500 dark:text-violet-400 mt-0.5 shrink-0">
+                    {j + 1}.
+                  </span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ul>
 
-                  {/* Download button */}
-                  <a
-                    href={`${GITHUB_RELEASES_URL}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 w-full justify-center text-sm font-medium px-4 py-2.5 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 hover:bg-violet-500/20 transition-colors border border-violet-500/20"
-                  >
-                    <Download className="w-4 h-4" />
-                    Download
-                  </a>
-                </AppCard>
-              </motion.div>
-            );
-          })}
-        </div>
+            {/* Download button */}
+            <a
+              href={`${S3_BASE}/geo-dedup.exe`}
+              download
+              className="inline-flex flex-col items-center gap-1 w-full text-sm font-medium px-4 py-2.5 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 hover:bg-violet-500/20 transition-colors border border-violet-500/20"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Download className="w-4 h-4" />
+                Download
+              </span>
+              <span className="inline-flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 font-normal">
+                <span>95 MB</span>
+                <span className="text-gray-300 dark:text-gray-700">·</span>
+                <span>Windows .exe</span>
+              </span>
+            </a>
+
+            {/* SHA256 Checksum */}
+            <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-800">
+              <div className="flex items-center justify-between mb-2">
+                <label className="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+                  SHA256 Checksum
+                </label>
+                <button
+                  type="button"
+                  onClick={copyChecksum}
+                  className="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400 hover:bg-violet-500/20 transition-colors border border-violet-500/20"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="w-3.5 h-3.5" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      Copy
+                    </>
+                  )}
+                </button>
+              </div>
+              <p className="text-xs font-mono text-gray-700 dark:text-gray-300 break-all leading-relaxed bg-gray-100 dark:bg-gray-800/50 rounded-lg px-3 py-2">
+                {SHA256_CHECKSUM}
+              </p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 leading-relaxed">
+                Verify the integrity of your download by comparing the checksum.
+              </p>
+            </div>
+          </AppCard>
+        </motion.div>
 
         {/* Read-Only / Safety blurb */}
         <motion.div
@@ -257,42 +258,6 @@ export default function DownloadsPage() {
                 </ul>
               </div>
             </div>
-          </AppCard>
-        </motion.div>
-
-        {/* What's Included */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.25 }}
-          className="mb-8"
-        >
-          <h2 className="flex items-center gap-2 text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-4">
-            <CheckCircle2 className="w-4 h-4 text-violet-500 dark:text-violet-400" />
-            What's Included
-          </h2>
-          <AppCard>
-            <ul className="space-y-2">
-              {[
-                "Queries a live Geo space via GraphQL to discover existing entities and relations",
-                "Compares CSV rows against on-chain data and removes duplicates before import",
-                "Fuzzy name matching catches typos and case/whitespace variants (50–100% threshold)",
-                "Outputs deduped CSV files — one per input, original columns preserved",
-                "Built-in web UI on http://localhost:7331 with a 5-step guided workflow",
-                "Standalone binary — no Node.js, Bun, or runtime installation required",
-                "Cross-platform: Windows x64, Linux x64, macOS x64",
-              ].map((feature) => (
-                <li
-                  key={feature}
-                  className="text-sm text-gray-700 dark:text-gray-300 flex items-start gap-2 leading-relaxed"
-                >
-                  <span className="text-violet-500 dark:text-violet-400 mt-0.5 shrink-0">
-                    •
-                  </span>
-                  <span>{feature}</span>
-                </li>
-              ))}
-            </ul>
           </AppCard>
         </motion.div>
 

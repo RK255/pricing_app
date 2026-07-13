@@ -1,0 +1,606 @@
+[
+  [
+    "000900d4-b851-4ac4-80bb-406ff25e5590",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/000900d4-b851-4ac4-80bb-406ff25e5590"
+  ],
+  [
+    "0003458f-352a-46fa-9d99-230daa76ae29",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/0003458f-352a-46fa-9d99-230daa76ae29"
+  ],
+  [
+    "00088ecd-e45d-4080-b124-e66376ad7694",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/00088ecd-e45d-4080-b124-e66376ad7694"
+  ],
+  [
+    "00623958-a8fe-47d1-a0d2-0aa4e2f7966e",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/00623958-a8fe-47d1-a0d2-0aa4e2f7966e"
+  ],
+  [
+    "0baf67c2-c1ef-4b6d-9498-62353e3bcd7a",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/0baf67c2-c1ef-4b6d-9498-62353e3bcd7a"
+  ],
+  [
+    "0bb7af81-62ec-4ae7-8055-89453f7a161d",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/0bb7af81-62ec-4ae7-8055-89453f7a161d"
+  ],
+  [
+    "0bb75602-7eb1-4d4a-9271-c7f84ff552f7",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/0bb75602-7eb1-4d4a-9271-c7f84ff552f7"
+  ],
+  [
+    "0bad97e7-7195-4c2c-96d3-2c7cbfee1686",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/0bad97e7-7195-4c2c-96d3-2c7cbfee1686"
+  ],
+  [
+    "0bb31239-fb77-442a-a9ee-ba61b45e7e68",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/0bb31239-fb77-442a-a9ee-ba61b45e7e68"
+  ],
+  [
+    "0bb322a5-fb92-14de-e063-6294a90a4c1b",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/0bb322a5-fb92-14de-e063-6294a90a4c1b"
+  ],
+  [
+    "0bb3eb8d-05cd-b4cd-e063-6294a90a94bb",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/0bb3eb8d-05cd-b4cd-e063-6294a90a94bb"
+  ],
+  [
+    "0df6fd1e-7d9c-4a38-848c-1e562e211c91",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/0df6fd1e-7d9c-4a38-848c-1e562e211c91"
+  ],
+  [
+    "0dfb11d9-f48d-56ee-e063-6294a90ad256",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/0dfb11d9-f48d-56ee-e063-6294a90ad256"
+  ],
+  [
+    "0df9abaf-3997-4dde-8003-ae3d8d07cf39",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/0df9abaf-3997-4dde-8003-ae3d8d07cf39"
+  ],
+  [
+    "0e002fe8-fa3f-4a7d-84df-0c6e031e6ae4",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/0e002fe8-fa3f-4a7d-84df-0c6e031e6ae4"
+  ],
+  [
+    "0e008f33-70a1-4bc6-b3a0-d45214418ab6",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/0e008f33-70a1-4bc6-b3a0-d45214418ab6"
+  ],
+  [
+    "0df7b210-a7e5-4e83-8dd6-a1e19efdbb80",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/0df7b210-a7e5-4e83-8dd6-a1e19efdbb80"
+  ],
+  [
+    "0df8f1aa-f3ef-9f59-e063-6294a90a0666",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/0df8f1aa-f3ef-9f59-e063-6294a90a0666"
+  ],
+  [
+    "0df8f606-97b3-463c-a132-338cf4630a71",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/0df8f606-97b3-463c-a132-338cf4630a71"
+  ],
+  [
+    "1516d90b-4879-eb2f-e063-6294a90aa914",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/1516d90b-4879-eb2f-e063-6294a90aa914"
+  ],
+  [
+    "1510cf89-a2ec-4ed5-80cb-bae84f9ec0a7",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/1510cf89-a2ec-4ed5-80cb-bae84f9ec0a7"
+  ],
+  [
+    "1515fadd-a7a5-4502-afe2-cfcd50d5bfc8",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/1515fadd-a7a5-4502-afe2-cfcd50d5bfc8"
+  ],
+  [
+    "15179d37-012f-5540-e063-6294a90a0ebd",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/15179d37-012f-5540-e063-6294a90a0ebd"
+  ],
+  [
+    "15144260-ae88-45a0-a940-0e2f7b63e8ca",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/15144260-ae88-45a0-a940-0e2f7b63e8ca"
+  ],
+  [
+    "1514b3b0-7742-4247-b9fd-ea14849d3fdd",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/1514b3b0-7742-4247-b9fd-ea14849d3fdd"
+  ],
+  [
+    "1baca2f6-5b3c-4414-b174-534059e71459",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/1baca2f6-5b3c-4414-b174-534059e71459"
+  ],
+  [
+    "2599d0ba-878f-487e-9580-1fa8e08ccd31",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/2599d0ba-878f-487e-9580-1fa8e08ccd31"
+  ],
+  [
+    "25c11762-1117-e3f7-e063-6294a90ab4dc",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/25c11762-1117-e3f7-e063-6294a90ab4dc"
+  ],
+  [
+    "25c18557-1b00-4dab-e063-6394a90a594c",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/25c18557-1b00-4dab-e063-6394a90a594c"
+  ],
+  [
+    "25c11317-1c61-e26e-e063-6294a90ae3d6",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/25c11317-1c61-e26e-e063-6294a90ae3d6"
+  ],
+  [
+    "25c11317-1c52-e26e-e063-6294a90ae3d6",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/25c11317-1c52-e26e-e063-6294a90ae3d6"
+  ],
+  [
+    "25c1844b-6769-1d46-e063-6394a90af800",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/25c1844b-6769-1d46-e063-6394a90af800"
+  ],
+  [
+    "25c18724-cc17-2b26-e063-6394a90af521",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/25c18724-cc17-2b26-e063-6394a90af521"
+  ],
+  [
+    "2e1f1640-c6ff-456f-8bec-ec3251065f46",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/2e1f1640-c6ff-456f-8bec-ec3251065f46"
+  ],
+  [
+    "3334e3f6-f57c-45f9-9fa5-5ea3f93d335a",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/3334e3f6-f57c-45f9-9fa5-5ea3f93d335a"
+  ],
+  [
+    "3335cdea-f7ff-4e0c-aadf-9e9e4fd64be1",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/3335cdea-f7ff-4e0c-aadf-9e9e4fd64be1"
+  ],
+  [
+    "3332d348-4ef9-47bb-8354-3101244b299b",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/3332d348-4ef9-47bb-8354-3101244b299b"
+  ],
+  [
+    "332ec9c1-4e7d-4051-830e-0d17cacd5d78",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/332ec9c1-4e7d-4051-830e-0d17cacd5d78"
+  ],
+  [
+    "33335063-49a9-4e08-9d77-4cd80e94f021",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/33335063-49a9-4e08-9d77-4cd80e94f021"
+  ],
+  [
+    "339da513-6e2a-8359-e063-6294a90a075c",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/339da513-6e2a-8359-e063-6294a90a075c"
+  ],
+  [
+    "339d390e-0b09-4c42-af1f-9465daa9f7c9",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/339d390e-0b09-4c42-af1f-9465daa9f7c9"
+  ],
+  [
+    "33aab730-8188-4b53-9bc2-f9e0230d1f6a",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/33aab730-8188-4b53-9bc2-f9e0230d1f6a"
+  ],
+  [
+    "33a3e25d-80fa-479f-a419-d9487281deff",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/33a3e25d-80fa-479f-a419-d9487281deff"
+  ],
+  [
+    "339d782e-6060-0c22-e054-00144ff8d46c",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/339d782e-6060-0c22-e054-00144ff8d46c"
+  ],
+  [
+    "339ec0af-c0f0-4115-8cdb-8f052e633f47",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/339ec0af-c0f0-4115-8cdb-8f052e633f47"
+  ],
+  [
+    "34a95450-3f04-4de4-9113-73e7bd5724a0",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/34a95450-3f04-4de4-9113-73e7bd5724a0"
+  ],
+  [
+    "36230cc8-e808-4f74-a27d-4367eecd21f7",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/36230cc8-e808-4f74-a27d-4367eecd21f7"
+  ],
+  [
+    "36248b77-277c-7d66-e063-6394a90ae1e8",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/36248b77-277c-7d66-e063-6394a90ae1e8"
+  ],
+  [
+    "362504fd-2f0a-c097-e063-6394a90ac0fc",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/362504fd-2f0a-c097-e063-6394a90ac0fc"
+  ],
+  [
+    "36238136-c433-445d-9ee2-7e691c971916",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/36238136-c433-445d-9ee2-7e691c971916"
+  ],
+  [
+    "36293885-b2dd-4fba-9748-35a3c9e05078",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/36293885-b2dd-4fba-9748-35a3c9e05078"
+  ],
+  [
+    "36263ccb-c5b2-42e0-bc16-b4b4000671bc",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/36263ccb-c5b2-42e0-bc16-b4b4000671bc"
+  ],
+  [
+    "36241e60-f02a-50a7-e063-6394a90a6390",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/36241e60-f02a-50a7-e063-6394a90a6390"
+  ],
+  [
+    "36f0e735-2204-4109-afe1-5bcf6bd81bf9",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/36f0e735-2204-4109-afe1-5bcf6bd81bf9"
+  ],
+  [
+    "3cab26e4-e377-f26a-e063-6394a90a17af",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/3cab26e4-e377-f26a-e063-6394a90a17af"
+  ],
+  [
+    "44c8bd53-e8fa-4e2d-bf9b-c23e2b820b33",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/44c8bd53-e8fa-4e2d-bf9b-c23e2b820b33"
+  ],
+  [
+    "47ce6fab-be1d-0076-e063-6294a90add63",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/47ce6fab-be1d-0076-e063-6294a90add63"
+  ],
+  [
+    "4920fcf7-5ceb-46e9-82e0-dc508900bb91",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/4920fcf7-5ceb-46e9-82e0-dc508900bb91"
+  ],
+  [
+    "4920401a-cde5-404b-82aa-c3c0e8911065",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/4920401a-cde5-404b-82aa-c3c0e8911065"
+  ],
+  [
+    "491cfed1-0101-2c58-e054-00144ff8d46c",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/491cfed1-0101-2c58-e054-00144ff8d46c"
+  ],
+  [
+    "491a6d77-8a84-c76d-e063-6394a90ac61f",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/491a6d77-8a84-c76d-e063-6394a90ac61f"
+  ],
+  [
+    "491fae66-83b6-4beb-945b-39b9e4e021c5",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/491fae66-83b6-4beb-945b-39b9e4e021c5"
+  ],
+  [
+    "491cb72b-71f2-4df9-99f8-c02d93500103",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/491cb72b-71f2-4df9-99f8-c02d93500103"
+  ],
+  [
+    "491f8433-bcf2-4545-8974-3094fa5b4a29",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/491f8433-bcf2-4545-8974-3094fa5b4a29"
+  ],
+  [
+    "491c4af8-c699-7128-e063-6294a90ae0f9",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/491c4af8-c699-7128-e063-6294a90ae0f9"
+  ],
+  [
+    "491de8ca-07e7-0aa3-e063-6394a90ae36f",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/491de8ca-07e7-0aa3-e063-6394a90ae36f"
+  ],
+  [
+    "4b7cab4b-a610-4fb9-ac31-011975f1b29c",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/4b7cab4b-a610-4fb9-ac31-011975f1b29c"
+  ],
+  [
+    "57a8f9ce-2cce-460e-a5ba-2f448089e602",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/57a8f9ce-2cce-460e-a5ba-2f448089e602"
+  ],
+  [
+    "57a5d86e-5fa5-4bc6-9fe9-ec7d617fadfb",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/57a5d86e-5fa5-4bc6-9fe9-ec7d617fadfb"
+  ],
+  [
+    "57a8dc2b-a3bc-49fa-b605-2330155bdbff",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/57a8dc2b-a3bc-49fa-b605-2330155bdbff"
+  ],
+  [
+    "57a3d112-3f8e-4d23-864f-d834bcf25385",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/57a3d112-3f8e-4d23-864f-d834bcf25385"
+  ],
+  [
+    "57a1a11d-7767-4caf-b98a-75d7561d9165",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/57a1a11d-7767-4caf-b98a-75d7561d9165"
+  ],
+  [
+    "57a47368-d1f6-4d61-a2ee-c5f1fe7ff690",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/57a47368-d1f6-4d61-a2ee-c5f1fe7ff690"
+  ],
+  [
+    "61c20cf5-538c-be22-e053-2a91aa0abbf7",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/61c20cf5-538c-be22-e053-2a91aa0abbf7"
+  ],
+  [
+    "61c79619-c0fe-4b93-9157-fb2e1e134f90",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/61c79619-c0fe-4b93-9157-fb2e1e134f90"
+  ],
+  [
+    "61c0381e-828f-42c6-ba52-3cb1a5d1917e",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/61c0381e-828f-42c6-ba52-3cb1a5d1917e"
+  ],
+  [
+    "61c7391c-bc19-4dc3-a3a0-56161da9946d",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/61c7391c-bc19-4dc3-a3a0-56161da9946d"
+  ],
+  [
+    "61c75d90-7c0a-4f0d-9917-3fea39b2f725",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/61c75d90-7c0a-4f0d-9917-3fea39b2f725"
+  ],
+  [
+    "61c3866e-401d-48b3-a0d2-1e24a33ab512",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/61c3866e-401d-48b3-a0d2-1e24a33ab512"
+  ],
+  [
+    "61c48acc-f589-40d3-b289-b777db5551db",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/61c48acc-f589-40d3-b289-b777db5551db"
+  ],
+  [
+    "61bf535a-3ed5-4c50-b285-6dcee0624c2d",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/61bf535a-3ed5-4c50-b285-6dcee0624c2d"
+  ],
+  [
+    "61c41686-81af-4000-94bc-3cf9e71b0f18",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/61c41686-81af-4000-94bc-3cf9e71b0f18"
+  ],
+  [
+    "61c29f52-7dcd-44ac-a8aa-4f54f0901f04",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/61c29f52-7dcd-44ac-a8aa-4f54f0901f04"
+  ],
+  [
+    "61d4f671-10a2-4aff-8012-e9d4fecf15cc",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/61d4f671-10a2-4aff-8012-e9d4fecf15cc"
+  ],
+  [
+    "61da0382-e6a8-4d1f-b6fa-1245eb211e3a",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/61da0382-e6a8-4d1f-b6fa-1245eb211e3a"
+  ],
+  [
+    "61da368a-f848-4342-b857-48ebc032cc72",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/61da368a-f848-4342-b857-48ebc032cc72"
+  ],
+  [
+    "70987d06-d206-445f-bd0d-5e1345b8465c",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/70987d06-d206-445f-bd0d-5e1345b8465c"
+  ],
+  [
+    "70a304d9-755b-40a2-a48e-491c8355410c",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/70a304d9-755b-40a2-a48e-491c8355410c"
+  ],
+  [
+    "70a5537c-a364-4dae-8ab2-8ca0cbfd11b7",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/70a5537c-a364-4dae-8ab2-8ca0cbfd11b7"
+  ],
+  [
+    "70a7a4bf-2f02-6deb-e053-2991aa0ae87f",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/70a7a4bf-2f02-6deb-e053-2991aa0ae87f"
+  ],
+  [
+    "70996a9d-4a4f-4ed1-ab07-130486aa14ab",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/70996a9d-4a4f-4ed1-ab07-130486aa14ab"
+  ],
+  [
+    "70a7d1b6-a460-43c9-8aed-519f0cdd558b",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/70a7d1b6-a460-43c9-8aed-519f0cdd558b"
+  ],
+  [
+    "76fa24d0-731e-4fde-9ad6-c4c890b816b4",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/76fa24d0-731e-4fde-9ad6-c4c890b816b4"
+  ],
+  [
+    "7fa4ab07-3d8e-4300-91f3-b1e17cba8691",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/7fa4ab07-3d8e-4300-91f3-b1e17cba8691"
+  ],
+  [
+    "8a24cd42-a867-47fe-85d5-b5ce897d3eb4",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/8a24cd42-a867-47fe-85d5-b5ce897d3eb4"
+  ],
+  [
+    "96f9cf69-cb5a-4cb6-8bd7-1908845059d4",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/96f9cf69-cb5a-4cb6-8bd7-1908845059d4"
+  ],
+  [
+    "96f92c82-a79a-4d7e-ba0c-5ea67e2b6e86",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/96f92c82-a79a-4d7e-ba0c-5ea67e2b6e86"
+  ],
+  [
+    "96fd37fb-c3ff-413f-b2c8-50754f320ecc",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/96fd37fb-c3ff-413f-b2c8-50754f320ecc"
+  ],
+  [
+    "96f914fa-1ef4-4783-9dda-9d25a55f700a",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/96f914fa-1ef4-4783-9dda-9d25a55f700a"
+  ],
+  [
+    "96f9caa3-0d36-4d99-8c6f-0da5b0d03527",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/96f9caa3-0d36-4d99-8c6f-0da5b0d03527"
+  ],
+  [
+    "96f8c42c-db34-43b0-a891-33dd8e39e74f",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/96f8c42c-db34-43b0-a891-33dd8e39e74f"
+  ],
+  [
+    "96fd64db-a1fa-4751-9b8a-091efc0c9614",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/96fd64db-a1fa-4751-9b8a-091efc0c9614"
+  ],
+  [
+    "97007188-43fe-416c-a87b-6ccc4d9ae2ec",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/97007188-43fe-416c-a87b-6ccc4d9ae2ec"
+  ],
+  [
+    "ADB54FE50FCC4A01AFC64AA3D3DB45BB",
+    "404 Client Error: Not Found for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/ADB54FE50FCC4A01AFC64AA3D3DB45BB"
+  ],
+  [
+    "Bed3c03f4-2829-423f-a595-dc09c9cc0e40",
+    "404 Client Error: Not Found for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/Bed3c03f4-2829-423f-a595-dc09c9cc0e40"
+  ],
+  [
+    "Le72300d9-89b4-48c7-98a5-ea5d7772305e",
+    "404 Client Error: Not Found for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/Le72300d9-89b4-48c7-98a5-ea5d7772305e"
+  ],
+  [
+    "L32a4888a-b07d-4dcc-9c41-1fde50c50419",
+    "404 Client Error: Not Found for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/L32a4888a-b07d-4dcc-9c41-1fde50c50419"
+  ],
+  [
+    "L51b031a0-bc40-4159-a434-d48c3eadd2ca",
+    "404 Client Error: Not Found for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/L51b031a0-bc40-4159-a434-d48c3eadd2ca"
+  ],
+  [
+    "Lf69f100f-c766-490f-9143-5e8e0c8cb7c9",
+    "404 Client Error: Not Found for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/Lf69f100f-c766-490f-9143-5e8e0c8cb7c9"
+  ],
+  [
+    "a63b4264-d94a-5405-e053-2995a90aea16",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/a63b4264-d94a-5405-e053-2995a90aea16"
+  ],
+  [
+    "a638c34c-3f1c-ae17-e053-2995a90a1c45",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/a638c34c-3f1c-ae17-e053-2995a90a1c45"
+  ],
+  [
+    "a63b75e9-08a9-a366-e053-2995a90af247",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/a63b75e9-08a9-a366-e053-2995a90af247"
+  ],
+  [
+    "a63be465-fced-63ff-e053-2995a90a87c7",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/a63be465-fced-63ff-e053-2995a90a87c7"
+  ],
+  [
+    "a63d3ace-768f-4e1b-a5e9-dad1817453b9",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/a63d3ace-768f-4e1b-a5e9-dad1817453b9"
+  ],
+  [
+    "a63da38d-1fea-4ee0-a70b-55c891a5ebcc",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/a63da38d-1fea-4ee0-a70b-55c891a5ebcc"
+  ],
+  [
+    "a639e726-13ce-4d8e-b6c9-e3c4844d08d5",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/a639e726-13ce-4d8e-b6c9-e3c4844d08d5"
+  ],
+  [
+    "a63e19c0-a093-e896-e053-2a95a90a7ccd",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/a63e19c0-a093-e896-e053-2a95a90a7ccd"
+  ],
+  [
+    "a63933b3-1a84-2d15-e053-2995a90accf0",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/a63933b3-1a84-2d15-e053-2995a90accf0"
+  ],
+  [
+    "ad6667c4-25c6-ac75-e053-2995a90a24b0",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/ad6667c4-25c6-ac75-e053-2995a90a24b0"
+  ],
+  [
+    "ae4d5ae2-3cb6-7a8e-e053-2a95a90a98d0",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/ae4d5ae2-3cb6-7a8e-e053-2a95a90a98d0"
+  ],
+  [
+    "ae49a5a2-2393-45c1-8ee0-ce45458495a4",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/ae49a5a2-2393-45c1-8ee0-ce45458495a4"
+  ],
+  [
+    "ae4f565a-26fb-4b1d-a9c6-944bdbba5d3c",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/ae4f565a-26fb-4b1d-a9c6-944bdbba5d3c"
+  ],
+  [
+    "ae4a0426-361a-e3e4-e053-2a95a90ad47f",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/ae4a0426-361a-e3e4-e053-2a95a90ad47f"
+  ],
+  [
+    "ae49ddc6-26f0-7f92-e053-2995a90ab2f9",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/ae49ddc6-26f0-7f92-e053-2995a90ab2f9"
+  ],
+  [
+    "ae4c6f43-6ead-0e7d-e053-2995a90a8ba7",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/ae4c6f43-6ead-0e7d-e053-2995a90a8ba7"
+  ],
+  [
+    "ae50185c-6b1b-e630-e053-2995a90a9640",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/ae50185c-6b1b-e630-e053-2995a90a9640"
+  ],
+  [
+    "b1913d77-e243-f983-e053-2995a90a8531",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/b1913d77-e243-f983-e053-2995a90a8531"
+  ],
+  [
+    "b6fb78e0-2a28-ab01-e053-2a95a90a3c76",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/b6fb78e0-2a28-ab01-e053-2a95a90a3c76"
+  ],
+  [
+    "b9abaf64-760d-43e0-8669-a9ca70feab11",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/b9abaf64-760d-43e0-8669-a9ca70feab11"
+  ],
+  [
+    "b9aea421-ae9b-439a-90a3-07a0a50e835d",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/b9aea421-ae9b-439a-90a3-07a0a50e835d"
+  ],
+  [
+    "b9b3178e-ee8e-0f36-e053-2a95a90a1b8a",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/b9b3178e-ee8e-0f36-e053-2a95a90a1b8a"
+  ],
+  [
+    "b9af1bef-b719-454e-9e91-312ebfc4aa13",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/b9af1bef-b719-454e-9e91-312ebfc4aa13"
+  ],
+  [
+    "d56782c1-b23c-47a9-82cb-d7dbb0ac7aa3",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/d56782c1-b23c-47a9-82cb-d7dbb0ac7aa3"
+  ],
+  [
+    "e72f98ab-a657-455d-83ed-ad2a6d01a249",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/e72f98ab-a657-455d-83ed-ad2a6d01a249"
+  ],
+  [
+    "e72f2ad6-f3cb-418d-9ff3-d857cfbe0c21",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/e72f2ad6-f3cb-418d-9ff3-d857cfbe0c21"
+  ],
+  [
+    "e73010ae-291d-6adf-e053-2a95a90a8aea",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/e73010ae-291d-6adf-e053-2a95a90a8aea"
+  ],
+  [
+    "e72ae48f-e4ec-458b-ae2b-bd6cb98552f9",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/e72ae48f-e4ec-458b-ae2b-bd6cb98552f9"
+  ],
+  [
+    "e99e1446-9c85-478c-9e23-a5f4104bbd22",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/e99e1446-9c85-478c-9e23-a5f4104bbd22"
+  ],
+  [
+    "e9a3cb81-2d45-4fc2-80f9-7fde71b3e81d",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/e9a3cb81-2d45-4fc2-80f9-7fde71b3e81d"
+  ],
+  [
+    "e9a53a2c-c5e8-48ba-97d9-c1e3cbd8da4b",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/e9a53a2c-c5e8-48ba-97d9-c1e3cbd8da4b"
+  ],
+  [
+    "e9a7ef4a-40ac-464d-97e0-797937c59600",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/e9a7ef4a-40ac-464d-97e0-797937c59600"
+  ],
+  [
+    "e99f2041-2543-4331-9f54-9eea179f94d2",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/e99f2041-2543-4331-9f54-9eea179f94d2"
+  ],
+  [
+    "e9a1ae6e-e080-4595-ba0f-0458c1e7e34d",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/e9a1ae6e-e080-4595-ba0f-0458c1e7e34d"
+  ],
+  [
+    "ee21518e-b3ed-405a-ac3b-bfe753893dba",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/ee21518e-b3ed-405a-ac3b-bfe753893dba"
+  ],
+  [
+    "ee1e1df9-74c6-d24b-e053-2a95a90a43d3",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/ee1e1df9-74c6-d24b-e053-2a95a90a43d3"
+  ],
+  [
+    "ee248dfd-7aa7-7dcc-e053-2995a90af19f",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/ee248dfd-7aa7-7dcc-e053-2995a90af19f"
+  ],
+  [
+    "ee227c52-2cd8-4a06-a2de-a257f1f4732a",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/ee227c52-2cd8-4a06-a2de-a257f1f4732a"
+  ],
+  [
+    "f05bb280-6736-4215-be5b-0e5f7991cd87",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/f05bb280-6736-4215-be5b-0e5f7991cd87"
+  ],
+  [
+    "f05e381f-850d-42ea-9dd8-6d1f8dac4f62",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/f05e381f-850d-42ea-9dd8-6d1f8dac4f62"
+  ],
+  [
+    "f05bce21-d5b0-49d4-baa1-e0ee66cb7f35",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/f05bce21-d5b0-49d4-baa1-e0ee66cb7f35"
+  ],
+  [
+    "f05b45e2-2fcd-631e-e053-2995a90ad334",
+    "500 Server Error: Internal Server Error for url: https://552lhvyd6l.execute-api.us-west-2.amazonaws.com/default/geopharma-api/drug/f05b45e2-2fcd-631e-e053-2995a90ad334"
+  ]
+]
