@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { loadIngredients } from "../lib/ingredients";
 import type { Ingredient } from "../lib/ingredients";
 import { buildIngredientTree } from "../lib/ingredients";
+import { GEO_GRAPHQL_URL } from "../lib/geoConfig";
 import { SideDrawer } from "./SideDrawer";
 import { NAV_LINKS } from "./shared/navLinks";
 import { ThemeToggle } from "./shared/ThemeToggle";
@@ -192,7 +193,7 @@ export function LandingPage() {
     console.log('Looking up ingredient for product:', product.id);
   
     try {
-      const r = await fetch('https://testnet-api.geobrowser.io/graphql', {
+      const r = await fetch(GEO_GRAPHQL_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

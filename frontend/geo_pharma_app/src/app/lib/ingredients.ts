@@ -1,6 +1,9 @@
-const GEO_API    = 'https://testnet-api.geobrowser.io/graphql';
-const SPACE_ID   = 'e8173628fb65f0957475a58933040614';
-const CACHE_KEY  = 'geo_pharma_ingredients_v6';
+import { GEO_GRAPHQL_URL, SPACE_ID } from './geoConfig';
+
+// Bumped v6 -> v7 to invalidate localStorage cache entries that were fetched
+// from the old endpoint (testnet-api.geobrowser.io). Without this, users would
+// see stale cached data until the 1hr TTL expired.
+const CACHE_KEY  = 'geo_pharma_ingredients_v7';
 const CACHE_TTL  = 60 * 60 * 1000;
 
 export interface Ingredient {

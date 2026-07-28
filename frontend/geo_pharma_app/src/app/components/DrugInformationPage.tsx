@@ -7,8 +7,9 @@ import { CurrencySelector } from './shared/CurrencySelector';
 import DOMPurify from 'dompurify';
 
 // ── Constants ─────────────────────────────────────────────────────────────────
-const SPACE_ID       = 'e8173628fb65f0957475a58933040614';
-const GEO_API        = 'https://testnet-api.geobrowser.io/graphql';
+import { GEO_GRAPHQL_URL, SPACE_ID } from '../lib/geoConfig';
+
+const GEO_API        = GEO_GRAPHQL_URL;
 const PKG_API = import.meta.env.VITE_PKG_API || 'https://geopharma-data-west.s3.us-west-2.amazonaws.com/inserts';
 const DISPENSING_FEE = 5.00;
 

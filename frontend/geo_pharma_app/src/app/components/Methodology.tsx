@@ -1,5 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { ThemeToggle } from "./shared/ThemeToggle";
+import {
+  GEO_GRAPHQL_URL,
+  NDC_TYPE_ID,
+  DIN_TYPE_ID,
+  US_LABELER,
+  CA_LABELER,
+  NDC11_PROP,
+} from "../lib/geoConfig";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface Drug {
@@ -408,12 +416,7 @@ function SpreadAnalysis({ drugs }: { drugs: Drug[] }) {
 
 // ─── Drug Detail ──────────────────────────────────────────────────────────────
 // ── Geo constants (manufacturer lookup) ───────────────────────────────────
-const GEO_GRAPHQL  = 'https://testnet-api.geobrowser.io/graphql';
-const NDC_TYPE_ID  = '285d054d3b524cd2bce119f2d796b259';
-const DIN_TYPE_ID  = 'd3562354d6d044d298d2eac2f4db91ff';
-const US_LABELER   = 'a1ddd4b931e743aa8a4bf3ae90dd89b5';
-const CA_LABELER   = '6bcb4ebd7d334048be2750800b27cb14';
-const NDC11_PROP   = '1d9b05ec0ad24423a71257f9ad2e5a26';
+const GEO_GRAPHQL  = GEO_GRAPHQL_URL;
 
 function DrugDetail({ drug }: { drug: Drug | null }) {
   const [mfrMap, setMfrMap]         = useState<Map<string, string | null>>(new Map());
