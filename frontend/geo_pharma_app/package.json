@@ -95,7 +95,11 @@
   },
   "pnpm": {
     "overrides": {
-      "vite": "6.3.5"
+      "vite": "6.3.5",
+      "postcss": "8.5.34"
     }
+  },
+  "overrides": {
+    "postcss": "8.5.34"
   }
 }
