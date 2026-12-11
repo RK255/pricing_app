@@ -14,10 +14,10 @@
 /** Geo Testnet GraphQL endpoint (v0.20.0). Canonical source: geo-sdk GeoTestnetConfig.apiOrigin. */
 export const GEO_GRAPHQL_URL: string =
   import.meta.env.VITE_GEO_GRAPHQL_URL ||
-  'https://testnet-api-v2.geobrowser.io/graphql';
+  'https://api-testnet.geobrowser.io/graphql';
 
-/** Pharma DAO space ID on Geo Testnet (unchanged across the v0.20.0 migration). */
-export const SPACE_ID = 'e8173628fb65f0957475a58933040614';
+/** Pharma DAO space ID on Geo Testnet (re-keyed in the v0.20.0 migration). */
+export const SPACE_ID = '19f11bc6f1a62ac434936af814d1f8b5';
 
 // ── Space-specific type / property UUIDs (unchanged across v0.20.0) ───────────
 export const NDC_TYPE_ID  = '285d054d3b524cd2bce119f2d796b259';
