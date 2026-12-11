@@ -14,7 +14,7 @@ export interface Ingredient {
 }
 
 async function gql(query: string): Promise<any> {
-  const r = await fetch(GEO_API, {
+  const r = await fetch(GEO_GRAPHQL_URL, {
     method:  'POST',
     headers: { 'Content-Type': 'application/json' },
     body:    JSON.stringify({ query }),
